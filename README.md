@@ -1,7 +1,7 @@
 # Orchid
 
 ```
-rl-action-confidence/
+orchid/
 ├── configs/
 │   ├── garnet_grid.yaml          # Сетки: gamma, шум (gauss/outliers), бюджет эпизодов
 │   ├── riverswim.yaml
