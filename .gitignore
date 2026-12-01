@@ -225,4 +225,3 @@ __marimo__/
 __pycache__/
 *.pyc
 .DS_Store
-results/
