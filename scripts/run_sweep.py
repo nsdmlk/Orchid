@@ -1,1 +1,1 @@
-# swip script
+# sweep script

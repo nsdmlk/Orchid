@@ -28,12 +28,14 @@ def run_experiment(
     n_episodes: int = 1000,
     max_steps: int = 30,
     eval_checkpoints: Iterable[int] = (50, 200, 500, 1000),
+    update_every: int = 4,
     updates_per_step: int = 1,
     eps_start: float = 0.5,
     eps_end: float = 0.05,
     agent_cfg: Optional[BootstrappedDQNConfig] = None,
     seed: int = 0,
     oracle: Optional[OracleSolution] = None,
+    device: str = "cpu",
 ) -> List[Dict[str, object]]:
     """
     Обучает BootstrappedDQN на TabularMDP и возвращает список строк-метрик на чекпоинтах.
@@ -46,7 +48,7 @@ def run_experiment(
 
     rng = np.random.default_rng(seed)
     agent = BootstrappedDQNAgent(
-        n_states=S, n_actions=A, gamma=mdp.gamma, cfg=agent_cfg, seed=seed
+        n_states=S, n_actions=A, gamma=mdp.gamma, cfg=agent_cfg, seed=seed, device=device
     )
 
     checkpoints = set(eval_checkpoints)
@@ -67,8 +69,9 @@ def run_experiment(
             agent.store_transition(s, a, r, s_next, terminated)
             total_steps += 1
 
-            for _ in range(updates_per_step):
-                agent.update()
+            if total_steps % update_every == 0:
+                for _ in range(updates_per_step):
+                    agent.update()
 
             s = s_next
             if terminated:
