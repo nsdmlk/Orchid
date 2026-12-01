@@ -1,1 +1,111 @@
-# training file
+from __future__ import annotations
+
+from typing import Dict, Iterable, List, Optional
+import numpy as np
+
+from src.envs.tabular_mdps import TabularMDP
+from src.oracle import (
+    OracleSolution,
+    compute_occupancy_measure,
+    evaluate_action_confidence,
+    solve_mdp_value_iteration,
+)
+from src.agents.bootstrapped_dqn import BootstrappedDQNAgent, BootstrappedDQNConfig
+
+
+def _greedy_policy_probs(q_samples: np.ndarray) -> np.ndarray:
+    """Детерминированная жадная политика по среднему Q: (S, A)."""
+    q_mean = q_samples.mean(axis=0)
+    S, A = q_mean.shape
+    probs = np.zeros((S, A), dtype=np.float64)
+    probs[np.arange(S), np.argmax(q_mean, axis=1)] = 1.0
+    return probs
+
+
+def run_experiment(
+    mdp: TabularMDP,
+    mode: str = "passive",
+    n_episodes: int = 1000,
+    max_steps: int = 30,
+    eval_checkpoints: Iterable[int] = (50, 200, 500, 1000),
+    updates_per_step: int = 1,
+    eps_start: float = 0.5,
+    eps_end: float = 0.05,
+    agent_cfg: Optional[BootstrappedDQNConfig] = None,
+    seed: int = 0,
+    oracle: Optional[OracleSolution] = None,
+) -> List[Dict[str, object]]:
+    """
+    Обучает BootstrappedDQN на TabularMDP и возвращает список строк-метрик на чекпоинтах.
+    """
+    S, A, _ = mdp.P.shape
+    if oracle is None:
+        oracle = solve_mdp_value_iteration(
+            mdp.P, mdp.R_mean, gamma=mdp.gamma, terminal_mask=mdp.terminal_mask
+        )
+
+    rng = np.random.default_rng(seed)
+    agent = BootstrappedDQNAgent(
+        n_states=S, n_actions=A, gamma=mdp.gamma, cfg=agent_cfg, seed=seed
+    )
+
+    checkpoints = set(eval_checkpoints)
+    all_states = np.arange(S, dtype=np.int64)
+    records: List[Dict[str, object]] = []
+    total_steps = 0
+
+    for ep in range(1, n_episodes + 1):
+        agent.start_episode()
+        s = int(rng.choice(S, p=mdp.init_dist))
+        # Линейное затухание epsilon для passive-режима
+        frac = min(1.0, (ep - 1) / max(1, n_episodes - 1))
+        epsilon = eps_start + frac * (eps_end - eps_start)
+
+        for _ in range(max_steps):
+            a = agent.select_action(s, mode=mode, epsilon=epsilon)
+            s_next, r, terminated = mdp.sample_step(s, a, rng)
+            agent.store_transition(s, a, r, s_next, terminated)
+            total_steps += 1
+
+            for _ in range(updates_per_step):
+                agent.update()
+
+            s = s_next
+            if terminated:
+                break
+
+        if ep in checkpoints:
+            q_samples = agent.predict_q_samples(all_states)
+            pi_probs = _greedy_policy_probs(q_samples)
+            d_pi = compute_occupancy_measure(
+                mdp.P, pi_probs, mdp.init_dist, mdp.gamma, terminal_mask=mdp.terminal_mask
+            )
+
+            for weight_name, w in (("uniform", None), ("occupancy_pi", d_pi)):
+                m = evaluate_action_confidence(
+                    q_samples, oracle, state_weights=w, thresholds=(0.8, 0.9, 0.95)
+                )
+                records.append(
+                    {
+                        "env": mdp.name,
+                        "gamma": mdp.gamma,
+                        "noise_type": mdp.noise_type,
+                        "noise_scale": mdp.noise_scale,
+                        "mode": mode,
+                        "td_weight_beta": agent.cfg.td_weight_beta,
+                        "seed": seed,
+                        "episode": ep,
+                        "total_steps": total_steps,
+                        "weighting": weight_name,
+                        "action_accuracy": m["action_accuracy"],
+                        "expected_regret": m["expected_regret"],
+                        "action_ece": m["action_ece"],
+                        "brier_score": m["brier_score"],
+                        "cov@0.9": m["cov@0.9"],
+                        "oer@0.9": m["oer@0.9"],
+                        "hc_regret@0.9": m["hc_regret@0.9"],
+                        "aurc_regret": m["aurc_regret"],
+                    }
+                )
+
+    return records
