@@ -267,17 +267,12 @@ def evaluate_action_confidence(
     confidence_method: str = "vote",
     thresholds: Iterable[float] = (0.8, 0.9, 0.95),
     n_bins: int = 10,
+    gamma: float = 0.0,
 ) -> Dict[str, object]:
     """
     Полный оракульный аудит уверенности агента на одном чекпоинте.
-
-    Возвращает словарь метрик:
-    - action_accuracy, expected_regret, normalized_regret
-    - action_ece, brier_score
-    - oer@{tau}, hc_regret@{tau}, cov@{tau} для каждого порога tau
-    - aurc_error, aurc_regret + массивы для графиков
+    Включает масштаб-инвариантный регрет для честного сравнения разных gamma.
     """
-    S = oracle.q_star.shape[0]
     active = ~oracle.terminal_mask
 
     if state_weights is None:
@@ -292,7 +287,6 @@ def evaluate_action_confidence(
 
     chosen, conf, margin_z = extract_action_confidence(q_samples, method=confidence_method)
 
-    # Фильтруем только активные состояния с положительным весом
     idx = np.where(w > 0.0)[0]
     w_act = w[idx]
     chosen_act = chosen[idx]
@@ -302,19 +296,24 @@ def evaluate_action_confidence(
     is_err = 1.0 - is_opt
     regret = np.maximum(0.0, oracle.v_star[idx] - oracle.q_star[idx, chosen_act])
 
-    # Базовые метрики
+    # Масштабные коэффициенты для сравнения между разными gamma
+    discount_scale = 1.0 - float(gamma)
+    q_spans = np.max(oracle.q_star[idx], axis=1) - np.min(oracle.q_star[idx], axis=1)
+    q_range = max(float(np.sum(w_act * q_spans)), 1e-12)
+
     accuracy = float(np.sum(w_act * is_opt))
     exp_regret = float(np.sum(w_act * regret))
     brier = float(np.sum(w_act * (conf_act - is_opt) ** 2))
     ece, bins_info = compute_ece(conf_act, is_opt, w_act, n_bins=n_bins)
 
-    # Кривые Risk-Coverage (ошибка и регрет)
     aurc_err, cov_curve, err_curve = compute_aurc_tie_safe(conf_act, is_err, w_act)
     aurc_reg, _, reg_curve = compute_aurc_tie_safe(conf_act, regret, w_act)
 
     metrics: Dict[str, object] = {
         "action_accuracy": accuracy,
         "expected_regret": exp_regret,
+        "norm_expected_regret": discount_scale * exp_regret,
+        "range_norm_expected_regret": exp_regret / q_range,
         "mean_confidence": float(np.sum(w_act * conf_act)),
         "action_ece": ece,
         "brier_score": brier,
@@ -327,17 +326,21 @@ def evaluate_action_confidence(
         "mean_margin_z": float(np.sum(w_act * margin_z[idx])),
     }
 
-    # Пороговые метрики: OER@tau и High-Confidence Regret@tau
     for tau in thresholds:
         tag = f"{tau:.2f}".rstrip("0").rstrip(".")
         hi = conf_act >= tau
         cov_tau = float(np.sum(w_act[hi]))
         metrics[f"cov@{tag}"] = cov_tau
         if cov_tau > 0.0:
+            hc_reg = float(np.sum(w_act[hi] * regret[hi]) / cov_tau)
             metrics[f"oer@{tag}"] = float(np.sum(w_act[hi] * is_err[hi]) / cov_tau)
-            metrics[f"hc_regret@{tag}"] = float(np.sum(w_act[hi] * regret[hi]) / cov_tau)
+            metrics[f"hc_regret@{tag}"] = hc_reg
+            metrics[f"norm_hc_regret@{tag}"] = discount_scale * hc_reg
+            metrics[f"range_norm_hc_regret@{tag}"] = hc_reg / q_range
         else:
             metrics[f"oer@{tag}"] = float("nan")
             metrics[f"hc_regret@{tag}"] = float("nan")
+            metrics[f"norm_hc_regret@{tag}"] = float("nan")
+            metrics[f"range_norm_hc_regret@{tag}"] = float("nan")
 
     return metrics

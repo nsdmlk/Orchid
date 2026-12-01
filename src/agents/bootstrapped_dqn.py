@@ -120,11 +120,11 @@ class BootstrappedDQNConfig:
     batch_size: int = 64
     buffer_size: int = 50_000
     mask_prob: float = 0.5
-    target_tau: float = 0.05       # Polyak-усреднение целевой сети
-    ucb_coef: float = 1.0          # Для режима exploration_mode="ucb"
-    td_weight_beta: float = 0.0    # > 0 включает взвешивание TD-ошибки по std ансамбля
+    target_tau: float = 0.05
+    ucb_coef: float = 1.0
+    td_weight_beta: float = 0.0
     grad_clip: float = 10.0
-
+    loss_type: str = "huber"       # "huber" или "mse"
 
 class BootstrappedDQNAgent:
     def __init__(
@@ -224,7 +224,12 @@ class BootstrappedDQNAgent:
             else:
                 td_weights = 1.0
 
-        td_err = F.smooth_l1_loss(q_sa, td_target, reduction="none")         # (M, B)
+        if self.cfg.loss_type == "huber":
+            td_err = F.smooth_l1_loss(q_sa, td_target, reduction="none")
+        elif self.cfg.loss_type == "mse":
+            td_err = F.mse_loss(q_sa, td_target, reduction="none")
+        else:
+            raise ValueError(f"Неизвестный loss_type: {self.cfg.loss_type}")
         weighted_mask = masks * td_weights
         loss = (td_err * weighted_mask).sum() / (weighted_mask.sum() + 1e-8)
 

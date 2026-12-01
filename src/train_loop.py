@@ -86,7 +86,11 @@ def run_experiment(
 
             for weight_name, w in (("uniform", None), ("occupancy_pi", d_pi)):
                 m = evaluate_action_confidence(
-                    q_samples, oracle, state_weights=w, thresholds=(0.8, 0.9, 0.95)
+                    q_samples,
+                    oracle,
+                    state_weights=w,
+                    thresholds=(0.8, 0.9, 0.95),
+                    gamma=mdp.gamma,
                 )
                 records.append(
                     {
@@ -95,6 +99,7 @@ def run_experiment(
                         "noise_type": mdp.noise_type,
                         "noise_scale": mdp.noise_scale,
                         "mode": mode,
+                        "loss_type": agent.cfg.loss_type,
                         "td_weight_beta": agent.cfg.td_weight_beta,
                         "seed": seed,
                         "episode": ep,
@@ -102,11 +107,15 @@ def run_experiment(
                         "weighting": weight_name,
                         "action_accuracy": m["action_accuracy"],
                         "expected_regret": m["expected_regret"],
+                        "norm_expected_regret": m["norm_expected_regret"],
+                        "range_norm_expected_regret": m["range_norm_expected_regret"],
                         "action_ece": m["action_ece"],
                         "brier_score": m["brier_score"],
                         "cov@0.9": m["cov@0.9"],
                         "oer@0.9": m["oer@0.9"],
                         "hc_regret@0.9": m["hc_regret@0.9"],
+                        "norm_hc_regret@0.9": m["norm_hc_regret@0.9"],
+                        "range_norm_hc_regret@0.9": m["range_norm_hc_regret@0.9"],
                         "aurc_regret": m["aurc_regret"],
                     }
                 )
