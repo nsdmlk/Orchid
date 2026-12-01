@@ -1,7 +1,5 @@
 # Orchid
 
----
-
 **Orchid** is a research benchmark for auditing **action confidence calibration** in value-based reinforcement learning. Using small tabular MDPs where the exact optimal value function  is computed via Value Iteration, we measure whether an agent's reported confidence in its chosen action actually reflects optimality—and how much expected reward is lost on overconfident mistakes.
 
 ## Research Questions
