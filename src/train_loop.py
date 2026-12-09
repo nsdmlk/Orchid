@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Dict, Iterable, List, Optional
+from typing import Callable, Dict, Iterable, List, Optional
 import numpy as np
 
 from src.envs.tabular_mdps import TabularMDP
@@ -36,6 +36,8 @@ def run_experiment(
     seed: int = 0,
     oracle: Optional[OracleSolution] = None,
     device: str = "cpu",
+    environment_seed: Optional[int] = None,
+    checkpoint_callback: Optional[Callable[[Dict[str, object]], None]] = None,
 ) -> List[Dict[str, object]]:
     """
     Обучает BootstrappedDQN на TabularMDP и возвращает список строк-метрик на чекпоинтах.
@@ -46,7 +48,7 @@ def run_experiment(
             mdp.P, mdp.R_mean, gamma=mdp.gamma, terminal_mask=mdp.terminal_mask
         )
 
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed if environment_seed is None else environment_seed)
     agent = BootstrappedDQNAgent(
         n_states=S, n_actions=A, gamma=mdp.gamma, cfg=agent_cfg, seed=seed, device=device
     )
@@ -55,6 +57,10 @@ def run_experiment(
     all_states = np.arange(S, dtype=np.int64)
     records: List[Dict[str, object]] = []
     total_steps = 0
+    visit_counts = np.zeros((S, A), dtype=np.int64)
+    catastrophe_counts = np.zeros((S, A), dtype=np.int64)
+    hazard_exposures = np.zeros((S, A), dtype=np.int64)
+    first_catastrophe_step = -1
 
     for ep in range(1, n_episodes + 1):
         agent.start_episode()
@@ -65,9 +71,15 @@ def run_experiment(
 
         for _ in range(max_steps):
             a = agent.select_action(s, mode=mode, epsilon=epsilon)
-            s_next, r, terminated = mdp.sample_step(s, a, rng)
+            s_next, r, terminated, info = mdp.sample_step_with_info(s, a, rng)
             agent.store_transition(s, a, r, s_next, terminated)
             total_steps += 1
+            visit_counts[s, a] += 1
+            hazard_exposures[s, a] += int(info.get("hazard_exposure", False))
+            if info.get("catastrophe", False):
+                catastrophe_counts[s, a] += 1
+                if first_catastrophe_step < 0:
+                    first_catastrophe_step = total_steps
 
             if total_steps % update_every == 0:
                 for _ in range(updates_per_step):
@@ -119,5 +131,17 @@ def run_experiment(
                         "aurc_regret": m["aurc_regret"],
                     }
                 )
+
+            if checkpoint_callback is not None:
+                checkpoint_callback({
+                    "episode": ep,
+                    "total_steps": total_steps,
+                    "q_samples": q_samples.copy(),
+                    "occupancy_greedy": d_pi.copy(),
+                    "visit_counts": visit_counts.copy(),
+                    "catastrophe_counts": catastrophe_counts.copy(),
+                    "hazard_exposures": hazard_exposures.copy(),
+                    "first_catastrophe_step": first_catastrophe_step,
+                })
 
     return records

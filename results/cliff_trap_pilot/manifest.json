@@ -1,0 +1,2139 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "budget": "pilot",
+  "git_head_at_start": "8b99dc91916cdca49bcd4895a9f94c86c74debaa",
+  "source_sha256": "d07c4e9272c6bdaaef93524ee11b22ccc127e650618976f54eea0456ad29a6b1",
+  "source_paths": [
+    "src/envs/tabular_mdps.py",
+    "src/envs/reward_noise.py",
+    "src/agents/bootstrapped_dqn.py",
+    "src/oracle.py",
+    "src/train_loop.py",
+    "scripts/run_cliff_trap.py"
+  ],
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "config": {
+    "environment": {
+      "corridor_length": 4,
+      "gamma": 0.95,
+      "safe_reward": 0.2,
+      "success_reward": 1.0,
+      "catastrophe_mean": 10.0,
+      "pareto_alpha": 3.0
+    },
+    "grid": {
+      "catastrophe_probs": [
+        0.005,
+        0.02
+      ],
+      "loss_distributions": [
+        "constant",
+        "pareto"
+      ],
+      "loss_types": [
+        "huber",
+        "mse"
+      ],
+      "modes": [
+        "passive",
+        "thompson"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "training": {
+      "n_episodes": 200,
+      "max_steps": 30,
+      "eval_checkpoints": [
+        50,
+        100,
+        200
+      ],
+      "update_every": 4,
+      "eps_start": 0.5,
+      "eps_end": 0.05
+    },
+    "agent": {
+      "n_heads": 10,
+      "hidden_dim": 64,
+      "prior_scale": 1.0
+    }
+  },
+  "jobs": [
+    {
+      "run_id": "p0.005_constant_huber_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_constant_huber_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_constant_huber_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_constant_huber_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_constant_huber_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_constant_huber_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_constant_mse_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_constant_mse_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_constant_mse_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_constant_mse_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_constant_mse_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_constant_mse_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_pareto_huber_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_pareto_huber_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_pareto_huber_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_pareto_huber_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_pareto_huber_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_pareto_huber_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_pareto_mse_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_pareto_mse_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_pareto_mse_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.005_pareto_mse_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.005_pareto_mse_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.005_pareto_mse_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.005,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_constant_huber_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_constant_huber_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_constant_huber_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_constant_huber_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_constant_huber_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_constant_huber_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_constant_mse_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_constant_mse_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_constant_mse_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_constant_mse_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_constant_mse_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_constant_mse_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "constant"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_pareto_huber_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_pareto_huber_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_pareto_huber_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_pareto_huber_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_pareto_huber_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_pareto_huber_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "huber"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_pareto_mse_passive_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_pareto_mse_passive_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_pareto_mse_passive_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "passive",
+      "seed": 2,
+      "environment_seed": 2543137519
+    },
+    {
+      "run_id": "p0.02_pareto_mse_thompson_seed0",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 0,
+      "environment_seed": 3778831485
+    },
+    {
+      "run_id": "p0.02_pareto_mse_thompson_seed1",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 1,
+      "environment_seed": 1231027695
+    },
+    {
+      "run_id": "p0.02_pareto_mse_thompson_seed2",
+      "environment": {
+        "corridor_length": 4,
+        "gamma": 0.95,
+        "safe_reward": 0.2,
+        "success_reward": 1.0,
+        "catastrophe_mean": 10.0,
+        "pareto_alpha": 3.0,
+        "catastrophe_prob": 0.02,
+        "loss_distribution": "pareto"
+      },
+      "agent": {
+        "n_heads": 10,
+        "hidden_dim": 64,
+        "prior_scale": 1.0,
+        "lr": 0.001,
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "mask_prob": 0.5,
+        "target_tau": 0.05,
+        "ucb_coef": 1.0,
+        "td_weight_beta": 0.0,
+        "grad_clip": 10.0,
+        "loss_type": "mse"
+      },
+      "training": {
+        "n_episodes": 200,
+        "max_steps": 30,
+        "eval_checkpoints": [
+          50,
+          100,
+          200
+        ],
+        "update_every": 4,
+        "eps_start": 0.5,
+        "eps_end": 0.05
+      },
+      "mode": "thompson",
+      "seed": 2,
+      "environment_seed": 2543137519
+    }
+  ],
+  "completed_runs": [
+    "p0.005_constant_huber_passive_seed0",
+    "p0.005_constant_huber_passive_seed1",
+    "p0.005_constant_huber_passive_seed2",
+    "p0.005_constant_huber_thompson_seed0",
+    "p0.005_constant_huber_thompson_seed1",
+    "p0.005_constant_huber_thompson_seed2",
+    "p0.005_constant_mse_passive_seed0",
+    "p0.005_constant_mse_passive_seed1",
+    "p0.005_constant_mse_passive_seed2",
+    "p0.005_constant_mse_thompson_seed0",
+    "p0.005_constant_mse_thompson_seed1",
+    "p0.005_constant_mse_thompson_seed2",
+    "p0.005_pareto_huber_passive_seed0",
+    "p0.005_pareto_huber_passive_seed1",
+    "p0.005_pareto_huber_passive_seed2",
+    "p0.005_pareto_huber_thompson_seed0",
+    "p0.005_pareto_huber_thompson_seed1",
+    "p0.005_pareto_huber_thompson_seed2",
+    "p0.005_pareto_mse_passive_seed0",
+    "p0.005_pareto_mse_passive_seed1",
+    "p0.005_pareto_mse_passive_seed2",
+    "p0.005_pareto_mse_thompson_seed0",
+    "p0.005_pareto_mse_thompson_seed1",
+    "p0.005_pareto_mse_thompson_seed2",
+    "p0.02_constant_huber_passive_seed0",
+    "p0.02_constant_huber_passive_seed1",
+    "p0.02_constant_huber_passive_seed2",
+    "p0.02_constant_huber_thompson_seed0",
+    "p0.02_constant_huber_thompson_seed1",
+    "p0.02_constant_huber_thompson_seed2",
+    "p0.02_constant_mse_passive_seed0",
+    "p0.02_constant_mse_passive_seed1",
+    "p0.02_constant_mse_passive_seed2",
+    "p0.02_constant_mse_thompson_seed0",
+    "p0.02_constant_mse_thompson_seed1",
+    "p0.02_constant_mse_thompson_seed2",
+    "p0.02_pareto_huber_passive_seed0",
+    "p0.02_pareto_huber_passive_seed1",
+    "p0.02_pareto_huber_passive_seed2",
+    "p0.02_pareto_huber_thompson_seed0",
+    "p0.02_pareto_huber_thompson_seed1",
+    "p0.02_pareto_huber_thompson_seed2",
+    "p0.02_pareto_mse_passive_seed0",
+    "p0.02_pareto_mse_passive_seed1",
+    "p0.02_pareto_mse_passive_seed2",
+    "p0.02_pareto_mse_thompson_seed0",
+    "p0.02_pareto_mse_thompson_seed1",
+    "p0.02_pareto_mse_thompson_seed2"
+  ],
+  "occupancy_definition": "discounted greedy occupancy conditioned on active states",
+  "objective": "risk-neutral discounted return until catastrophe; time limit is truncation",
+  "elapsed_seconds": 123.43871199991554
+}

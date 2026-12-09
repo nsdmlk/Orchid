@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
 
+from src.envs.reward_noise import CatastropheLoss
+
 
 @dataclass
 class TabularMDP:
@@ -33,6 +35,11 @@ class TabularMDP:
 
         done = bool(self.terminal_mask[s_next])
         return s_next, r, done
+
+    def sample_step_with_info(self, s: int, a: int, rng: np.random.Generator):
+        """Optional event metadata; keeps existing samplers and RNG draws intact."""
+        s_next, r, done = self.sample_step(s, a, rng)
+        return s_next, r, done, {}
 
 
 def make_garnet_mdp(
@@ -104,4 +111,95 @@ def make_riverswim(n_states: int = 6, gamma: float = 0.95) -> TabularMDP:
         init_dist=init_dist,
         terminal_mask=np.zeros(n_states, dtype=bool),
         gamma=gamma,
+    )
+
+
+@dataclass
+class CliffTrapMDP(TabularMDP):
+    """A safe reset action versus a delayed, potentially catastrophic payout.
+
+    States 0..L-1 form a corridor, state L is an absorbing terminal trap.
+    Action 0 earns safe_reward and returns to 0 from every active state.
+    Action 1 advances for zero reward; at L-1 it pays success_reward and
+    returns to 0, or pays -loss and terminates. Only this final action is noisy.
+    P and R_mean describe the very same joint transition/reward distribution.
+    """
+
+    corridor_length: int = 4
+    catastrophe_prob: float = 0.02
+    safe_reward: float = 0.2
+    success_reward: float = 1.0
+    catastrophe_loss: CatastropheLoss = CatastropheLoss()
+
+    def sample_step(self, s: int, a: int, rng: np.random.Generator):
+        s_next, reward, done, _ = self.sample_step_with_info(s, a, rng)
+        return s_next, reward, done
+
+    def sample_step_with_info(self, s: int, a: int, rng: np.random.Generator):
+        if not isinstance(s, (int, np.integer)) or not 0 <= s <= self.corridor_length:
+            raise ValueError("state is outside Cliff-Trap")
+        if a not in (0, 1):
+            raise ValueError("action must be 0 (safe) or 1 (advance)")
+        info = {"catastrophe": False, "hazard_exposure": False}
+        if s == self.corridor_length:
+            return s, 0.0, True, info
+        if a == 0:
+            return 0, self.safe_reward, False, info
+        if s < self.corridor_length - 1:
+            return s + 1, 0.0, False, info
+        info["hazard_exposure"] = True
+        if rng.random() < self.catastrophe_prob:
+            info["catastrophe"] = True
+            return self.corridor_length, -self.catastrophe_loss.sample(rng), True, info
+        return 0, self.success_reward, False, info
+
+
+def make_cliff_trap(
+    corridor_length: int = 4,
+    gamma: float = 0.95,
+    catastrophe_prob: float = 0.02,
+    safe_reward: float = 0.2,
+    success_reward: float = 1.0,
+    catastrophe_mean: float = 10.0,
+    loss_distribution: str = "pareto",
+    pareto_alpha: float = 3.0,
+) -> CliffTrapMDP:
+    """Build the risk-neutral oracle model and its matching reward sampler.
+
+    With defaults except p, p=.005 makes advancing optimal at the start;
+    p=.02 makes staying safe optimal there. Constant/Pareto losses with the
+    same mean share P, R_mean and Q*. They do NOT have matched variance.
+    """
+    if (isinstance(corridor_length, bool)
+            or not isinstance(corridor_length, (int, np.integer))
+            or corridor_length < 1):
+        raise ValueError("corridor_length must be a positive integer")
+    if not np.isfinite(gamma) or not 0 <= gamma < 1:
+        raise ValueError("gamma must be in [0, 1)")
+    if not np.isfinite(catastrophe_prob) or not 0 <= catastrophe_prob <= 1:
+        raise ValueError("catastrophe_prob must be in [0, 1]")
+    if not np.isfinite(safe_reward) or not np.isfinite(success_reward):
+        raise ValueError("rewards must be finite")
+    loss = CatastropheLoss(catastrophe_mean, loss_distribution, pareto_alpha)
+    L = int(corridor_length)
+    P = np.zeros((L + 1, 2, L + 1), dtype=np.float64)
+    R = np.zeros((L + 1, 2), dtype=np.float64)
+    P[:L, 0, 0] = 1.0
+    R[:L, 0] = safe_reward
+    for s in range(L - 1):
+        P[s, 1, s + 1] = 1.0
+    P[L - 1, 1, 0] = 1.0 - catastrophe_prob
+    P[L - 1, 1, L] = catastrophe_prob
+    R[L - 1, 1] = (1.0 - catastrophe_prob) * success_reward - catastrophe_prob * loss.mean
+    P[L, :, L] = 1.0
+    init = np.zeros(L + 1)
+    init[0] = 1.0
+    terminal = np.zeros(L + 1, dtype=bool)
+    terminal[L] = True
+    return CliffTrapMDP(
+        name=f"CliffTrap(L={L},p={catastrophe_prob:g},{loss_distribution})",
+        P=P, R_mean=R, init_dist=init, terminal_mask=terminal, gamma=gamma,
+        noise_type=f"catastrophe_{loss_distribution}",
+        corridor_length=L, catastrophe_prob=catastrophe_prob,
+        safe_reward=safe_reward, success_reward=success_reward, catastrophe_loss=loss,
     )

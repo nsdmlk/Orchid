@@ -72,3 +72,60 @@ Evaluate whether action confidence estimates from uncertainty-aware RL agents ar
    * `MC Dropout DQN` (cheap single-network baseline).
    * Tabular `Bayesian Q-learning` (Posterior Sampling reference).
 3. **Post-Hoc Confidence Calibration (`src/calibration.py`):** Evaluate lightweight calibration adjustments (e.g., gap-normalized conformal / temperature scaling using `margin_z`) to reduce `OER@0.9` and `HC-Regret` without sacrificing coverage.
+
+---
+
+## 5. Stage 2 — Cliff-Trap implementation (2026-12-09)
+
+The first Stage 2 item is implemented. Bayesian/Dropout/QR-DQN baselines and
+post-hoc calibration remain pending.
+
+* **Environment:** four active corridor states, a safe reset action (reward 0.2),
+  and a risky route ending in reward 1 or a terminal catastrophe. Intermediate
+  advance actions yield zero reward. Catastrophe loss has mean 10.
+* **Controls:** catastrophe probability 0.005 versus 0.02; conditional loss is
+  either constant or type-I Pareto with alpha=3. At gamma=0.95 the optimal start
+  action is risky for p=0.005 and safe for p=0.02. Constant/Pareto share P, R_mean
+  and Q*, but not variance; this is not a variance-matched tail-shape comparison.
+* **Audit:** preserve Q samples, per-state action/confidence/correctness, training
+  visitation, hazard exposures, catastrophe counts, and first-catastrophe step.
+  Greedy policy value loss is computed directly by a linear solve. Terminal states
+  are excluded from confidence metrics, and active-state occupancy is explicitly
+  labeled `occupancy_greedy_active`.
+* **Runner:** `python -m scripts.run_cliff_trap`; 160 full-grid runs, with separate
+  smoke and 48-run pilot budgets. Completed results and audit arrays are saved
+  incrementally, with resolved configurations and source/version metadata.
+* **Validation:** automated tests compare the oracle to exhaustive deterministic
+  policy evaluation, verify transition/reward sampling, terminal semantics,
+  optimal-action reversal, event counters, and recomputation from saved arrays.
+
+See `docs/cliff_trap.md` for the exact specification and commands. This extension
+does not validate the earlier Stage 1 causal interpretations: bounded two-point
+noise is not a heavy tail; Huber acts on residuals rather than clipping targets;
+and multiplying action regret by (1-gamma) does not prove horizon invariance.
+
+### Cliff-Trap pilot (completed 2026-12-09)
+
+Command: `python -m scripts.run_cliff_trap --pilot --workers 2 --output results/cliff_trap_pilot`.
+Completed 48 runs (3 seeds × 16 conditions), 200 episodes per run, 283,992 total
+environment steps. Saved 288 metric rows and 48 NPZ audit archives. Every saved
+metric row was recomputed from its archived Q samples; the source hash matches.
+The full 160-run/1,000-episode protocol has not been run.
+
+Endpoint examples below use passive exploration, p=0.02 and means over three
+seeds. Start accuracy measures the initial decision; uniform accuracy averages
+all four active states, including states the greedy safe policy does not visit.
+
+| Loss distribution | TD loss | Start accuracy | Uniform accuracy | Greedy policy value loss | Catastrophes observed |
+|---|---|---:|---:|---:|---:|
+| Constant | Huber | 0.000 | 0.750 | 0.68580 | 13.33 |
+| Constant | MSE | 1.000 | 0.833 | 0.00000 | 2.67 |
+| Pareto | Huber | 0.000 | 0.750 | 0.68580 | 16.00 |
+| Pareto | MSE | 1.000 | 0.417 | 0.00000 | 2.33 |
+
+In these pilot runs, Huber's wrong start decision persists despite observed
+catastrophes. This motivates studying loss-induced bias as well as failure to
+observe rare events. MSE's correct start decision can coexist with poor uniform
+accuracy on downstream states. These are descriptive observations, not a claim
+of statistical superiority or an isolated tail-shape effect. The pilot uses only
+three seeds, and policy-dependent exposure differs considerably between agents.

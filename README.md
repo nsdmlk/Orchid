@@ -25,8 +25,8 @@ orchid/
 ├── configs/                      # Experiment grids (gamma, noise, episode budgets)
 ├── src/
 │   ├── envs/
-│   │   ├── tabular_mdps.py       # Garnet, RiverSwim, and Cliff-Trap (planned)
-│   │   └── reward_noise.py       # Zero-mean Gaussian & heavy-tailed outlier noise
+│   │   ├── tabular_mdps.py       # Garnet, RiverSwim, and Cliff-Trap
+│   │   └── reward_noise.py       # Constant/Pareto catastrophe losses with known means
 │   ├── oracle.py                 # Value Iteration, occupancy measure, ECE/OER/Regret/AURC
 │   ├── agents/
 │   │   ├── bootstrapped_dqn.py   # Vectorized Bootstrapped DQN + Randomized Prior Functions
@@ -38,8 +38,28 @@ orchid/
 ├── scripts/
 │   ├── sanity_check_oracle.py    # Fast oracle & metric verification without training
 │   ├── run_pilot.py              # Parallel CPU pilot runner (Garnet & RiverSwim)
+│   ├── run_cliff_trap.py         # Stage 2 grid, manifests, and per-state audit snapshots
 │   └── plot_figures.py           # Learning curve & calibration plots
-├── RES_LOG.md                    # Ongoing experiment log and pilot findings
+├── RESEARCH_LOG.md               # Ongoing experiment log and pilot findings
 ├── requirements.txt
 └── README.md
 ```
+
+## Stage 2: Cliff-Trap
+
+Cliff-Trap offers a deterministic safe action and a multi-step risky route with
+rare terminal losses. Constant and Pareto catastrophe losses share the same mean
+and oracle Q*, while two event probabilities reverse the optimal start action.
+The protocol records state-action visits, observed catastrophes, Q samples and
+exact greedy policy value loss alongside confidence metrics.
+
+See [the environment and experiment protocol](docs/cliff_trap.md) for definitions,
+limitations and saved-data formats. Run from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+python -m scripts.run_cliff_trap --pilot --output results/cliff_trap_pilot_new
+```
+
+The pilot has 48 runs (3 seeds, 200 episodes). Omit `--pilot` for the 160-run,
+10-seed protocol. Output directories must be new; existing results are preserved.
