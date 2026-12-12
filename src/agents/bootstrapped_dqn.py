@@ -101,13 +101,17 @@ class MaskedReplayBuffer:
 
     def sample(self, batch_size: int, device: torch.device):
         idx = self.rng.integers(0, self.size, size=batch_size)
+        return self.batch(idx, device)
+
+    def batch(self, indices: np.ndarray, device: torch.device) -> tuple[torch.Tensor, ...]:
+        """Gather replay rows in the supplied order without consuming randomness."""
         return (
-            torch.as_tensor(self.s[idx], device=device),
-            torch.as_tensor(self.a[idx], device=device),
-            torch.as_tensor(self.r[idx], device=device),
-            torch.as_tensor(self.s_next[idx], device=device),
-            torch.as_tensor(self.terminated[idx], device=device),
-            torch.as_tensor(self.masks[idx].T, device=device),  # (M, B)
+            torch.as_tensor(self.s[indices], device=device),
+            torch.as_tensor(self.a[indices], device=device),
+            torch.as_tensor(self.r[indices], device=device),
+            torch.as_tensor(self.s_next[indices], device=device),
+            torch.as_tensor(self.terminated[indices], device=device),
+            torch.as_tensor(self.masks[indices].T, device=device),  # (M, B)
         )
 
 
@@ -125,6 +129,15 @@ class BootstrappedDQNConfig:
     td_weight_beta: float = 0.0
     grad_clip: float = 10.0
     loss_type: str = "huber"       # "huber" или "mse"
+    huber_delta: float = 1.0
+
+
+@dataclass(frozen=True)
+class DQNUpdate:
+    loss: float
+    tracked_residuals: int | None = None
+    linear_residuals: int | None = None
+
 
 class BootstrappedDQNAgent:
     def __init__(
@@ -202,8 +215,18 @@ class BootstrappedDQNAgent:
         if self.buffer.size < self.cfg.batch_size:
             return None
 
-        s, a, r, s_next, term, masks = self.buffer.sample(self.cfg.batch_size, self.device)
-        M, B = self.cfg.n_heads, self.cfg.batch_size
+        batch = self.buffer.sample(self.cfg.batch_size, self.device)
+        return self.update_batch(batch).loss
+
+    def update_batch(
+        self,
+        batch: tuple[torch.Tensor, ...],
+        *,
+        track_state_action: tuple[int, int] | None = None,
+    ) -> DQNUpdate:
+        """Apply one update, optionally counting masked-in Huber residuals."""
+        s, a, r, s_next, term, masks = batch
+        M, B = self.cfg.n_heads, a.numel()
 
         # Q_online(s, a): (M, B)
         q_all = self.online(s)
@@ -224,8 +247,17 @@ class BootstrappedDQNAgent:
             else:
                 td_weights = 1.0
 
+        tracked_residuals = linear_residuals = None
         if self.cfg.loss_type == "huber":
-            td_err = F.smooth_l1_loss(q_sa, td_target, reduction="none")
+            # Huber has the same quadratic coefficient for all cutoffs.
+            td_err = F.huber_loss(q_sa, td_target, reduction="none", delta=self.cfg.huber_delta)
+            if track_state_action is not None:
+                state, action = track_state_action
+                with torch.no_grad():
+                    tracked = (s == state) & (a == action) & masks.bool()
+                    is_linear = (q_sa - td_target).abs() > self.cfg.huber_delta
+                    tracked_residuals = int(tracked.sum().item())
+                    linear_residuals = int((tracked & is_linear).sum().item())
         elif self.cfg.loss_type == "mse":
             td_err = F.mse_loss(q_sa, td_target, reduction="none")
         else:
@@ -244,4 +276,4 @@ class BootstrappedDQNAgent:
             for p_t, p_o in zip(self.target.trainable.parameters(), self.online.trainable.parameters()):
                 p_t.data.mul_(1.0 - tau).add_(tau * p_o.data)
 
-        return float(loss.item())
+        return DQNUpdate(float(loss.item()), tracked_residuals, linear_residuals)

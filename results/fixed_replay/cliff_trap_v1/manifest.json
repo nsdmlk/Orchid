@@ -1,0 +1,1861 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "git_head_at_start": "d96a49c055cc5b9520e8a18fe665149212220a2f",
+  "source_sha256": "eec368aa561c7f917084764439a60494f946fbe9bd4e211bd2c1666e2285f108",
+  "source_paths": [
+    "scripts/run_cliff_trap_fixed_replay.py",
+    "src/fixed_replay.py",
+    "src/fixed_replay_eval.py",
+    "src/agents/bootstrapped_dqn.py",
+    "src/envs/tabular_mdps.py",
+    "src/envs/reward_noise.py",
+    "src/oracle.py"
+  ],
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "torch_threads_per_worker": 1,
+  "deterministic_algorithms": true,
+  "workers": 8,
+  "environment": {
+    "corridor_length": 4,
+    "gamma": 0.95,
+    "safe_reward": 0.2,
+    "success_reward": 1.0,
+    "catastrophe_mean": 10.0,
+    "loss_distribution": "constant"
+  },
+  "true_probabilities": [
+    0.005,
+    0.02
+  ],
+  "hazard_visits": [
+    200,
+    800
+  ],
+  "other_visits_per_pair": 200,
+  "natural_replicates": 5,
+  "constructed_catastrophe_counts": [
+    0,
+    4,
+    8,
+    16
+  ],
+  "planned_updates_per_learner": 3000,
+  "master_seed": 20261212,
+  "optimizer": "Adam",
+  "variants": {
+    "huber": {
+      "n_heads": 10,
+      "hidden_dim": 64,
+      "prior_scale": 1.0,
+      "lr": 0.001,
+      "batch_size": 64,
+      "buffer_size": 50000,
+      "mask_prob": 0.5,
+      "target_tau": 0.05,
+      "ucb_coef": 1.0,
+      "td_weight_beta": 0.0,
+      "grad_clip": 10.0,
+      "loss_type": "huber",
+      "huber_delta": 1.0
+    },
+    "mse": {
+      "n_heads": 10,
+      "hidden_dim": 64,
+      "prior_scale": 1.0,
+      "lr": 0.001,
+      "batch_size": 64,
+      "buffer_size": 50000,
+      "mask_prob": 0.5,
+      "target_tau": 0.05,
+      "ucb_coef": 1.0,
+      "td_weight_beta": 0.0,
+      "grad_clip": 10.0,
+      "loss_type": "mse",
+      "huber_delta": 1.0
+    },
+    "huber_wide": {
+      "n_heads": 10,
+      "hidden_dim": 64,
+      "prior_scale": 1.0,
+      "lr": 0.001,
+      "batch_size": 64,
+      "buffer_size": 50000,
+      "mask_prob": 0.5,
+      "target_tau": 0.05,
+      "ucb_coef": 1.0,
+      "td_weight_beta": 0.0,
+      "grad_clip": 10.0,
+      "loss_type": "huber",
+      "huber_delta": 20.0
+    }
+  },
+  "replay": "Uniform minibatch indices with replacement and fixed Bernoulli masks per row/head",
+  "jobs": [
+    {
+      "dataset_id": "natural_p0.005_n200_r0",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 586396787,
+      "replay_seed": 1677260973,
+      "model_seed": 3955558459
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r1",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 2011391232,
+      "replay_seed": 3700400910,
+      "model_seed": 4210800397
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r2",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 1232547386,
+      "replay_seed": 1323778303,
+      "model_seed": 432821141
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r3",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 1485854717,
+      "replay_seed": 3111220435,
+      "model_seed": 3804884114
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r4",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 2345621144,
+      "replay_seed": 903054896,
+      "model_seed": 1772882802
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r0",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 2820021282,
+      "replay_seed": 3313218177,
+      "model_seed": 1028190826
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r1",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 2255317721,
+      "replay_seed": 70014735,
+      "model_seed": 3922622266
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r2",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 934761532,
+      "replay_seed": 4088886965,
+      "model_seed": 3858126765
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r3",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 4067570240,
+      "replay_seed": 2533499173,
+      "model_seed": 3799130938
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r4",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 1913781228,
+      "replay_seed": 3011842387,
+      "model_seed": 420079404
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r0",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 2890257793,
+      "replay_seed": 1280159417,
+      "model_seed": 1674249229
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r1",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 3712895962,
+      "replay_seed": 443567818,
+      "model_seed": 967700460
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r2",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 1184394819,
+      "replay_seed": 1941117768,
+      "model_seed": 1225083917
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r3",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 3705165496,
+      "replay_seed": 3257518973,
+      "model_seed": 1696027847
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r4",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 3252453831,
+      "replay_seed": 1201378045,
+      "model_seed": 3898023426
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r0",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 1341319426,
+      "replay_seed": 3102413864,
+      "model_seed": 726152249
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r1",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 1013466762,
+      "replay_seed": 4041045780,
+      "model_seed": 1676467791
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r2",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 1268883474,
+      "replay_seed": 2428661659,
+      "model_seed": 1892465892
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r3",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 798680071,
+      "replay_seed": 54040582,
+      "model_seed": 1879426347
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r4",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 3334286916,
+      "replay_seed": 493661073,
+      "model_seed": 2424430609
+    },
+    {
+      "dataset_id": "constructed_n800_k0",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 0,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756
+    },
+    {
+      "dataset_id": "constructed_n800_k4",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 4,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756
+    },
+    {
+      "dataset_id": "constructed_n800_k8",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 8,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756
+    },
+    {
+      "dataset_id": "constructed_n800_k16",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 16,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756
+    }
+  ],
+  "completed_datasets": [
+    {
+      "dataset_id": "natural_p0.005_n200_r0",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 586396787,
+      "replay_seed": 1677260973,
+      "model_seed": 3955558459,
+      "dataset_sha256": "87d888e9e16977d35427904fbd5de1d3828b0030ac027c3098a4a550b122b938",
+      "schedule_sha256": "e1c728d40420f4777725ddfd01f59b224805e81be38a45391528e5a7607b01ec",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 0,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24091,
+      "catastrophe_replay_draws": 0,
+      "hazard_rows_by_head": [
+        112,
+        93,
+        95,
+        103,
+        99,
+        103,
+        112,
+        112,
+        106,
+        97
+      ],
+      "catastrophe_rows_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r1",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 2011391232,
+      "replay_seed": 3700400910,
+      "model_seed": 4210800397,
+      "dataset_sha256": "ba7ad12d65d0b8b08cfde4e1c4e7c4d3b29ea63b7e1bf257438cbbda1c36f744",
+      "schedule_sha256": "761c60cb5e1c1eca16d36c6ed5d1773cf1ae9d0c079fe20b4435cfde60a5cc03",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 2,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24100,
+      "catastrophe_replay_draws": 233,
+      "hazard_rows_by_head": [
+        88,
+        95,
+        96,
+        101,
+        91,
+        102,
+        100,
+        99,
+        103,
+        103
+      ],
+      "catastrophe_rows_by_head": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r2",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 1232547386,
+      "replay_seed": 1323778303,
+      "model_seed": 432821141,
+      "dataset_sha256": "187630b843e9a542bf67a64411d0dbd81f85b70cb664678300e8e644ba622dee",
+      "schedule_sha256": "c74f272448f18b8c856ef3e14488432f1d8e88d026b84ee7ecc0b933c3499187",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 1,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24075,
+      "catastrophe_replay_draws": 132,
+      "hazard_rows_by_head": [
+        106,
+        99,
+        93,
+        106,
+        98,
+        105,
+        106,
+        102,
+        107,
+        103
+      ],
+      "catastrophe_rows_by_head": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r3",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 1485854717,
+      "replay_seed": 3111220435,
+      "model_seed": 3804884114,
+      "dataset_sha256": "1cd72cd044dc3e74a85d5cd2057272b1d5a7facc5f61fa6bc89f479f0f2889d3",
+      "schedule_sha256": "e567e013106cde91d968d0bc511cd2cf77ced9e2e8792ae13b624f83f852d02d",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 1,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24180,
+      "catastrophe_replay_draws": 134,
+      "hazard_rows_by_head": [
+        105,
+        99,
+        97,
+        105,
+        112,
+        90,
+        100,
+        93,
+        98,
+        115
+      ],
+      "catastrophe_rows_by_head": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n200_r4",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 200,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 2345621144,
+      "replay_seed": 903054896,
+      "model_seed": 1772882802,
+      "dataset_sha256": "c21aa773520f812922f173cea68e3367a1224d548248e962cb3261ffe12b5306",
+      "schedule_sha256": "1431de099f7ab24e803f48b18fefa854fe6ae10a9c08f7c28f33bb98f718265f",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 1,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24124,
+      "catastrophe_replay_draws": 123,
+      "hazard_rows_by_head": [
+        98,
+        90,
+        95,
+        101,
+        106,
+        100,
+        105,
+        99,
+        106,
+        96
+      ],
+      "catastrophe_rows_by_head": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r0",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 2820021282,
+      "replay_seed": 3313218177,
+      "model_seed": 1028190826,
+      "dataset_sha256": "21e313d9bfc6d9898da8d0da75307dc388a8717daded9dab6b43c49bac39f222",
+      "schedule_sha256": "0d7c63028485926815a3c060f7e645e63d3d50f8d59966aca613a1f4591b1c36",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 6,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 70039,
+      "catastrophe_replay_draws": 520,
+      "hazard_rows_by_head": [
+        385,
+        367,
+        412,
+        449,
+        384,
+        401,
+        389,
+        417,
+        389,
+        418
+      ],
+      "catastrophe_rows_by_head": [
+        5,
+        3,
+        3,
+        2,
+        2,
+        4,
+        4,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r1",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 2255317721,
+      "replay_seed": 70014735,
+      "model_seed": 3922622266,
+      "dataset_sha256": "fd3680c4a066a142c608ee701d30c65ba45de3a4f4130de3a512898c99cc7a72",
+      "schedule_sha256": "1c68d017320bb7b42a71555d54380c2c21e88662c6b9b26ec0e1e2b55707eecc",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 2,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69718,
+      "catastrophe_replay_draws": 188,
+      "hazard_rows_by_head": [
+        379,
+        399,
+        403,
+        386,
+        401,
+        391,
+        391,
+        409,
+        419,
+        419
+      ],
+      "catastrophe_rows_by_head": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r2",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 934761532,
+      "replay_seed": 4088886965,
+      "model_seed": 3858126765,
+      "dataset_sha256": "031424d78e830ea996ea6a66b2c559397315ffd1647c320ceb7b325208612cb4",
+      "schedule_sha256": "505a1481cc4d26216f00d105c8b7067d42dad2d68f2a7376352fa84ccec7a485",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 5,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69718,
+      "catastrophe_replay_draws": 415,
+      "hazard_rows_by_head": [
+        414,
+        442,
+        391,
+        405,
+        416,
+        388,
+        435,
+        395,
+        414,
+        409
+      ],
+      "catastrophe_rows_by_head": [
+        3,
+        2,
+        3,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r3",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 4067570240,
+      "replay_seed": 2533499173,
+      "model_seed": 3799130938,
+      "dataset_sha256": "70ff5f64215d36bf26e22d4c1bf844ba5098fad9b11754cd10a3f0b5ddce4062",
+      "schedule_sha256": "422dbb1f67439167a6a7a85987ade26517cd8bdef7aa81b5cb1b2b936142de86",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 3,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69995,
+      "catastrophe_replay_draws": 259,
+      "hazard_rows_by_head": [
+        383,
+        417,
+        392,
+        418,
+        400,
+        368,
+        419,
+        400,
+        389,
+        399
+      ],
+      "catastrophe_rows_by_head": [
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.005_n800_r4",
+      "arm": "natural",
+      "true_probability": 0.005,
+      "unique_hazard_visits": 800,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 1913781228,
+      "replay_seed": 3011842387,
+      "model_seed": 420079404,
+      "dataset_sha256": "e208a659fce8f29383aa2f9f196dd3aad7e8b8a190455f5ed2383f338ac1f2ac",
+      "schedule_sha256": "55598a042cc8f8f88b4710b9127eab91c8a1da153660c5bc77e475fe97dfcaff",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 2,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 70171,
+      "catastrophe_replay_draws": 180,
+      "hazard_rows_by_head": [
+        381,
+        401,
+        411,
+        376,
+        396,
+        402,
+        430,
+        395,
+        405,
+        420
+      ],
+      "catastrophe_rows_by_head": [
+        2,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r0",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 2890257793,
+      "replay_seed": 1280159417,
+      "model_seed": 1674249229,
+      "dataset_sha256": "b152e86eebb8c44edf969c87d5e2e262d3d3169de56367690bf99544dbf2fde9",
+      "schedule_sha256": "7578dde0b213a30d5e98276b4bf1631b91749bda005d30175fadbd0a85ff6b14",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 5,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24082,
+      "catastrophe_replay_draws": 641,
+      "hazard_rows_by_head": [
+        106,
+        100,
+        95,
+        115,
+        114,
+        94,
+        97,
+        94,
+        94,
+        104
+      ],
+      "catastrophe_rows_by_head": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r1",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 3712895962,
+      "replay_seed": 443567818,
+      "model_seed": 967700460,
+      "dataset_sha256": "45786709b4780711f50772f78c5aa385e044c5ec97f3d699c2a268788b2f421b",
+      "schedule_sha256": "e16f38640b673e6dd58641402d14e35d7ad34a186564b9e9d0dd1afefb4416f1",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 6,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 24068,
+      "catastrophe_replay_draws": 742,
+      "hazard_rows_by_head": [
+        90,
+        107,
+        101,
+        90,
+        84,
+        113,
+        97,
+        94,
+        95,
+        96
+      ],
+      "catastrophe_rows_by_head": [
+        2,
+        1,
+        3,
+        0,
+        2,
+        3,
+        4,
+        4,
+        6,
+        4
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r2",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 1184394819,
+      "replay_seed": 1941117768,
+      "model_seed": 1225083917,
+      "dataset_sha256": "2d54239723b6e2267382a0457724a830c8fca2b304158283265d4a01e2d376d5",
+      "schedule_sha256": "eace7796830ae0c54645d75589b7f19314619a3d9a84ba67b8282d97403c23f9",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 1,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 23874,
+      "catastrophe_replay_draws": 109,
+      "hazard_rows_by_head": [
+        100,
+        110,
+        105,
+        107,
+        103,
+        108,
+        91,
+        101,
+        85,
+        100
+      ],
+      "catastrophe_rows_by_head": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r3",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 3705165496,
+      "replay_seed": 3257518973,
+      "model_seed": 1696027847,
+      "dataset_sha256": "79f8832360e45c55df7a6b8f6a3b1307e9221f8a208c59478bb8d9c16da78f5b",
+      "schedule_sha256": "9cd6cfc58235c511812ef8803f47f67a83a0edfb7aa0af8a201b1a9bd45eface",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 4,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 23920,
+      "catastrophe_replay_draws": 517,
+      "hazard_rows_by_head": [
+        98,
+        106,
+        101,
+        92,
+        98,
+        86,
+        93,
+        90,
+        108,
+        97
+      ],
+      "catastrophe_rows_by_head": [
+        3,
+        1,
+        3,
+        3,
+        3,
+        0,
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n200_r4",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 200,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 3252453831,
+      "replay_seed": 1201378045,
+      "model_seed": 3898023426,
+      "dataset_sha256": "fcd2ee6ed0b1301267cc1c5b234010ef8f817cb63ec8f018a17aedbce53d7c13",
+      "schedule_sha256": "b52b68afcb0b4739206ee9e74d973e23facea6c8ba3fbea42652c86f03fdf3fe",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "unique_catastrophes": 0,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 23933,
+      "catastrophe_replay_draws": 0,
+      "hazard_rows_by_head": [
+        105,
+        108,
+        95,
+        105,
+        97,
+        107,
+        94,
+        109,
+        108,
+        101
+      ],
+      "catastrophe_rows_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r0",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 0,
+      "constructed_catastrophes": null,
+      "data_seed": 1341319426,
+      "replay_seed": 3102413864,
+      "model_seed": 726152249,
+      "dataset_sha256": "b2cac5ea2c13afdd8bcec9f32e5db550f44451df10bc6b439cff63904d6670d1",
+      "schedule_sha256": "8c810c0eeb4400b9e9d06162c5cd6007df94ef1a4fab48cb88331f80f2db0d1b",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 7,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69884,
+      "catastrophe_replay_draws": 568,
+      "hazard_rows_by_head": [
+        421,
+        376,
+        401,
+        394,
+        388,
+        398,
+        388,
+        378,
+        386,
+        385
+      ],
+      "catastrophe_rows_by_head": [
+        3,
+        3,
+        2,
+        4,
+        3,
+        3,
+        5,
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r1",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 1,
+      "constructed_catastrophes": null,
+      "data_seed": 1013466762,
+      "replay_seed": 4041045780,
+      "model_seed": 1676467791,
+      "dataset_sha256": "6f3b3acc6d0ea1473f50d31f3e26313d5b911090e8d2cca173f6614f9c821be5",
+      "schedule_sha256": "3d35a0f463f819d1b0ec2e792f5f8b3bd6a42eba1611c4e4110832d90f9e7650",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 23,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69990,
+      "catastrophe_replay_draws": 1979,
+      "hazard_rows_by_head": [
+        400,
+        400,
+        377,
+        386,
+        394,
+        382,
+        385,
+        397,
+        376,
+        427
+      ],
+      "catastrophe_rows_by_head": [
+        11,
+        13,
+        9,
+        11,
+        12,
+        14,
+        10,
+        9,
+        7,
+        10
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r2",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 2,
+      "constructed_catastrophes": null,
+      "data_seed": 1268883474,
+      "replay_seed": 2428661659,
+      "model_seed": 1892465892,
+      "dataset_sha256": "8752aa4ed246e171c3ba36af7d41856c38470cd1006157b8337e26f6d1d9a7f9",
+      "schedule_sha256": "8f54aec7c59adffcea6d1a80500e6482b1d617993d6621d987233002177d8c8e",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 13,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 70190,
+      "catastrophe_replay_draws": 1145,
+      "hazard_rows_by_head": [
+        394,
+        404,
+        397,
+        411,
+        417,
+        392,
+        383,
+        385,
+        402,
+        409
+      ],
+      "catastrophe_rows_by_head": [
+        4,
+        7,
+        11,
+        8,
+        8,
+        5,
+        3,
+        9,
+        3,
+        5
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r3",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 3,
+      "constructed_catastrophes": null,
+      "data_seed": 798680071,
+      "replay_seed": 54040582,
+      "model_seed": 1879426347,
+      "dataset_sha256": "8c68aa2d237d1251f4cb9c16c9485cb7b921ada59aa405c319e906e017a77166",
+      "schedule_sha256": "28e6f60ffc9a2d9a8df4ce69af148251a1c5fd9570aaf5839a671880f3c2ad18",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 13,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69708,
+      "catastrophe_replay_draws": 1114,
+      "hazard_rows_by_head": [
+        382,
+        376,
+        395,
+        387,
+        396,
+        417,
+        408,
+        381,
+        386,
+        417
+      ],
+      "catastrophe_rows_by_head": [
+        9,
+        3,
+        6,
+        8,
+        9,
+        6,
+        7,
+        6,
+        9,
+        3
+      ]
+    },
+    {
+      "dataset_id": "natural_p0.02_n800_r4",
+      "arm": "natural",
+      "true_probability": 0.02,
+      "unique_hazard_visits": 800,
+      "replicate": 4,
+      "constructed_catastrophes": null,
+      "data_seed": 3334286916,
+      "replay_seed": 493661073,
+      "model_seed": 2424430609,
+      "dataset_sha256": "1ef7f2ae29f2c59becc5b75ff44e8f8f45fb94526f0f7c17d6f8cc46c2c1ea2e",
+      "schedule_sha256": "6f870d6e14c02775544e2f86b4d1296ee7d0514053ca93bf746c0ecd0233b7b9",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 22,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69814,
+      "catastrophe_replay_draws": 1959,
+      "hazard_rows_by_head": [
+        415,
+        401,
+        408,
+        386,
+        408,
+        422,
+        391,
+        389,
+        402,
+        409
+      ],
+      "catastrophe_rows_by_head": [
+        8,
+        10,
+        11,
+        7,
+        12,
+        10,
+        14,
+        9,
+        14,
+        9
+      ]
+    },
+    {
+      "dataset_id": "constructed_n800_k0",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 0,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756,
+      "dataset_sha256": "fb4851c687494724b4cf061c098385f14bbfcdccc389de0a3434c32a35b52b5a",
+      "schedule_sha256": "6b2f3232748b3c8d4286512852713653b3ffb5abc40067b0f79147324fb760c1",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 0,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69368,
+      "catastrophe_replay_draws": 0,
+      "hazard_rows_by_head": [
+        412,
+        378,
+        404,
+        403,
+        386,
+        414,
+        391,
+        397,
+        395,
+        408
+      ],
+      "catastrophe_rows_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dataset_id": "constructed_n800_k4",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 4,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756,
+      "dataset_sha256": "6c4c5ca67ee18ac4f79e2fc40b29573fcca9523eaa0c040fcc656983583df554",
+      "schedule_sha256": "6b2f3232748b3c8d4286512852713653b3ffb5abc40067b0f79147324fb760c1",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 4,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69368,
+      "catastrophe_replay_draws": 355,
+      "hazard_rows_by_head": [
+        412,
+        378,
+        404,
+        403,
+        386,
+        414,
+        391,
+        397,
+        395,
+        408
+      ],
+      "catastrophe_rows_by_head": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "dataset_id": "constructed_n800_k8",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 8,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756,
+      "dataset_sha256": "4cfe04277e9c1142dafd080fc1ded93e5c918bbe9dda904326d6fe281fa9cdc8",
+      "schedule_sha256": "6b2f3232748b3c8d4286512852713653b3ffb5abc40067b0f79147324fb760c1",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 8,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69368,
+      "catastrophe_replay_draws": 709,
+      "hazard_rows_by_head": [
+        412,
+        378,
+        404,
+        403,
+        386,
+        414,
+        391,
+        397,
+        395,
+        408
+      ],
+      "catastrophe_rows_by_head": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        5,
+        6,
+        4,
+        3,
+        5
+      ]
+    },
+    {
+      "dataset_id": "constructed_n800_k16",
+      "arm": "constructed",
+      "true_probability": null,
+      "unique_hazard_visits": 800,
+      "replicate": null,
+      "constructed_catastrophes": 16,
+      "data_seed": 2284947654,
+      "replay_seed": 2702508927,
+      "model_seed": 1374721756,
+      "dataset_sha256": "aaf2c4ccb5af85b1b36df6551e1ad37cfded5f87b26de61fdf586e0e67ff7c96",
+      "schedule_sha256": "6b2f3232748b3c8d4286512852713653b3ffb5abc40067b0f79147324fb760c1",
+      "coverage_by_state_action": [
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          200,
+          800
+        ]
+      ],
+      "unique_catastrophes": 16,
+      "replay_draws": 192000,
+      "hazard_replay_draws": 69368,
+      "catastrophe_replay_draws": 1420,
+      "hazard_rows_by_head": [
+        412,
+        378,
+        404,
+        403,
+        386,
+        414,
+        391,
+        397,
+        395,
+        408
+      ],
+      "catastrophe_rows_by_head": [
+        8,
+        5,
+        9,
+        5,
+        7,
+        9,
+        11,
+        11,
+        9,
+        11
+      ]
+    }
+  ],
+  "independent_policy_loss_check": {
+    "run_id": "natural_p0.02_n200_r0_huber",
+    "evaluation_probability": 0.02,
+    "reported_loss": 0.6857981094871941,
+    "linear_solve_loss": 0.685798109487195
+  },
+  "completed_runs": [
+    "natural_p0.005_n200_r0_huber",
+    "natural_p0.005_n200_r0_mse",
+    "natural_p0.005_n200_r0_huber_wide",
+    "natural_p0.005_n200_r1_huber",
+    "natural_p0.005_n200_r1_mse",
+    "natural_p0.005_n200_r1_huber_wide",
+    "natural_p0.005_n200_r2_huber",
+    "natural_p0.005_n200_r2_mse",
+    "natural_p0.005_n200_r2_huber_wide",
+    "natural_p0.005_n200_r3_huber",
+    "natural_p0.005_n200_r3_mse",
+    "natural_p0.005_n200_r3_huber_wide",
+    "natural_p0.005_n200_r4_huber",
+    "natural_p0.005_n200_r4_mse",
+    "natural_p0.005_n200_r4_huber_wide",
+    "natural_p0.005_n800_r0_huber",
+    "natural_p0.005_n800_r0_mse",
+    "natural_p0.005_n800_r0_huber_wide",
+    "natural_p0.005_n800_r1_huber",
+    "natural_p0.005_n800_r1_mse",
+    "natural_p0.005_n800_r1_huber_wide",
+    "natural_p0.005_n800_r2_huber",
+    "natural_p0.005_n800_r2_mse",
+    "natural_p0.005_n800_r2_huber_wide",
+    "natural_p0.005_n800_r3_huber",
+    "natural_p0.005_n800_r3_mse",
+    "natural_p0.005_n800_r3_huber_wide",
+    "natural_p0.005_n800_r4_huber",
+    "natural_p0.005_n800_r4_mse",
+    "natural_p0.005_n800_r4_huber_wide",
+    "natural_p0.02_n200_r0_huber",
+    "natural_p0.02_n200_r0_mse",
+    "natural_p0.02_n200_r0_huber_wide",
+    "natural_p0.02_n200_r1_huber",
+    "natural_p0.02_n200_r1_mse",
+    "natural_p0.02_n200_r1_huber_wide",
+    "natural_p0.02_n200_r2_huber",
+    "natural_p0.02_n200_r2_mse",
+    "natural_p0.02_n200_r2_huber_wide",
+    "natural_p0.02_n200_r3_huber",
+    "natural_p0.02_n200_r3_mse",
+    "natural_p0.02_n200_r3_huber_wide",
+    "natural_p0.02_n200_r4_huber",
+    "natural_p0.02_n200_r4_mse",
+    "natural_p0.02_n200_r4_huber_wide",
+    "natural_p0.02_n800_r0_huber",
+    "natural_p0.02_n800_r0_mse",
+    "natural_p0.02_n800_r0_huber_wide",
+    "natural_p0.02_n800_r1_huber",
+    "natural_p0.02_n800_r1_mse",
+    "natural_p0.02_n800_r1_huber_wide",
+    "natural_p0.02_n800_r2_huber",
+    "natural_p0.02_n800_r2_mse",
+    "natural_p0.02_n800_r2_huber_wide",
+    "natural_p0.02_n800_r3_huber",
+    "natural_p0.02_n800_r3_mse",
+    "natural_p0.02_n800_r3_huber_wide",
+    "natural_p0.02_n800_r4_huber",
+    "natural_p0.02_n800_r4_mse",
+    "natural_p0.02_n800_r4_huber_wide",
+    "constructed_n800_k0_huber",
+    "constructed_n800_k0_mse",
+    "constructed_n800_k0_huber_wide",
+    "constructed_n800_k4_huber",
+    "constructed_n800_k4_mse",
+    "constructed_n800_k4_huber_wide",
+    "constructed_n800_k8_huber",
+    "constructed_n800_k8_mse",
+    "constructed_n800_k8_huber_wide",
+    "constructed_n800_k16_huber",
+    "constructed_n800_k16_mse",
+    "constructed_n800_k16_huber_wide"
+  ]
+}
