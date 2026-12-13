@@ -170,6 +170,19 @@ each audit array follows `run_id` and `evaluation_probability`. The remaining ax
 of `q_samples` are head, state, and action. Read the archive with
 `np.load(path, allow_pickle=False)`.
 
+## Online cutoff confirmation
+
+The [frozen protocol](../results/confirmation/cliff_trap_v1/PROTOCOL.md) pairs
+Huber cutoff 1, Huber cutoff 20, and MSE on fresh online seeds. The original
+160-run grid stays intact. The fresh panels use constant catastrophe size and
+passive exploration. Each panel has separate manifests and completed run
+shards because legacy run IDs omit the Huber cutoff. Online comparisons include
+changes in the evidence each learner collects after its policy changes.
+The [results report](../results/confirmation/cliff_trap_v1/analysis/README.md)
+includes the paired estimates and separate seed cohorts. The
+[model index](../results/confirmation/cliff_trap_v1/analysis/task_05_models.csv)
+links the six reserved inference artifacts and timing measurements.
+
 ## Counting reference
 
 The [counting reference](../results/counting_reference/cliff_trap_v1/README.md)

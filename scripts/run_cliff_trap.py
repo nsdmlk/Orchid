@@ -86,6 +86,8 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
 
 def run_job(job: dict, out_dir: str) -> list[dict]:
     import torch
+    save_inference = job.get("save_inference", False)
+    run_started = time.perf_counter() if save_inference else None
     torch.set_num_threads(1)
     mdp = make_cliff_trap(**job["environment"])
     oracle = solve_mdp_value_iteration(mdp.P, mdp.R_mean, mdp.gamma, mdp.terminal_mask)
@@ -125,10 +127,52 @@ def run_job(job: dict, out_dir: str) -> list[dict]:
             "policy_value_loss": max(0.0, float(mdp.init_dist @ (oracle.v_star - value))),
         }
 
+    def save_final_model(agent, training_wall_seconds):
+        run_wall_seconds = time.perf_counter() - run_started
+        weights = out.with_suffix(".pt")
+        temporary = weights.with_suffix(".pt.tmp")
+        state_dict = {key: tensor.detach().cpu() for key, tensor in agent.online.state_dict().items()}
+        with temporary.open("wb") as f:
+            torch.save(state_dict, f)
+        temporary.replace(weights)
+        _write_json(out.with_suffix(".model.json"), {
+            "schema_version": 1,
+            "run_id": job["run_id"],
+            "weights_file": weights.name,
+            "weights_sha256": hashlib.sha256(weights.read_bytes()).hexdigest(),
+            "format": "PyTorch online-network state_dict with trainable and frozen prior tensors",
+            "model_class": "src.agents.bootstrapped_dqn.BootstrappedQNet",
+            "architecture": {
+                "n_heads": agent.cfg.n_heads,
+                "n_states": agent.n_states,
+                "n_actions": agent.n_actions,
+                "hidden_dim": agent.cfg.hidden_dim,
+                "prior_scale": agent.cfg.prior_scale,
+            },
+            "agent": asdict(agent.cfg),
+            "environment": job["environment"],
+            "training": job["training"],
+            "training_device": str(agent.device),
+            "mode": job["mode"],
+            "seed": job["seed"],
+            "environment_seed": job["environment_seed"],
+            "timing": {
+                "online_training_wall_seconds": training_wall_seconds,
+                "run_wall_seconds_before_model_export": run_wall_seconds,
+                "clock": "time.perf_counter elapsed seconds",
+                "online_training_scope": (
+                    "Episode rollouts, replay bookkeeping, and optimizer updates after initialization. "
+                    "Checkpoint evaluation and file I/O are excluded."
+                ),
+                "run_scope": "Worker setup, online training, checkpoint evaluation, and NPZ writes.",
+            },
+        })
+
     rows = run_experiment(
         mdp, mode=job["mode"], seed=job["seed"], environment_seed=job["environment_seed"],
         agent_cfg=BootstrappedDQNConfig(**job["agent"]), oracle=oracle,
-        checkpoint_callback=checkpoint, **job["training"],
+        checkpoint_callback=checkpoint, final_model_callback=save_final_model if save_inference else None,
+        **job["training"],
     )
     for row in rows:
         row.update(run_id=job["run_id"], environment_seed=job["environment_seed"],

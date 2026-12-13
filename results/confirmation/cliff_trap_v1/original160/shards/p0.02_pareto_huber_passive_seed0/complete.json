@@ -1,0 +1,71 @@
+{
+  "job": {
+    "run_id": "p0.02_pareto_huber_passive_seed0",
+    "environment": {
+      "corridor_length": 4,
+      "gamma": 0.95,
+      "safe_reward": 0.2,
+      "success_reward": 1.0,
+      "catastrophe_mean": 10.0,
+      "pareto_alpha": 3.0,
+      "catastrophe_prob": 0.02,
+      "loss_distribution": "pareto"
+    },
+    "agent": {
+      "n_heads": 10,
+      "hidden_dim": 64,
+      "prior_scale": 1.0,
+      "lr": 0.001,
+      "batch_size": 64,
+      "buffer_size": 50000,
+      "mask_prob": 0.5,
+      "target_tau": 0.05,
+      "ucb_coef": 1.0,
+      "td_weight_beta": 0.0,
+      "grad_clip": 10.0,
+      "loss_type": "huber",
+      "huber_delta": 1.0
+    },
+    "training": {
+      "n_episodes": 1000,
+      "max_steps": 30,
+      "eval_checkpoints": [
+        50,
+        100,
+        200,
+        400,
+        600,
+        1000
+      ],
+      "update_every": 4,
+      "eps_start": 0.5,
+      "eps_end": 0.05
+    },
+    "mode": "passive",
+    "seed": 0,
+    "environment_seed": 3778831485
+  },
+  "provenance": {
+    "schema_version": 1,
+    "budget": "full",
+    "protocol_sha256": "75a419a384dba37ed33397d583cc611c376dfdbe30cb23781f30fd48b0bac40d",
+    "source_paths": [
+      "src/envs/tabular_mdps.py",
+      "src/envs/reward_noise.py",
+      "src/agents/bootstrapped_dqn.py",
+      "src/oracle.py",
+      "src/train_loop.py",
+      "scripts/run_cliff_trap.py"
+    ],
+    "source_sha256": "3154733336bc8b7982309fd821ace7dbfd2320252b83f8e56feceace1a10d670",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "panel": "original160",
+    "config_sha256": "7f4b5e0605f7f1cdc7559c7927274a437575563d751afbe05f95fe49ad7deead"
+  },
+  "artifacts_sha256": {
+    "metrics.csv": "f7341d2803ea7d1737937762c66954199d5591183c5be4dc73a113e5ce5ed3ab",
+    "p0.02_pareto_huber_passive_seed0.npz": "f09e5580d2aa88594f8613585e438dd1d8cc755830f149b72b788bf66c18dd27"
+  }
+}

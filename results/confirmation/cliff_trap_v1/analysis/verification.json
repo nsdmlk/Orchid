@@ -1,0 +1,49 @@
+{
+  "protocol_sha256": "75a419a384dba37ed33397d583cc611c376dfdbe30cb23781f30fd48b0bac40d",
+  "training_source_sha256": "3154733336bc8b7982309fd821ace7dbfd2320252b83f8e56feceace1a10d670",
+  "verified_run_count": 260,
+  "verified_checkpoint_count": 1560,
+  "verified_metric_csv_row_count": 3120,
+  "value_absolute_tolerance": 1e-08,
+  "independent_policy_losses": [
+    {
+      "panel": "original160",
+      "run_id": "p0.02_constant_huber_passive_seed0",
+      "episode": 1000,
+      "active_policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "policy_value_loss": 0.6857981094871941,
+      "independent_linear_solve": 0.685798109487195
+    },
+    {
+      "panel": "confirmation80",
+      "run_id": "p0.02_constant_huber_passive_seed1000",
+      "episode": 1000,
+      "active_policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "policy_value_loss": 0.6857981094871941,
+      "independent_linear_solve": 0.685798109487195
+    },
+    {
+      "panel": "confirmation20",
+      "run_id": "p0.02_constant_huber_passive_seed1000",
+      "episode": 1000,
+      "active_policy": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "policy_value_loss": 0.0,
+      "independent_linear_solve": 4.440892098500626e-16
+    }
+  ]
+}

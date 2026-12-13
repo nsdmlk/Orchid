@@ -1,0 +1,38 @@
+{
+  "provenance": {
+    "schema_version": 1,
+    "budget": "full",
+    "protocol_sha256": "75a419a384dba37ed33397d583cc611c376dfdbe30cb23781f30fd48b0bac40d",
+    "source_paths": [
+      "src/envs/tabular_mdps.py",
+      "src/envs/reward_noise.py",
+      "src/agents/bootstrapped_dqn.py",
+      "src/oracle.py",
+      "src/train_loop.py",
+      "scripts/run_cliff_trap.py"
+    ],
+    "source_sha256": "3154733336bc8b7982309fd821ace7dbfd2320252b83f8e56feceace1a10d670",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "git_head_at_start": "ae90493c3890feadf95a45d16f5d7f1efb9e646a",
+  "status": "complete",
+  "panels": {
+    "original160": {
+      "status": "complete",
+      "completed_runs": 160,
+      "expected_runs": 160
+    },
+    "confirmation80": {
+      "status": "complete",
+      "completed_runs": 80,
+      "expected_runs": 80
+    },
+    "confirmation20": {
+      "status": "complete",
+      "completed_runs": 20,
+      "expected_runs": 20
+    }
+  }
+}
