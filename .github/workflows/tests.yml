@@ -1,0 +1,80 @@
+name: Unit tests
+
+on:
+  push:
+    branches:
+      - experiment/cliff-trap-fixed-replay
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'configs/**'
+      - 'docs/cliff_trap_boundary_d3.md'
+      - 'results/cliff_trap_boundary/04A_v1/**'
+      - 'results/cliff_trap_boundary/04B_v1/**'
+      - 'results/cliff_trap_boundary/04B2_v1/**'
+      - 'results/cliff_trap_boundary/04C_v1/**'
+      - 'results/cliff_trap_boundary/04D_v1/**'
+      - 'results/cliff_trap_boundary/04D2_v1/**'
+      - 'results/cliff_trap_pilot/**'
+      - 'results/confirmation/cliff_trap_v1/**'
+      - 'results/counting_reference/cliff_trap_v1/**'
+      - 'results/fixed_replay/cliff_trap_v1/**'
+      - 'requirements.txt'
+      - 'pyproject.toml'
+      - '.github/ci/**'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'configs/**'
+      - 'docs/cliff_trap_boundary_d3.md'
+      - 'results/cliff_trap_boundary/04A_v1/**'
+      - 'results/cliff_trap_boundary/04B_v1/**'
+      - 'results/cliff_trap_boundary/04B2_v1/**'
+      - 'results/cliff_trap_boundary/04C_v1/**'
+      - 'results/cliff_trap_boundary/04D_v1/**'
+      - 'results/cliff_trap_boundary/04D2_v1/**'
+      - 'results/cliff_trap_pilot/**'
+      - 'results/confirmation/cliff_trap_v1/**'
+      - 'results/counting_reference/cliff_trap_v1/**'
+      - 'results/fixed_replay/cliff_trap_v1/**'
+      - 'requirements.txt'
+      - 'pyproject.toml'
+      - '.github/ci/**'
+      - '.github/workflows/tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Tests compare tracked fixtures with named historical commits.
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.4'
+      - name: Install CPU test dependencies
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple -r "$GITHUB_WORKSPACE/.github/ci/requirements.txt"
+          python -m pip check
+      - name: Run the unit suite
+        run: python -m unittest discover -s tests -v
