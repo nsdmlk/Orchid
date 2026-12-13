@@ -1,0 +1,143 @@
+{
+  "checked_at": "2026-12-13T23:04:11.104219+08:00",
+  "phase": "pre-training",
+  "suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": true,
+    "tests": 128
+  },
+  "focused": {
+    "command": "python -m unittest discover -s tests -p 'test_cliff_trap_boundary_d3*.py' -v",
+    "passed": true,
+    "tests": 20
+  },
+  "ruff": {
+    "command": "ruff check --isolated --no-cache scripts/*cliff_trap_boundary_d3.py src/cliff_trap_boundary_d3*.py tests/test_cliff_trap_boundary_d3*.py",
+    "passed": true,
+    "version": "0.15.7",
+    "isolated_config_reason": "Existing pyproject.toml contains a single period."
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "machine": "x86_64",
+    "from_environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "torch_threads_at_freeze": 1
+  },
+  "dependency_versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "PyYAML": "6.0.4",
+    "filelock": "4.5.3",
+    "fsspec": "2026.9.0",
+    "Jinja2": "3.1.6",
+    "sympy": "1.14.0",
+    "typing_extensions": "4.16.0"
+  },
+  "torch_cpu_wheel_sha256": "f089c94912c955269a20e5fee6b6a371209b610849c9ece26e908a748d87a723",
+  "tool_versions": {
+    "GitHub CLI": "2.107.0"
+  },
+  "historical_parity": {
+    "command": "python -m scripts.run_cliff_trap_boundary_d3 historical-parity",
+    "job_id": "b10-p0.020-n3200__huber1__dqn",
+    "archive_result_sha256": "bb6ac50aa679163186ddadbf6a8e82c74f4f2196bd41f6636a3d20a6e5d8d499",
+    "archive_protocol_sha256": "d04c57a07c978fe2186d4c030364a3bc2a6440355e9cdbcefa35fe8b06190bfe",
+    "verified_arrays": [
+      "prior_q_samples",
+      "initial_trainable_q_samples",
+      "initial_q_samples",
+      "initial_target_q_samples",
+      "updates",
+      "q_samples",
+      "target_q_samples",
+      "head_unique_hazard_trained",
+      "head_unique_event_trained",
+      "head_hazard_replay_count",
+      "head_event_replay_count",
+      "head_replay_count",
+      "head_pair_support",
+      "head_hazard_count",
+      "head_event_count",
+      "residual_total_count",
+      "residual_linear_count",
+      "gradient_clipped_count",
+      "gradient_norm_max"
+    ],
+    "matched_updates": [
+      750,
+      1000,
+      3000
+    ],
+    "max_active_q_difference": 0.0,
+    "logged_updates": 500,
+    "rng_invariant": true,
+    "versions": {
+      "python": "3.14.4",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu"
+    }
+  },
+  "worker_count_resumption_and_packed_regeneration_smoke": {
+    "passed": true,
+    "jobs": 5,
+    "completed_updates_per_job": 40,
+    "workers_compared": [
+      1,
+      2
+    ],
+    "identical_per_job_npz_sha256": {
+      "smoke-d3-b00-p0.005-n3200__A__huber1.npz": "ef38f9e0859acb2d2c3fc573a85246af081d385cb20d91a44d7b521f0658509e",
+      "smoke-d3-b00-p0.005-n3200__A__huber20.npz": "f60991ff5d3c91ad94b533d555ad72c54e8636a1f3df7974176b4b54938c7dc3",
+      "smoke-d3-b00-p0.020-n3200__A__huber1.npz": "18a277da7a6490322e36a1fe76adb856f1f49ebb05a3bcaede765840e2390c12",
+      "smoke-d3-b00-p0.020-n3200__A__huber20.npz": "b84e8a37f29744488e8e6623119a4616c6b34f83d158efb49bdfbe2df64be519",
+      "smoke-d3-b00-p0.020-n3200__D__huber1.npz": "a052f37422efaec1ff4baaf7581a281d5499fa5694b82d372482f71dde91c9df"
+    },
+    "corruption_applied_to_smoke_only": true,
+    "reused_fits": 4,
+    "retrained_original_fit": 1,
+    "quarantine_records": 1,
+    "regeneration": {
+      "verified_outputs": 25,
+      "byte_identical": true,
+      "members": {
+        "direct_contrasts.csv": "42664882bc8bbcb7efbf9af8c6f31bd633b1befdabdd27fdc56a86cbe2b08e03",
+        "direct_pairs.csv": "776d9a2d72a6b460a2f73b9e8278357e4f7c46061e2976b15102684d3bc26939",
+        "endpoint_cells.csv": "c637d886e158295bf561f0df204e9b31874d8729619d0bd7d6ffbf9692852eb9",
+        "endpoint_contrasts.csv": "716572394d0a6681c32e70339fdb97e96ae30f8becd40c87ed17a7fb092b2a82",
+        "endpoints.csv": "4acac5a358cfcc82b76e57bb847c09092f77fa7e63f01112068b5e8bd97efb86",
+        "figure_endpoints.pdf": "1494f22abee4af3c7b9b1e2e83ee5ed872d29a64ac995189882ed2d769e816a3",
+        "figure_endpoints.png": "93e7b3d6aba9ef3f536c045847474b1b63fef022899d3b63ea12b2b4226e0961",
+        "figure_training_window.pdf": "9fc1ce34446598d8806d72ee0fed777bf8a1dd568daeef71483eb740e8e124e3",
+        "figure_training_window.png": "aefaafc0e2f27b28f6d739168a702379bf2401f3607525c799d58259d962fcbd",
+        "figure_window.csv": "d6dda05f8358aa86b81143ca3490cb9eff100bda0a7a60cfca8e5e7b88dc8b21",
+        "hazard_contrasts.csv": "636ea77ff01674c3ea8e2cd8c6f3ab1010dca2e991d1a59bace2c3bc831ae92f",
+        "hazard_pairs.csv": "101fd169c8fd496da534d4117134baf565ad7affea3b8e8d6f47c7b00ac28e03",
+        "head_endpoints.csv": "88051bbe1ae04e061ec6234ad39f6a494c3964efcb6302927a12e023272465fe",
+        "panel_sources.csv": "f59759458e7c9b6c1cd3cedb1bc55af1e1fcca35cbad7a420bc067aa26633503",
+        "policy_scores.csv": "0c0c3407351fcfa6b1ccb81936f184be3cb60c83ca963374e6a3963b1ea6904d",
+        "predictions.npz": "fa0c03f8849460184e9a5221e66bd2c926e7c3ec42c89cd9ef4e812940d4ca17",
+        "primary_pairs.csv": "388e89f4a2ccc7270e29eccf9899f384b40e621cd8a2a5f512ccb28f343c9905",
+        "reuse_manifest.json": "895a3a2b3c38d5a150f705444c6cd11463438fb4147ae69a2ef579a90024b05b",
+        "run_index.csv": "7cb6903e85012e09f79e30de78ff5cb60aac9a6ccef719010b2d8a85ff5ef201",
+        "statistics.json": "e697ec292f9dfb433906a11e4b1121a6d2d0b727c1c1d57171287e4ea9a7e600",
+        "unanimity_change.csv": "c61f296e8b050a240ab4a2c9d9271327fb46d2337adcacf4d4fd5f05b823a627",
+        "unanimity_change_blocks.csv": "54d0349506f0bc47a276bbcec30e53de83bb5684d7511a787536ea80294a5f13",
+        "verification.json": "93b08cb2fb8d234b072068bbbcc2edf12eb5285029aed1685f4af0736d834ec8",
+        "window_blocks.csv": "b0f34e84dae2766b655db4321a6d6fee9814ad4d470e16a9b45f74d2028e00c4",
+        "window_contrasts.csv": "d8510f16b682f04c5caae99cdc8250aab151fc53b6e01743c9d348cefa1d56db"
+      }
+    }
+  }
+}

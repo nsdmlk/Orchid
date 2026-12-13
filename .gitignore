@@ -248,3 +248,9 @@ __pycache__/
 
 # Local 04D2 review archives
 /results/cliff_trap_boundary/04D2_review_v*/
+
+# Local 04D3 resumable shards, diagnostics and review archives
+/results/cliff_trap_boundary/04D3_v*/shards/
+/results/cliff_trap_boundary/04D3_v*/diagnostics/
+/results/cliff_trap_boundary/04D3_v*/.train.lock
+/results/cliff_trap_boundary/04D3_review_v*/
