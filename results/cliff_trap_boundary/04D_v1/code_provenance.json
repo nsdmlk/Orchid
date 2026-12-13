@@ -1,0 +1,73 @@
+{
+  "head": "5c51d3e17990b75f09687d6016b6f8c6ce5c8afa",
+  "branch": "experiment/cliff-trap-fixed-replay",
+  "status_for_04D_sources": "?? docs/cliff_trap_boundary_d.md\n?? scripts/package_cliff_trap_boundary_d.py\n?? scripts/run_cliff_trap_boundary_d.py\n?? src/cliff_trap_boundary_d_b.py\n?? src/cliff_trap_boundary_d_b_archive.py\n?? src/cliff_trap_boundary_d_c.py\n?? src/cliff_trap_boundary_d_companion.py\n?? src/cliff_trap_boundary_d_figures.py\n?? src/cliff_trap_boundary_d_note.py\n?? tests/test_cliff_trap_boundary_d.py\n?? tests/test_cliff_trap_boundary_d_b.py\n?? tests/test_cliff_trap_boundary_d_c.py\n?? tests/test_cliff_trap_boundary_d_companion.py",
+  "files": {
+    "scripts/run_cliff_trap_boundary_d.py": {
+      "sha256": "4dec3ad5d2fdd40814feba2865079bdcb0a54b14c20dc6f219b3d387b601b21f",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "scripts/package_cliff_trap_boundary_d.py": {
+      "sha256": "4553141645856cf752fcb4588c5628d32c97b4849df6f9b4252284b80d80f755",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d_c.py": {
+      "sha256": "f84938cf91ff9b75d4a8f4491e9f7adcdd7e0080f1d5c3247021d10538ba460a",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d_b.py": {
+      "sha256": "6da07790b91216c982de721ef40767ffbe7185d240d9b2670f797b62e473273a",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d_b_archive.py": {
+      "sha256": "69cc6cd24ab77085adfd766836cfecac47f7680d6a7baa6a904d85821c07b3fe",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d_companion.py": {
+      "sha256": "bf0a76d709cf05141942e8944fa5bbf08ca63ad977112c92cf34207aafc851ff",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d_figures.py": {
+      "sha256": "eff7456f57f6520b2aa9bd6cc03c6dd6efdfdbb59f7053ec5b1937336731eb82",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d_note.py": {
+      "sha256": "5a1e4650e9c89691ef4336e645574401b20dfac61c908e2312fb6a8445c77ec0",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "docs/cliff_trap_boundary_d.md": {
+      "sha256": "4e2214e7adc90e1af8befaf2fec7626345b8c6a3514013cca228f0550aced0ac",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "tests/test_cliff_trap_boundary_d.py": {
+      "sha256": "fa9d5cdaeaf67a54b8601f069e28f8a0fbbd37d1b2f8f2cffbac8662a5f70266",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "tests/test_cliff_trap_boundary_d_b.py": {
+      "sha256": "4ce6b12b481552d2a394e6362443a43eb3b1aef755e4bd5260ea2a3b84541c0f",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "tests/test_cliff_trap_boundary_d_c.py": {
+      "sha256": "f66cda26b741c1003f83dfa1cc156e7edfab13930dafb1f4d1e7294ed3a78f7f",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "tests/test_cliff_trap_boundary_d_companion.py": {
+      "sha256": "4c9fec4e552001f7c3741aa5d6a48bf166c3364109e81a0e2c8a412b6f45a17a",
+      "sha256_at_head": null,
+      "differs": true
+    }
+  },
+  "uncommitted_content_inventory_sha256": "5bb72bf80d3c830c56ec90017b264e102538de39d0b2b9f194791a57fd524446"
+}

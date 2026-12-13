@@ -1,0 +1,4 @@
+p,N,blocks,analytical_probability,joint_ideal,joint_ideal_rate,joint_and_fitted_wrong_unanimous,joint_and_fitted_wrong_unanimous_rate
+0.02,200,20,0.41901130601632536,6,0.3,3,0.15
+0.02,800,20,0.7686995500399807,16,0.8,7,0.35
+0.02,3200,20,0.9974413665357619,20,1.0,11,0.55

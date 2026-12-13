@@ -242,3 +242,6 @@ __pycache__/
 !/results/confirmation/cliff_trap_v1/confirmation80/shards/p0.02_constant_mse_passive_seed1000/*
 !/results/confirmation/cliff_trap_v1/confirmation20/shards/p0.005_constant_huber_passive_seed1000/*
 !/results/confirmation/cliff_trap_v1/confirmation20/shards/p0.02_constant_huber_passive_seed1000/*
+
+# Local 04D review archives
+/results/cliff_trap_boundary/04D_review_v*/

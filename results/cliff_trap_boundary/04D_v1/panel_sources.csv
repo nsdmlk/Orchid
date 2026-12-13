@@ -1,0 +1,12 @@
+panel,statistic,figure_table,support_table,original_source,independent_unit
+1A,Covered starts and errors,figure_1_primary.csv,c_primary_blocks.csv; c_cells.csv,04C / high-risk N=3200 at 3000 updates,20 base blocks; coverage numerator and denominator are separate
+1B,Size at true hazard .020,figure_1_size.csv,c_cells.csv; c_growth_blocks.csv,"04C / all high-risk blocks, 3000 updates",20 paired blocks per size
+1C,Size at true hazard .005,figure_1_size.csv,c_cells.csv,"04C / low-risk subset, 3000 updates",10 paired blocks per size
+1D,Joint ideal event and fitted intersection,c_joint_evidence.csv,c_evidence_blocks.csv; c_theory.csv,"04C / same unique masked rows, high-risk games",20 blocks per size; analytical probabilities have no fitted learner
+2A–B,Checkpoint trajectories for G,figure_2_trajectories.csv; figure_2_checkpoints.csv,c_continuation_endpoints.csv,04C / long high-risk N=3200 blocks,Same 10 blocks at all budgets
+2C–D,Errors at each agreement threshold,figure_2_checkpoints.csv,c_continuation_endpoints.csv; c_continuation_pairs.csv,04C / long high-risk N=3200 blocks,Counts over all 10 blocks
+2E–F,True loss and per-head gap error,figure_2_checkpoints.csv,c_continuation_endpoints.csv,04C / long high-risk N=3200 blocks,Block means; head errors first aggregated within fit
+3A,Population and empirical ideal boundaries,B_boundaries.csv,04A/cutoff_curve.csv; 04A/switches.csv,04A / four active-state ideal solves,Theory; no fitted observations
+"3B–C, 3E–F",Constructed cutoff grid and fitting errors,figure_3_gaps.csv,B_cutoff_blocks.csv; B_controlled_response_blocks.csv,"04B / k=16 of 800, 3000 updates",20 blocks at each cutoff in each mask design; shaded P10–P90
+3D,Forecast misses,figure_3_misses.csv,B_forecast_summary.csv,"04B and exploratory 04B2 / ordinary masks, k=16 of 800",20 profiles of six dependent cutoffs
+S1,Counting by observed evidence and true hazard,companion_counting_plot.csv,companion_counting_comparisons.csv,Pilot final episode and natural fixed replay,One observed history per run or dataset; availability shown explicitly

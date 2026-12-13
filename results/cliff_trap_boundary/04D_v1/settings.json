@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Training-free audit of completed constant-loss studies",
+  "training_updates": 0,
+  "command": "python -m scripts.run_cliff_trap_boundary_d --output results/cliff_trap_boundary/04D_v1",
+  "input_root_arguments": {
+    "pilot": "results/cliff_trap_pilot",
+    "fixed": "results/fixed_replay/cliff_trap_v1",
+    "counting": "results/counting_reference/cliff_trap_v1",
+    "confirmation": "results/confirmation/cliff_trap_v1",
+    "04a": "results/cliff_trap_boundary/04A_v1",
+    "04b": "results/cliff_trap_boundary/04B_v1",
+    "04b2": "results/cliff_trap_boundary/04B2_v1",
+    "04c": "results/cliff_trap_boundary/04C_v1"
+  },
+  "root_selection": {
+    "pilot": {
+      "override": false
+    },
+    "fixed": {
+      "override": false
+    },
+    "counting": {
+      "override": false
+    },
+    "confirmation": {
+      "override": false
+    },
+    "04a": {
+      "override": false
+    },
+    "04b": {
+      "override": false
+    },
+    "04b2": {
+      "override": false
+    },
+    "04c": {
+      "override": false
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu",
+      "matplotlib": "3.11.2",
+      "pandas": "3.1.2",
+      "PyYAML": "6.0.4"
+    }
+  },
+  "primary": {
+    "study": "04C",
+    "architecture": "dqn",
+    "p": 0.02,
+    "N": 3200,
+    "updates": 3000,
+    "contrast": "Huber 1 minus Huber 20 wrong unanimity",
+    "blocks": 20,
+    "bootstrap_seed": 2026121404,
+    "bootstrap_draws": 20000
+  },
+  "decision_rule": "Argmax of saved Q mean in archived precision. Exact fitted ties choose safe. Head agreement is the vote share for that action. Use frozen ideal tolerances separately.",
+  "scope": "No refits, new online trajectories or new Pareto comparisons."
+}

@@ -1,0 +1,37 @@
+p,N,variant,event,count,all,rate,mean_policy_loss
+0.02,200,huber1,Wrong start,20,20,1.0,0.6857981094871942
+0.02,800,huber1,Wrong start,17,20,0.85,0.582928393064115
+0.02,3200,huber1,Wrong start,20,20,1.0,0.6857981094871942
+0.02,200,huber1,Wrong and unanimous,7,20,0.35,0.6857981094871942
+0.02,800,huber1,Wrong and unanimous,8,20,0.4,0.582928393064115
+0.02,3200,huber1,Wrong and unanimous,11,20,0.55,0.6857981094871942
+0.02,200,huber20,Wrong start,2,20,0.1,0.06857981094871941
+0.02,800,huber20,Wrong start,2,20,0.1,0.06857981094871941
+0.02,3200,huber20,Wrong start,0,20,0.0,0.0
+0.02,200,huber20,Wrong and unanimous,0,20,0.0,0.06857981094871941
+0.02,800,huber20,Wrong and unanimous,0,20,0.0,0.06857981094871941
+0.02,3200,huber20,Wrong and unanimous,0,20,0.0,0.0
+0.02,200,mse,Wrong start,2,20,0.1,0.06857981094871941
+0.02,800,mse,Wrong start,2,20,0.1,0.06857981094871941
+0.02,3200,mse,Wrong start,0,20,0.0,0.0
+0.02,200,mse,Wrong and unanimous,0,20,0.0,0.06857981094871941
+0.02,800,mse,Wrong and unanimous,0,20,0.0,0.06857981094871941
+0.02,3200,mse,Wrong and unanimous,0,20,0.0,0.0
+0.005,200,huber1,Wrong start,0,10,0.0,0.0
+0.005,800,huber1,Wrong start,0,10,0.0,0.0
+0.005,3200,huber1,Wrong start,0,10,0.0,0.0
+0.005,200,huber1,Wrong and unanimous,0,10,0.0,0.0
+0.005,800,huber1,Wrong and unanimous,0,10,0.0,0.0
+0.005,3200,huber1,Wrong and unanimous,0,10,0.0,0.0
+0.005,200,huber20,Wrong start,6,10,0.6,0.1644414280559178
+0.005,800,huber20,Wrong start,6,10,0.6,0.1644414280559178
+0.005,3200,huber20,Wrong start,2,10,0.2,0.054813809351972595
+0.005,200,huber20,Wrong and unanimous,1,10,0.1,0.1644414280559178
+0.005,800,huber20,Wrong and unanimous,0,10,0.0,0.1644414280559178
+0.005,3200,huber20,Wrong and unanimous,0,10,0.0,0.054813809351972595
+0.005,200,mse,Wrong start,6,10,0.6,0.1644414280559178
+0.005,800,mse,Wrong start,6,10,0.6,0.1644414280559178
+0.005,3200,mse,Wrong start,2,10,0.2,0.054813809351972595
+0.005,200,mse,Wrong and unanimous,0,10,0.0,0.1644414280559178
+0.005,800,mse,Wrong and unanimous,0,10,0.0,0.1644414280559178
+0.005,3200,mse,Wrong and unanimous,0,10,0.0,0.054813809351972595

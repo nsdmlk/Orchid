@@ -1,0 +1,13 @@
+source,learner,loss_distribution,evaluation_probability,observed_evidence,histories,covered,abstentions,zero_events_after_visits,reference_correct_covered,learner_correct_covered,learner_correct_all,reference_mean_policy_loss_covered,learner_mean_policy_loss_covered,learner_mean_policy_loss_all
+online,all,constant,0.005,No visits,2,0,2,0,0,0,0,,,0.274069046759863
+online,all,constant,0.005,"Visits, no events",0,0,0,0,0,0,0,,,
+online,all,constant,0.005,At least one event,10,10,0,0,10,8,8,2.6645352591003757e-15,0.054813809351972595,0.054813809351972595
+online,all,constant,0.02,No visits,2,0,2,0,0,0,2,,,0.0
+online,all,constant,0.02,"Visits, no events",0,0,0,0,0,0,0,,,
+online,all,constant,0.02,At least one event,10,10,0,0,10,5,5,0.0,0.34289905474359705,0.34289905474359705
+fixed_replay,mse,constant,0.005,No visits,0,0,0,0,0,0,0,,,
+fixed_replay,mse,constant,0.005,"Visits, no events",1,1,0,1,1,1,1,2.6645352591003757e-15,0.0,0.0
+fixed_replay,mse,constant,0.005,At least one event,9,9,0,0,8,6,6,0.030452116306654106,0.09135634891995432,0.09135634891995432
+fixed_replay,mse,constant,0.02,No visits,0,0,0,0,0,0,0,,,
+fixed_replay,mse,constant,0.02,"Visits, no events",1,1,0,1,0,0,0,0.6857981094871941,0.6857981094871941,0.6857981094871941
+fixed_replay,mse,constant,0.02,At least one event,9,9,0,0,7,8,8,0.15239957988604313,0.07619978994302157,0.07619978994302157
