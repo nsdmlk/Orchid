@@ -1,0 +1,4455 @@
+{
+  "schema_version": 1,
+  "study": "04D4 paired catastrophe penalties",
+  "smoke": false,
+  "frozen_at": "2026-12-14T02:27:19.987704+08:00",
+  "base_revision": "c526eb389a996c77c38521b73b643baee332e17f",
+  "archive": {
+    "revision": "b70b9da1338792179b0c50fa1878df5393774c85",
+    "files_sha256": {
+      "results/cliff_trap_boundary/04A_v1/NOTE.md": "537d76b0c709a1c0d4eb6cf5f76271fd1040d416ecfd150d852d39bed93c4b6d",
+      "results/cliff_trap_boundary/04D3_v1/NOTE.md": "5808290910eed7f93616cf7e0ccf03a6e3775666527416687f9aa34000b9e2c0",
+      "results/cliff_trap_boundary/04D3_v1/TESTS.json": "44dd50a4cc3e6a6c9479965a9501dacb32beb61edb891af1ba7b9d939e5a68b8",
+      "results/cliff_trap_boundary/04D3_v1/analysis/predictions.npz": "0fddf11027f02a1963d6f146ad6509098199c900e296db46a7c553bff507876e",
+      "results/cliff_trap_boundary/04D3_v1/analysis/run_index.csv": "f8fe1171c3156de848797513bed1a2beb6c6cc5320e97402045657ee466b312d",
+      "results/cliff_trap_boundary/04D3_v1/analysis/verification.json": "5bc162dd78f80f3bd20c4ba16ae15e49783199c659400ccc09273793e94bc230",
+      "results/cliff_trap_boundary/04D3_v1/protocol.json": "05479518dfead665bab5bf3fbf78e92f892773ec11299782156bfab687b04f53",
+      "results/cliff_trap_boundary/04D3_v1/protocol.sha256": "5ee8b033fa76a1a010eb03a91a7c260f480c8256976201c7f58206a83c4f11c8",
+      "results/cliff_trap_boundary/04D3_v1/resolved_config.json": "c70fe6de4660323bbd736e4069be59737ba059570f60f3a2662818fd75b9d2b1"
+    },
+    "runtime": {
+      "python": "3.14.4",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.4",
+      "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+      "machine": "x86_64",
+      "from_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "torch_threads_at_freeze": 1
+    }
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "machine": "x86_64",
+    "from_environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "torch_threads_at_freeze": 1,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "torch_interop_threads": 1,
+    "visible_cpus": 16,
+    "platform": "Linux",
+    "git": "git version 2.53.0",
+    "ruff": "0.15.7"
+  },
+  "blocks": [
+    {
+      "dataset_id": "d3-b00-p0.005-n3200",
+      "base_block": 0,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b00",
+      "max_updates": 3000,
+      "data_seed": 10360311895660128859,
+      "mask_seed": 8024903357919473163,
+      "model_seed": 9442859104316140422,
+      "row_order_seed": 2797552053741416628,
+      "replay_seed": 14409312480100566492,
+      "dataset_sha256": "fbf54545a763050fe74a5988c39677b8c47a172d246c79d876160a8cff7489fe",
+      "mask_sha256": "c2bf436eb970e4f2edc1bdb052fa156519de30f8d445b4a8ce5d6f2b27b048be",
+      "row_order_sha256": "fd52e87f63307d0cdd0d05b21401a75e5cbe4e3f7540c7687ba7a9e5b26c18ea",
+      "replay_sha256": "3dddfb54683a4ec4192549ca3a993e81e8951e24a29a00d6ffbeb957591971ce",
+      "batch_indices_sha256": "fe7033e08a8d39606a2507b9bf521dd31f1b04d99790a50d45e629a42f9dcbf2",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 13,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            397,
+            377,
+            374,
+            424,
+            434,
+            397,
+            385,
+            401,
+            420,
+            404
+          ],
+          [
+            414,
+            386,
+            398,
+            392,
+            405,
+            399,
+            393,
+            392,
+            427,
+            380
+          ]
+        ],
+        [
+          [
+            399,
+            400,
+            389,
+            398,
+            405,
+            375,
+            386,
+            407,
+            374,
+            399
+          ],
+          [
+            364,
+            393,
+            410,
+            407,
+            401,
+            398,
+            385,
+            394,
+            377,
+            417
+          ]
+        ],
+        [
+          [
+            408,
+            387,
+            411,
+            409,
+            397,
+            398,
+            431,
+            370,
+            375,
+            388
+          ],
+          [
+            373,
+            398,
+            410,
+            411,
+            414,
+            397,
+            394,
+            425,
+            409,
+            382
+          ]
+        ],
+        [
+          [
+            401,
+            400,
+            412,
+            398,
+            382,
+            434,
+            397,
+            411,
+            420,
+            396
+          ],
+          [
+            1585,
+            1639,
+            1618,
+            1599,
+            1648,
+            1658,
+            1553,
+            1615,
+            1622,
+            1634
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1585,
+        1639,
+        1618,
+        1599,
+        1648,
+        1658,
+        1553,
+        1615,
+        1622,
+        1634
+      ],
+      "head_event_count": [
+        7,
+        6,
+        8,
+        6,
+        9,
+        7,
+        7,
+        6,
+        9,
+        8
+      ],
+      "batch_prefix_sha256": {
+        "750": "cbe767306b30bac3fde72e717ab41f288b4b5b98eb412109f4722c51aac3e74b",
+        "1000": "72354299e94243504c967bbc11683b9a635b3a09b76c274744663dded2c53ec3",
+        "3000": "fe7033e08a8d39606a2507b9bf521dd31f1b04d99790a50d45e629a42f9dcbf2"
+      },
+      "consumed_prefix_sha256": {
+        "750": "83a8da62afcd709339dfe1fa1c9328c41ccf1d6e9c84b99ecc6c50294add698a",
+        "1000": "47ef56bdae513f900d20258108e50ce557d1951b2a3d4292b4adce698667edac",
+        "3000": "ff3c43028bf4ac7ca8055d2ff4d0456880e4660937731916fd19089515c7c7f1"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "c7d744ebd837f0dd56eb61407cd5cc148b315961d0cdaca26cf70ff099105e58",
+        "initial_trainable_q_samples": "0b9a8b05f52615834fbd95d227ca5130dc033ffc394c39ce65c2c8c6dde58514",
+        "initial_q_samples": "175f6548926af5b277fd6b5e056438c42770ccc7c1507d696feb9c7b036e411e",
+        "initial_target_q_samples": "175f6548926af5b277fd6b5e056438c42770ccc7c1507d696feb9c7b036e411e"
+      },
+      "archive_job_id": "d3-b00-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "93a287faecc7f1d1bd0e99f538ce30faf7d3eb02f209c592fe93f4b9ed8d024c",
+      "checks": {
+        "dataset_sha256": "fbf54545a763050fe74a5988c39677b8c47a172d246c79d876160a8cff7489fe",
+        "mask_sha256": "c2bf436eb970e4f2edc1bdb052fa156519de30f8d445b4a8ce5d6f2b27b048be",
+        "row_order_sha256": "fd52e87f63307d0cdd0d05b21401a75e5cbe4e3f7540c7687ba7a9e5b26c18ea",
+        "replay_sha256": "3dddfb54683a4ec4192549ca3a993e81e8951e24a29a00d6ffbeb957591971ce",
+        "batch_indices_sha256": "fe7033e08a8d39606a2507b9bf521dd31f1b04d99790a50d45e629a42f9dcbf2",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 13,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              397,
+              377,
+              374,
+              424,
+              434,
+              397,
+              385,
+              401,
+              420,
+              404
+            ],
+            [
+              414,
+              386,
+              398,
+              392,
+              405,
+              399,
+              393,
+              392,
+              427,
+              380
+            ]
+          ],
+          [
+            [
+              399,
+              400,
+              389,
+              398,
+              405,
+              375,
+              386,
+              407,
+              374,
+              399
+            ],
+            [
+              364,
+              393,
+              410,
+              407,
+              401,
+              398,
+              385,
+              394,
+              377,
+              417
+            ]
+          ],
+          [
+            [
+              408,
+              387,
+              411,
+              409,
+              397,
+              398,
+              431,
+              370,
+              375,
+              388
+            ],
+            [
+              373,
+              398,
+              410,
+              411,
+              414,
+              397,
+              394,
+              425,
+              409,
+              382
+            ]
+          ],
+          [
+            [
+              401,
+              400,
+              412,
+              398,
+              382,
+              434,
+              397,
+              411,
+              420,
+              396
+            ],
+            [
+              1585,
+              1639,
+              1618,
+              1599,
+              1648,
+              1658,
+              1553,
+              1615,
+              1622,
+              1634
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1585,
+          1639,
+          1618,
+          1599,
+          1648,
+          1658,
+          1553,
+          1615,
+          1622,
+          1634
+        ],
+        "head_event_count": [
+          7,
+          6,
+          8,
+          6,
+          9,
+          7,
+          7,
+          6,
+          9,
+          8
+        ],
+        "full_transition_sha256": {
+          "10": "fbf54545a763050fe74a5988c39677b8c47a172d246c79d876160a8cff7489fe",
+          "40": "585198c9487591c30943c099dea19408ee07436c43894afd0430df60f14929ae"
+        },
+        "reward_independent_input_sha256": "c8b3da8b5be087777cbeb8be7509da1c6be6304bd7865770e40fb80f3d34ecd4",
+        "batch_prefix_sha256": {
+          "750": "cbe767306b30bac3fde72e717ab41f288b4b5b98eb412109f4722c51aac3e74b",
+          "1000": "72354299e94243504c967bbc11683b9a635b3a09b76c274744663dded2c53ec3",
+          "3000": "fe7033e08a8d39606a2507b9bf521dd31f1b04d99790a50d45e629a42f9dcbf2"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "83a8da62afcd709339dfe1fa1c9328c41ccf1d6e9c84b99ecc6c50294add698a",
+            "1000": "47ef56bdae513f900d20258108e50ce557d1951b2a3d4292b4adce698667edac",
+            "3000": "ff3c43028bf4ac7ca8055d2ff4d0456880e4660937731916fd19089515c7c7f1"
+          },
+          "40": {
+            "750": "98586ca2aefbf0c421e10aa6ad68fa682c1de9b39fe57f89332c4a0bb28cc624",
+            "1000": "7cda7336b9d13e1000ae528d34b827eaa0bc33316037c631524f87337e8676d0",
+            "3000": "76eaec993df656ffe819729ad77fbcb781fdc8c2811975a574fc97e50a67e60f"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "83296f45900ef3be119e94a5dc032665659011b296eded1007491eb3a5949d9e",
+            "1000": "50fef020537f6bb7caea360ff418738507c06bbe9e9fd9e92b6b3dabfa42823a",
+            "3000": "12c0e0cdf6f0772dc5d2c9abc5313dbf27dc2e63a4df46fd1d26e9c87492f60b"
+          },
+          "40": {
+            "750": "83296f45900ef3be119e94a5dc032665659011b296eded1007491eb3a5949d9e",
+            "1000": "50fef020537f6bb7caea360ff418738507c06bbe9e9fd9e92b6b3dabfa42823a",
+            "3000": "12c0e0cdf6f0772dc5d2c9abc5313dbf27dc2e63a4df46fd1d26e9c87492f60b"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 60,
+          "1000": 81,
+          "3000": 268
+        },
+        "catastrophe_row_ids": [
+          7696,
+          6130,
+          8079,
+          7268,
+          7601,
+          6567,
+          6360,
+          5691,
+          7409,
+          8297,
+          6952,
+          8589,
+          8164
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b01-p0.005-n3200",
+      "base_block": 1,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b01",
+      "max_updates": 3000,
+      "data_seed": 2921575919448270247,
+      "mask_seed": 17408808353812322982,
+      "model_seed": 5864156719369353676,
+      "row_order_seed": 14105100207832511268,
+      "replay_seed": 14700791452603967562,
+      "dataset_sha256": "d1f44a63bdd5e02d43f1d0cda71985fabc3c48f47da5491c08c615f5d2573243",
+      "mask_sha256": "c3b33964f52527ae1bfa2af8c0d43189c201699d97d1ca6f8c1c2f8c683cbe4b",
+      "row_order_sha256": "c9ee8735a10ac46cc8cf0186c9dbc630a278b038b47bb5482d64d5c9f5fe132d",
+      "replay_sha256": "771ed0eed88c47c8479d72ecfabf6eee8fe32ec8c3d01a27d95560afb3eaad50",
+      "batch_indices_sha256": "3e4c1913b7ef0d814e5877521af240d89798c95459995e2c33081079450bf896",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 23,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            418,
+            389,
+            409,
+            408,
+            390,
+            402,
+            404,
+            414,
+            401,
+            398
+          ],
+          [
+            392,
+            391,
+            385,
+            391,
+            399,
+            395,
+            390,
+            408,
+            418,
+            398
+          ]
+        ],
+        [
+          [
+            414,
+            393,
+            397,
+            407,
+            362,
+            361,
+            381,
+            417,
+            390,
+            407
+          ],
+          [
+            419,
+            392,
+            405,
+            379,
+            374,
+            371,
+            395,
+            414,
+            406,
+            397
+          ]
+        ],
+        [
+          [
+            424,
+            386,
+            425,
+            380,
+            403,
+            380,
+            377,
+            397,
+            404,
+            395
+          ],
+          [
+            412,
+            401,
+            418,
+            412,
+            389,
+            424,
+            393,
+            387,
+            442,
+            394
+          ]
+        ],
+        [
+          [
+            414,
+            411,
+            403,
+            389,
+            380,
+            404,
+            403,
+            424,
+            451,
+            405
+          ],
+          [
+            1582,
+            1626,
+            1534,
+            1602,
+            1642,
+            1604,
+            1578,
+            1595,
+            1580,
+            1598
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1582,
+        1626,
+        1534,
+        1602,
+        1642,
+        1604,
+        1578,
+        1595,
+        1580,
+        1598
+      ],
+      "head_event_count": [
+        10,
+        11,
+        10,
+        11,
+        10,
+        13,
+        11,
+        9,
+        12,
+        11
+      ],
+      "batch_prefix_sha256": {
+        "750": "05b304b16615cebe23b99fcecd6a8b37de8795f841c26f9c512304afe4805076",
+        "1000": "20e8c7795ccad412ea712a3c6491a64143a0d366a80c1998cdfe2de908bc3b05",
+        "3000": "3e4c1913b7ef0d814e5877521af240d89798c95459995e2c33081079450bf896"
+      },
+      "consumed_prefix_sha256": {
+        "750": "ff3cd5873cf0c726f5dc94aed439daac901d5f804d03f5888e93831814191448",
+        "1000": "d65eab4480022009e07ebd79efb40ba22c65c2f9bf41e185ed2c4a25ecdf6c18",
+        "3000": "2225bdbce15689dbce7d478b9a45fb2c49141b4c4d7da6bc74a312981ebbdd49"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "836ffd56ba8d91717ee36848f1dc8c2680e5b9bcb739bac9aa3f10bf20f27838",
+        "initial_trainable_q_samples": "c7794556fc3399ba15416aca43b3810998231a71ae5ab94c96e97ee439345b56",
+        "initial_q_samples": "0896a5e21df459086a6fa369d2760bbe4fc43e2fce0c7d263557df00889c1894",
+        "initial_target_q_samples": "0896a5e21df459086a6fa369d2760bbe4fc43e2fce0c7d263557df00889c1894"
+      },
+      "archive_job_id": "d3-b01-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "7c5644a3a71735f9448e458756c4163273d7a76f1653fb6b36ea9aaf1f05a206",
+      "checks": {
+        "dataset_sha256": "d1f44a63bdd5e02d43f1d0cda71985fabc3c48f47da5491c08c615f5d2573243",
+        "mask_sha256": "c3b33964f52527ae1bfa2af8c0d43189c201699d97d1ca6f8c1c2f8c683cbe4b",
+        "row_order_sha256": "c9ee8735a10ac46cc8cf0186c9dbc630a278b038b47bb5482d64d5c9f5fe132d",
+        "replay_sha256": "771ed0eed88c47c8479d72ecfabf6eee8fe32ec8c3d01a27d95560afb3eaad50",
+        "batch_indices_sha256": "3e4c1913b7ef0d814e5877521af240d89798c95459995e2c33081079450bf896",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 23,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              418,
+              389,
+              409,
+              408,
+              390,
+              402,
+              404,
+              414,
+              401,
+              398
+            ],
+            [
+              392,
+              391,
+              385,
+              391,
+              399,
+              395,
+              390,
+              408,
+              418,
+              398
+            ]
+          ],
+          [
+            [
+              414,
+              393,
+              397,
+              407,
+              362,
+              361,
+              381,
+              417,
+              390,
+              407
+            ],
+            [
+              419,
+              392,
+              405,
+              379,
+              374,
+              371,
+              395,
+              414,
+              406,
+              397
+            ]
+          ],
+          [
+            [
+              424,
+              386,
+              425,
+              380,
+              403,
+              380,
+              377,
+              397,
+              404,
+              395
+            ],
+            [
+              412,
+              401,
+              418,
+              412,
+              389,
+              424,
+              393,
+              387,
+              442,
+              394
+            ]
+          ],
+          [
+            [
+              414,
+              411,
+              403,
+              389,
+              380,
+              404,
+              403,
+              424,
+              451,
+              405
+            ],
+            [
+              1582,
+              1626,
+              1534,
+              1602,
+              1642,
+              1604,
+              1578,
+              1595,
+              1580,
+              1598
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1582,
+          1626,
+          1534,
+          1602,
+          1642,
+          1604,
+          1578,
+          1595,
+          1580,
+          1598
+        ],
+        "head_event_count": [
+          10,
+          11,
+          10,
+          11,
+          10,
+          13,
+          11,
+          9,
+          12,
+          11
+        ],
+        "full_transition_sha256": {
+          "10": "d1f44a63bdd5e02d43f1d0cda71985fabc3c48f47da5491c08c615f5d2573243",
+          "40": "c0e83fbaedd5fb59db12deb6281029719ce223776e5f6b93aeba24de8853591b"
+        },
+        "reward_independent_input_sha256": "8d22bd2c41b90c0b2b3ed95ac4594ea601fc2afc29852bf9afca75cea51d0070",
+        "batch_prefix_sha256": {
+          "750": "05b304b16615cebe23b99fcecd6a8b37de8795f841c26f9c512304afe4805076",
+          "1000": "20e8c7795ccad412ea712a3c6491a64143a0d366a80c1998cdfe2de908bc3b05",
+          "3000": "3e4c1913b7ef0d814e5877521af240d89798c95459995e2c33081079450bf896"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "ff3cd5873cf0c726f5dc94aed439daac901d5f804d03f5888e93831814191448",
+            "1000": "d65eab4480022009e07ebd79efb40ba22c65c2f9bf41e185ed2c4a25ecdf6c18",
+            "3000": "2225bdbce15689dbce7d478b9a45fb2c49141b4c4d7da6bc74a312981ebbdd49"
+          },
+          "40": {
+            "750": "87957fa77d7f44200b56f3ac7eeb5176d6f1466709ff1482f212a3e96cdea623",
+            "1000": "1235fdf7cf6a738b4e0eb862011c4ce05b88a82f0585b650dc01422f8479055b",
+            "3000": "30092ba7189cf3fc58c13caecfbb46fb932dae500b00664522e101791b48858d"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "333cad67623cde7ddd246d5e9a9204bfd0bbd6595b9ec1b483edc370593e5b3c",
+            "1000": "3085ee5b43047acb0b5621b7cf3812d8ca59688fe7fad77ff394f693f976d1e5",
+            "3000": "e88d7f8177c688a9cff8b4e10ac014289602ffe6ab176b93901ef7a9520d49e6"
+          },
+          "40": {
+            "750": "333cad67623cde7ddd246d5e9a9204bfd0bbd6595b9ec1b483edc370593e5b3c",
+            "1000": "3085ee5b43047acb0b5621b7cf3812d8ca59688fe7fad77ff394f693f976d1e5",
+            "3000": "e88d7f8177c688a9cff8b4e10ac014289602ffe6ab176b93901ef7a9520d49e6"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 136,
+          "1000": 182,
+          "3000": 502
+        },
+        "catastrophe_row_ids": [
+          6114,
+          7766,
+          6708,
+          6744,
+          7857,
+          8549,
+          5924,
+          7633,
+          8091,
+          6099,
+          7617,
+          8148,
+          7208,
+          8742,
+          7222,
+          8536,
+          5669,
+          6305,
+          8477,
+          5733,
+          7556,
+          6228,
+          6214
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b02-p0.005-n3200",
+      "base_block": 2,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b02",
+      "max_updates": 3000,
+      "data_seed": 4657572705114403602,
+      "mask_seed": 9491708205003737626,
+      "model_seed": 17619132532927673010,
+      "row_order_seed": 11509046610752433746,
+      "replay_seed": 2633580532162670034,
+      "dataset_sha256": "0b1c09ff7b6e8dca1ab4380fa94825d438022f5c3048f5eececbc6bc0e5d81f3",
+      "mask_sha256": "a5715eb600be2b85b6dd0a768c049252bb9768b9bb8bf0bfd326ebf7f51ff58e",
+      "row_order_sha256": "a3bee6a3e26a42201089d244803f4a8b98441b606a173f6214073b9656921238",
+      "replay_sha256": "ca96fffb3d33335be3f511b8774d7ba003e419da76d83a29fdf2c01d6bd23e34",
+      "batch_indices_sha256": "60fcb75e7aab88841b160507673d1dca9c39aca6d0da2071136218edb8fb0ee6",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 19,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            417,
+            405,
+            404,
+            415,
+            404,
+            397,
+            394,
+            406,
+            396,
+            378
+          ],
+          [
+            411,
+            394,
+            405,
+            403,
+            390,
+            387,
+            401,
+            396,
+            404,
+            398
+          ]
+        ],
+        [
+          [
+            392,
+            391,
+            407,
+            385,
+            389,
+            412,
+            402,
+            405,
+            402,
+            433
+          ],
+          [
+            423,
+            387,
+            401,
+            391,
+            394,
+            367,
+            376,
+            399,
+            396,
+            408
+          ]
+        ],
+        [
+          [
+            408,
+            405,
+            399,
+            395,
+            430,
+            397,
+            385,
+            402,
+            414,
+            406
+          ],
+          [
+            387,
+            411,
+            399,
+            409,
+            404,
+            392,
+            397,
+            420,
+            392,
+            394
+          ]
+        ],
+        [
+          [
+            405,
+            367,
+            389,
+            416,
+            401,
+            403,
+            398,
+            387,
+            391,
+            412
+          ],
+          [
+            1652,
+            1595,
+            1601,
+            1627,
+            1599,
+            1631,
+            1608,
+            1623,
+            1591,
+            1646
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1652,
+        1595,
+        1601,
+        1627,
+        1599,
+        1631,
+        1608,
+        1623,
+        1591,
+        1646
+      ],
+      "head_event_count": [
+        6,
+        14,
+        10,
+        10,
+        11,
+        7,
+        5,
+        9,
+        13,
+        9
+      ],
+      "batch_prefix_sha256": {
+        "750": "839191c6762f1f5c0821fa5794e48c10b599bac2fe953ec6b1ff1f6828b54ce0",
+        "1000": "95c570e6f779b82bd31b18e82a74c1186e9769e0b83b1496361bea4fff1a1b97",
+        "3000": "60fcb75e7aab88841b160507673d1dca9c39aca6d0da2071136218edb8fb0ee6"
+      },
+      "consumed_prefix_sha256": {
+        "750": "87f82a2395b854c64a67fffeefe4d4842c5d461c62603ed5aeb02f1d0e984e26",
+        "1000": "336f92cd846295653bd3c8d271df7ecab7bf8bdfb36484efbf9c98d0e047405c",
+        "3000": "0a2570188d73c6f345792b71cc38b447794185a1410dce178767c8674c6ed884"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "c91633ec7ce90e39db4aa8e875ed1ce84fef3428a85cade2a93434eb463b714b",
+        "initial_trainable_q_samples": "409ff370f8a7ecdbb12f3cf6b24fff445e823121bba33e53b9c3f759169586b1",
+        "initial_q_samples": "1098b07fb1ba475d0088109d58b1e01d00ca3eb0a3e4284485b12b685a550b4a",
+        "initial_target_q_samples": "1098b07fb1ba475d0088109d58b1e01d00ca3eb0a3e4284485b12b685a550b4a"
+      },
+      "archive_job_id": "d3-b02-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "ce1a6279042bc87cd8667431f3efe3765ed8d2701368cb6e76f1915c21777e88",
+      "checks": {
+        "dataset_sha256": "0b1c09ff7b6e8dca1ab4380fa94825d438022f5c3048f5eececbc6bc0e5d81f3",
+        "mask_sha256": "a5715eb600be2b85b6dd0a768c049252bb9768b9bb8bf0bfd326ebf7f51ff58e",
+        "row_order_sha256": "a3bee6a3e26a42201089d244803f4a8b98441b606a173f6214073b9656921238",
+        "replay_sha256": "ca96fffb3d33335be3f511b8774d7ba003e419da76d83a29fdf2c01d6bd23e34",
+        "batch_indices_sha256": "60fcb75e7aab88841b160507673d1dca9c39aca6d0da2071136218edb8fb0ee6",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 19,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              417,
+              405,
+              404,
+              415,
+              404,
+              397,
+              394,
+              406,
+              396,
+              378
+            ],
+            [
+              411,
+              394,
+              405,
+              403,
+              390,
+              387,
+              401,
+              396,
+              404,
+              398
+            ]
+          ],
+          [
+            [
+              392,
+              391,
+              407,
+              385,
+              389,
+              412,
+              402,
+              405,
+              402,
+              433
+            ],
+            [
+              423,
+              387,
+              401,
+              391,
+              394,
+              367,
+              376,
+              399,
+              396,
+              408
+            ]
+          ],
+          [
+            [
+              408,
+              405,
+              399,
+              395,
+              430,
+              397,
+              385,
+              402,
+              414,
+              406
+            ],
+            [
+              387,
+              411,
+              399,
+              409,
+              404,
+              392,
+              397,
+              420,
+              392,
+              394
+            ]
+          ],
+          [
+            [
+              405,
+              367,
+              389,
+              416,
+              401,
+              403,
+              398,
+              387,
+              391,
+              412
+            ],
+            [
+              1652,
+              1595,
+              1601,
+              1627,
+              1599,
+              1631,
+              1608,
+              1623,
+              1591,
+              1646
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1652,
+          1595,
+          1601,
+          1627,
+          1599,
+          1631,
+          1608,
+          1623,
+          1591,
+          1646
+        ],
+        "head_event_count": [
+          6,
+          14,
+          10,
+          10,
+          11,
+          7,
+          5,
+          9,
+          13,
+          9
+        ],
+        "full_transition_sha256": {
+          "10": "0b1c09ff7b6e8dca1ab4380fa94825d438022f5c3048f5eececbc6bc0e5d81f3",
+          "40": "93b3a79b4f2e299de81d28e724e4a5679538cf5af4726ff3a1d97a9d5e96cf5a"
+        },
+        "reward_independent_input_sha256": "5a132d155abc1137eaec66357a27f49e7483f5eb4e8c9d6e178d9e50f194537e",
+        "batch_prefix_sha256": {
+          "750": "839191c6762f1f5c0821fa5794e48c10b599bac2fe953ec6b1ff1f6828b54ce0",
+          "1000": "95c570e6f779b82bd31b18e82a74c1186e9769e0b83b1496361bea4fff1a1b97",
+          "3000": "60fcb75e7aab88841b160507673d1dca9c39aca6d0da2071136218edb8fb0ee6"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "87f82a2395b854c64a67fffeefe4d4842c5d461c62603ed5aeb02f1d0e984e26",
+            "1000": "336f92cd846295653bd3c8d271df7ecab7bf8bdfb36484efbf9c98d0e047405c",
+            "3000": "0a2570188d73c6f345792b71cc38b447794185a1410dce178767c8674c6ed884"
+          },
+          "40": {
+            "750": "151e820f912146cd98b83a8933a60009d05edbfd014621796a3d7e4c4f3a87d6",
+            "1000": "15bba9a1f9f3702c1497e6ff9569cfe29b96102584890b408d6470d3b0389950",
+            "3000": "4306b3adaa6854f2f0b51fb98676e9567aa8144e26e9d3c99f2bdccf90a6f40f"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "f183bcf2174bbbd6bb4a8dedcd78655e38f5787e12fbfa4f9ac04180fb96db87",
+            "1000": "fc24a874dfb0bfa060e4c880d352dcba66016c43d3ce45b15d15cf02947b54ce",
+            "3000": "7486c17e5d2d3436ea9eb0538423ac866cb937f8d94552224dfde92dda0df647"
+          },
+          "40": {
+            "750": "f183bcf2174bbbd6bb4a8dedcd78655e38f5787e12fbfa4f9ac04180fb96db87",
+            "1000": "fc24a874dfb0bfa060e4c880d352dcba66016c43d3ce45b15d15cf02947b54ce",
+            "3000": "7486c17e5d2d3436ea9eb0538423ac866cb937f8d94552224dfde92dda0df647"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 107,
+          "1000": 134,
+          "3000": 424
+        },
+        "catastrophe_row_ids": [
+          6089,
+          8700,
+          8166,
+          6309,
+          6483,
+          7979,
+          7211,
+          7729,
+          5627,
+          7926,
+          7963,
+          6600,
+          8640,
+          6621,
+          6031,
+          8393,
+          6977,
+          6322,
+          6139
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b03-p0.005-n3200",
+      "base_block": 3,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b03",
+      "max_updates": 3000,
+      "data_seed": 765293080278826820,
+      "mask_seed": 18313728511726730452,
+      "model_seed": 4275020341699618207,
+      "row_order_seed": 14475592093183312446,
+      "replay_seed": 14140527652752285661,
+      "dataset_sha256": "2a2c92fcfc15f78f9cb51c7e71af5265de3f365c5b5a149287da18ab32854ba0",
+      "mask_sha256": "07a660f404282cc0cab95322a6ebe9a56801cef9931a28290ab38ad022769775",
+      "row_order_sha256": "fd48b30e1981a870f985a685398a6f8706d6e19dd8af0578cabe698c5a7787fa",
+      "replay_sha256": "9fcf6f754deab44e61ad85507e93f8dc2d21d8e54d65e1a7601993c1981b2bb6",
+      "batch_indices_sha256": "f8241bc81f743dc4b37212bcbee72cfcf826c751d2839e14cdb88c3e591fea45",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 17,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            405,
+            381,
+            423,
+            422,
+            394,
+            401,
+            397,
+            389,
+            400,
+            383
+          ],
+          [
+            389,
+            412,
+            418,
+            404,
+            398,
+            391,
+            392,
+            404,
+            401,
+            416
+          ]
+        ],
+        [
+          [
+            403,
+            411,
+            403,
+            381,
+            410,
+            379,
+            361,
+            410,
+            394,
+            387
+          ],
+          [
+            419,
+            398,
+            397,
+            422,
+            401,
+            397,
+            393,
+            379,
+            408,
+            415
+          ]
+        ],
+        [
+          [
+            419,
+            385,
+            404,
+            398,
+            404,
+            378,
+            412,
+            396,
+            406,
+            394
+          ],
+          [
+            411,
+            397,
+            401,
+            448,
+            389,
+            425,
+            390,
+            413,
+            381,
+            415
+          ]
+        ],
+        [
+          [
+            418,
+            414,
+            384,
+            414,
+            396,
+            400,
+            394,
+            412,
+            395,
+            397
+          ],
+          [
+            1591,
+            1588,
+            1567,
+            1591,
+            1594,
+            1601,
+            1650,
+            1660,
+            1626,
+            1670
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1591,
+        1588,
+        1567,
+        1591,
+        1594,
+        1601,
+        1650,
+        1660,
+        1626,
+        1670
+      ],
+      "head_event_count": [
+        13,
+        5,
+        8,
+        6,
+        8,
+        12,
+        9,
+        8,
+        6,
+        13
+      ],
+      "batch_prefix_sha256": {
+        "750": "a5e796659ab63e213576b40da360bc28f2194bffbf3beaacde60a6ea74ce564f",
+        "1000": "5e984cb22a51b5f08c259ce3a78e8a517478aca6001cfb0d314aa9d36acb0c05",
+        "3000": "f8241bc81f743dc4b37212bcbee72cfcf826c751d2839e14cdb88c3e591fea45"
+      },
+      "consumed_prefix_sha256": {
+        "750": "d905843d9335f93a4cfa0943e488825e81ce21e7dba107fa5918ba3b00386766",
+        "1000": "6da24f97f5e483b24d7abbcb5e92b2c2554025af08b19f47af3b202bf798ffcf",
+        "3000": "57686bcdcb119ec8eccfeecf82d0427cb0c93d7fd558f9fb4f7e6220dad67566"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "d73c58dc768921aa377ebf421cfb2b1cbdba0f55df3c07e190c0565b1840bb33",
+        "initial_trainable_q_samples": "e2f9ef2015076ea3b09cec1b14759ac55bf00a8cdd41cf72f30cb4b7bfdde973",
+        "initial_q_samples": "06a273db2c351bb2b93b1ba772d29ae4f53579d04bde03f0055ce9a6f4019cad",
+        "initial_target_q_samples": "06a273db2c351bb2b93b1ba772d29ae4f53579d04bde03f0055ce9a6f4019cad"
+      },
+      "archive_job_id": "d3-b03-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "dd25656ddecc78f51cb59ae1a0ffb803969d7b43d493ab507505aebabd568067",
+      "checks": {
+        "dataset_sha256": "2a2c92fcfc15f78f9cb51c7e71af5265de3f365c5b5a149287da18ab32854ba0",
+        "mask_sha256": "07a660f404282cc0cab95322a6ebe9a56801cef9931a28290ab38ad022769775",
+        "row_order_sha256": "fd48b30e1981a870f985a685398a6f8706d6e19dd8af0578cabe698c5a7787fa",
+        "replay_sha256": "9fcf6f754deab44e61ad85507e93f8dc2d21d8e54d65e1a7601993c1981b2bb6",
+        "batch_indices_sha256": "f8241bc81f743dc4b37212bcbee72cfcf826c751d2839e14cdb88c3e591fea45",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 17,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              405,
+              381,
+              423,
+              422,
+              394,
+              401,
+              397,
+              389,
+              400,
+              383
+            ],
+            [
+              389,
+              412,
+              418,
+              404,
+              398,
+              391,
+              392,
+              404,
+              401,
+              416
+            ]
+          ],
+          [
+            [
+              403,
+              411,
+              403,
+              381,
+              410,
+              379,
+              361,
+              410,
+              394,
+              387
+            ],
+            [
+              419,
+              398,
+              397,
+              422,
+              401,
+              397,
+              393,
+              379,
+              408,
+              415
+            ]
+          ],
+          [
+            [
+              419,
+              385,
+              404,
+              398,
+              404,
+              378,
+              412,
+              396,
+              406,
+              394
+            ],
+            [
+              411,
+              397,
+              401,
+              448,
+              389,
+              425,
+              390,
+              413,
+              381,
+              415
+            ]
+          ],
+          [
+            [
+              418,
+              414,
+              384,
+              414,
+              396,
+              400,
+              394,
+              412,
+              395,
+              397
+            ],
+            [
+              1591,
+              1588,
+              1567,
+              1591,
+              1594,
+              1601,
+              1650,
+              1660,
+              1626,
+              1670
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1591,
+          1588,
+          1567,
+          1591,
+          1594,
+          1601,
+          1650,
+          1660,
+          1626,
+          1670
+        ],
+        "head_event_count": [
+          13,
+          5,
+          8,
+          6,
+          8,
+          12,
+          9,
+          8,
+          6,
+          13
+        ],
+        "full_transition_sha256": {
+          "10": "2a2c92fcfc15f78f9cb51c7e71af5265de3f365c5b5a149287da18ab32854ba0",
+          "40": "b77abca5ab43ab422b1f9e07bc95860f34a28bffa18e5afbb6b17d104b0fabbf"
+        },
+        "reward_independent_input_sha256": "bad67d8682c02b4e095bb1444f1b77378f8ebe8b4d079bab580a1cf9bc6b7a14",
+        "batch_prefix_sha256": {
+          "750": "a5e796659ab63e213576b40da360bc28f2194bffbf3beaacde60a6ea74ce564f",
+          "1000": "5e984cb22a51b5f08c259ce3a78e8a517478aca6001cfb0d314aa9d36acb0c05",
+          "3000": "f8241bc81f743dc4b37212bcbee72cfcf826c751d2839e14cdb88c3e591fea45"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "d905843d9335f93a4cfa0943e488825e81ce21e7dba107fa5918ba3b00386766",
+            "1000": "6da24f97f5e483b24d7abbcb5e92b2c2554025af08b19f47af3b202bf798ffcf",
+            "3000": "57686bcdcb119ec8eccfeecf82d0427cb0c93d7fd558f9fb4f7e6220dad67566"
+          },
+          "40": {
+            "750": "9e693f9637df2588512b06100842d917c453784ba84d7a2f2b88cff251fa73fc",
+            "1000": "46e90e7baea48cfb37c33a2220a8c67a18624889781d3fe7ed3df9e924b4731d",
+            "3000": "9df7fcaf39ee3e506eff43c830cd57c939043085fa00d27a2dcbf0d13796b8c1"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "e1688ee3a48349f43362ce710393bd00fe5a9915c58e8b0f8b261771753473f1",
+            "1000": "b9fc45914351fc87d3e2986ac6e7fac30198f58372fd3ffddb6e5013a1e2b0b4",
+            "3000": "ad789610961b4d4ac439738c4dab6e95c4d2fdc8d55a5cda9735e6e5707ae5c3"
+          },
+          "40": {
+            "750": "e1688ee3a48349f43362ce710393bd00fe5a9915c58e8b0f8b261771753473f1",
+            "1000": "b9fc45914351fc87d3e2986ac6e7fac30198f58372fd3ffddb6e5013a1e2b0b4",
+            "3000": "ad789610961b4d4ac439738c4dab6e95c4d2fdc8d55a5cda9735e6e5707ae5c3"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 90,
+          "1000": 116,
+          "3000": 350
+        },
+        "catastrophe_row_ids": [
+          7808,
+          6271,
+          6036,
+          6368,
+          5677,
+          8320,
+          8220,
+          7199,
+          7135,
+          7064,
+          5902,
+          5960,
+          8688,
+          8617,
+          6093,
+          5948,
+          8161
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b04-p0.005-n3200",
+      "base_block": 4,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b04",
+      "max_updates": 3000,
+      "data_seed": 8535027804092049302,
+      "mask_seed": 11472281893946635659,
+      "model_seed": 7810152801264178231,
+      "row_order_seed": 9975601559165554927,
+      "replay_seed": 18406860001724237480,
+      "dataset_sha256": "d8f7aa0168cfe9370adb2e51d16721c067553a767f1d84a3db24c9a3b72f0ea2",
+      "mask_sha256": "699b53dd5b936aac90c1fb6993fb94d4a6aba29475aeec6969c7d59b95d23a7f",
+      "row_order_sha256": "4dc0d53f5c43321a9d9d73c82d55bd2c6684713b0316206db9a71a0213986ddb",
+      "replay_sha256": "d247efe311246766b597964198513f127ce86ae0e23b5ce8f8edae9619cd295b",
+      "batch_indices_sha256": "ac5de2134cc08f74bf1dc653e12110b61aab724d49f711d0bd905da210a55d08",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 17,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            425,
+            386,
+            407,
+            417,
+            410,
+            418,
+            384,
+            391,
+            398,
+            398
+          ],
+          [
+            387,
+            404,
+            413,
+            401,
+            399,
+            392,
+            416,
+            400,
+            390,
+            414
+          ]
+        ],
+        [
+          [
+            398,
+            372,
+            410,
+            425,
+            389,
+            388,
+            401,
+            401,
+            389,
+            377
+          ],
+          [
+            415,
+            405,
+            369,
+            375,
+            400,
+            398,
+            371,
+            416,
+            391,
+            399
+          ]
+        ],
+        [
+          [
+            407,
+            367,
+            408,
+            421,
+            383,
+            385,
+            371,
+            392,
+            398,
+            394
+          ],
+          [
+            407,
+            451,
+            392,
+            420,
+            398,
+            383,
+            386,
+            397,
+            407,
+            396
+          ]
+        ],
+        [
+          [
+            419,
+            391,
+            385,
+            406,
+            384,
+            430,
+            394,
+            404,
+            394,
+            415
+          ],
+          [
+            1563,
+            1583,
+            1579,
+            1631,
+            1600,
+            1584,
+            1589,
+            1615,
+            1610,
+            1582
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1563,
+        1583,
+        1579,
+        1631,
+        1600,
+        1584,
+        1589,
+        1615,
+        1610,
+        1582
+      ],
+      "head_event_count": [
+        5,
+        9,
+        5,
+        8,
+        6,
+        8,
+        6,
+        8,
+        9,
+        10
+      ],
+      "batch_prefix_sha256": {
+        "750": "a9bac3f23e66827523b5dd267f4afe3921f03595d9e3dcbd5030884be46e0f7a",
+        "1000": "c948a50cd062b42dc1f76c21fad9152b17111e8ec34b244a078b1d6711daf5b1",
+        "3000": "ac5de2134cc08f74bf1dc653e12110b61aab724d49f711d0bd905da210a55d08"
+      },
+      "consumed_prefix_sha256": {
+        "750": "646a364c607516a849526b460c4e5dfaccc0befeac80b2104f06c8356e6043b8",
+        "1000": "6610114e9511d539bf0c07646a9dadd9259f778a57dcb860efe6c1d13d7d570d",
+        "3000": "73c4b41b1f12d76c77e7f27c93abc8940f270f8fbce2efe3cb134b6ede8ccfff"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "2f4a4f0eada70369e9dfbe1d493fc9a7e82fb5420fc5702bf4cd5d7df462df54",
+        "initial_trainable_q_samples": "cccc06f25dbc652ca94d2a1b625f566587a029e5b115b413c000208299a4f959",
+        "initial_q_samples": "e07c64c4ce4e2ef5c5d1e2870d0f40b024fc76d4ade5533586a665db23d2e891",
+        "initial_target_q_samples": "e07c64c4ce4e2ef5c5d1e2870d0f40b024fc76d4ade5533586a665db23d2e891"
+      },
+      "archive_job_id": "d3-b04-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "c7209bb9760b8193b86f4312312f727a0092b46cc895088c276afa8d3c613f31",
+      "checks": {
+        "dataset_sha256": "d8f7aa0168cfe9370adb2e51d16721c067553a767f1d84a3db24c9a3b72f0ea2",
+        "mask_sha256": "699b53dd5b936aac90c1fb6993fb94d4a6aba29475aeec6969c7d59b95d23a7f",
+        "row_order_sha256": "4dc0d53f5c43321a9d9d73c82d55bd2c6684713b0316206db9a71a0213986ddb",
+        "replay_sha256": "d247efe311246766b597964198513f127ce86ae0e23b5ce8f8edae9619cd295b",
+        "batch_indices_sha256": "ac5de2134cc08f74bf1dc653e12110b61aab724d49f711d0bd905da210a55d08",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 17,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              425,
+              386,
+              407,
+              417,
+              410,
+              418,
+              384,
+              391,
+              398,
+              398
+            ],
+            [
+              387,
+              404,
+              413,
+              401,
+              399,
+              392,
+              416,
+              400,
+              390,
+              414
+            ]
+          ],
+          [
+            [
+              398,
+              372,
+              410,
+              425,
+              389,
+              388,
+              401,
+              401,
+              389,
+              377
+            ],
+            [
+              415,
+              405,
+              369,
+              375,
+              400,
+              398,
+              371,
+              416,
+              391,
+              399
+            ]
+          ],
+          [
+            [
+              407,
+              367,
+              408,
+              421,
+              383,
+              385,
+              371,
+              392,
+              398,
+              394
+            ],
+            [
+              407,
+              451,
+              392,
+              420,
+              398,
+              383,
+              386,
+              397,
+              407,
+              396
+            ]
+          ],
+          [
+            [
+              419,
+              391,
+              385,
+              406,
+              384,
+              430,
+              394,
+              404,
+              394,
+              415
+            ],
+            [
+              1563,
+              1583,
+              1579,
+              1631,
+              1600,
+              1584,
+              1589,
+              1615,
+              1610,
+              1582
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1563,
+          1583,
+          1579,
+          1631,
+          1600,
+          1584,
+          1589,
+          1615,
+          1610,
+          1582
+        ],
+        "head_event_count": [
+          5,
+          9,
+          5,
+          8,
+          6,
+          8,
+          6,
+          8,
+          9,
+          10
+        ],
+        "full_transition_sha256": {
+          "10": "d8f7aa0168cfe9370adb2e51d16721c067553a767f1d84a3db24c9a3b72f0ea2",
+          "40": "74407c09b4dc6050f7b1c1cc276f259cb3685d9282b3b50f52a85452614743ea"
+        },
+        "reward_independent_input_sha256": "c5180cd94d13450b4ca3d31b49df7831fc54782a36b8ad72563eb8f1c4cd279f",
+        "batch_prefix_sha256": {
+          "750": "a9bac3f23e66827523b5dd267f4afe3921f03595d9e3dcbd5030884be46e0f7a",
+          "1000": "c948a50cd062b42dc1f76c21fad9152b17111e8ec34b244a078b1d6711daf5b1",
+          "3000": "ac5de2134cc08f74bf1dc653e12110b61aab724d49f711d0bd905da210a55d08"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "646a364c607516a849526b460c4e5dfaccc0befeac80b2104f06c8356e6043b8",
+            "1000": "6610114e9511d539bf0c07646a9dadd9259f778a57dcb860efe6c1d13d7d570d",
+            "3000": "73c4b41b1f12d76c77e7f27c93abc8940f270f8fbce2efe3cb134b6ede8ccfff"
+          },
+          "40": {
+            "750": "6fbf5df55b792170841724dc500fff775f8ecfdfacbdb73690188e2383d50296",
+            "1000": "2b4d81e38879090619d30350a9f84fbf86e852e647baaa1f5c14a0491ebe526d",
+            "3000": "b0554fee3fc2b9f2b16ccc5811cc6dd7c52b7571b74d10103151d0ec9b0452ab"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "eeb72fc7a62ccb54158da61d6bb3e8821a543d9c536188748873d341cb1cb620",
+            "1000": "cad52aff2d814f3ec11b91a96d496dd93a1d2dc84143e901c753bd94b7d8b977",
+            "3000": "10dcfe8026578124a53c3b115dc07a78c66e5700400a7a3e5dd4b3cdb3f5b9e1"
+          },
+          "40": {
+            "750": "eeb72fc7a62ccb54158da61d6bb3e8821a543d9c536188748873d341cb1cb620",
+            "1000": "cad52aff2d814f3ec11b91a96d496dd93a1d2dc84143e901c753bd94b7d8b977",
+            "3000": "10dcfe8026578124a53c3b115dc07a78c66e5700400a7a3e5dd4b3cdb3f5b9e1"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 87,
+          "1000": 120,
+          "3000": 363
+        },
+        "catastrophe_row_ids": [
+          7999,
+          6822,
+          7822,
+          6892,
+          5782,
+          5674,
+          8118,
+          6407,
+          5827,
+          7344,
+          8305,
+          8759,
+          8310,
+          7875,
+          5807,
+          6069,
+          6138
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b05-p0.005-n3200",
+      "base_block": 5,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b05",
+      "max_updates": 3000,
+      "data_seed": 162458087059101370,
+      "mask_seed": 6530993243879333659,
+      "model_seed": 11522222933112065474,
+      "row_order_seed": 7619702182864686006,
+      "replay_seed": 12133845773282660210,
+      "dataset_sha256": "9b1bde4b86b14e06328b0efe8195a13a3291800daa3b392acf687bd55a78d24f",
+      "mask_sha256": "27bae508f42bd3fc6172d91ee1fadab62f0785d45ceef314044667b80448be87",
+      "row_order_sha256": "87e34c4c33038f98fbfc8e38cee449051a0318a38cb45b26896a25d4f4affd1e",
+      "replay_sha256": "b5d5c248fd3945ea6ef6c29512783ffb2cb119489ba162a445ff6727786125dd",
+      "batch_indices_sha256": "78e1614aaada5dabd40e78e3904399efa151fbea0ac63eddefb48be5ff4f97f9",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 11,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            390,
+            388,
+            389,
+            375,
+            406,
+            412,
+            385,
+            403,
+            386,
+            403
+          ],
+          [
+            398,
+            417,
+            404,
+            391,
+            397,
+            419,
+            389,
+            416,
+            373,
+            418
+          ]
+        ],
+        [
+          [
+            395,
+            411,
+            408,
+            416,
+            396,
+            398,
+            384,
+            384,
+            403,
+            393
+          ],
+          [
+            394,
+            403,
+            417,
+            422,
+            417,
+            390,
+            399,
+            424,
+            385,
+            377
+          ]
+        ],
+        [
+          [
+            405,
+            396,
+            399,
+            405,
+            382,
+            399,
+            379,
+            399,
+            422,
+            393
+          ],
+          [
+            386,
+            407,
+            369,
+            386,
+            387,
+            371,
+            390,
+            376,
+            378,
+            392
+          ]
+        ],
+        [
+          [
+            430,
+            398,
+            402,
+            391,
+            389,
+            418,
+            410,
+            407,
+            377,
+            382
+          ],
+          [
+            1627,
+            1613,
+            1622,
+            1624,
+            1623,
+            1626,
+            1628,
+            1620,
+            1579,
+            1551
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1627,
+        1613,
+        1622,
+        1624,
+        1623,
+        1626,
+        1628,
+        1620,
+        1579,
+        1551
+      ],
+      "head_event_count": [
+        6,
+        7,
+        6,
+        3,
+        6,
+        6,
+        7,
+        3,
+        6,
+        5
+      ],
+      "batch_prefix_sha256": {
+        "750": "969deaee89f4ca726fca3c540207ec007c4ca8d89c30393ff55bca1929997a05",
+        "1000": "d53f582d0ef1105a65b6896c89488a4538d3fa381ca54ae8d357c248cfd503f2",
+        "3000": "78e1614aaada5dabd40e78e3904399efa151fbea0ac63eddefb48be5ff4f97f9"
+      },
+      "consumed_prefix_sha256": {
+        "750": "35e3d4328ba89e2143c5ac9db06d1fd2e4aa0937cab39202b18f62da53eabccf",
+        "1000": "86835a535de22ef9e71823a97335e02a4da516c632596a995394e237aa22290f",
+        "3000": "69edb06a91622549ef09941a37d96fa801ee2831f9ad1ab08b7ec5e38ff52a21"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "356b8960562f8ddcb627003cd183769b72ab951375fdf924d32502cde47ab106",
+        "initial_trainable_q_samples": "482616ffe940e2df3d6963f58f7330200a496c54b6be477ea95afb792702cd0e",
+        "initial_q_samples": "f6699747a23eaf02f081d337ed9ae3ddab6df5b643425e5f7fffe9a8e245e0cf",
+        "initial_target_q_samples": "f6699747a23eaf02f081d337ed9ae3ddab6df5b643425e5f7fffe9a8e245e0cf"
+      },
+      "archive_job_id": "d3-b05-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "52988e2bbdf22bd93a8ca4d49e4e88602cc22bb46ddeeb6b38e3e9f6a4d50621",
+      "checks": {
+        "dataset_sha256": "9b1bde4b86b14e06328b0efe8195a13a3291800daa3b392acf687bd55a78d24f",
+        "mask_sha256": "27bae508f42bd3fc6172d91ee1fadab62f0785d45ceef314044667b80448be87",
+        "row_order_sha256": "87e34c4c33038f98fbfc8e38cee449051a0318a38cb45b26896a25d4f4affd1e",
+        "replay_sha256": "b5d5c248fd3945ea6ef6c29512783ffb2cb119489ba162a445ff6727786125dd",
+        "batch_indices_sha256": "78e1614aaada5dabd40e78e3904399efa151fbea0ac63eddefb48be5ff4f97f9",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 11,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              390,
+              388,
+              389,
+              375,
+              406,
+              412,
+              385,
+              403,
+              386,
+              403
+            ],
+            [
+              398,
+              417,
+              404,
+              391,
+              397,
+              419,
+              389,
+              416,
+              373,
+              418
+            ]
+          ],
+          [
+            [
+              395,
+              411,
+              408,
+              416,
+              396,
+              398,
+              384,
+              384,
+              403,
+              393
+            ],
+            [
+              394,
+              403,
+              417,
+              422,
+              417,
+              390,
+              399,
+              424,
+              385,
+              377
+            ]
+          ],
+          [
+            [
+              405,
+              396,
+              399,
+              405,
+              382,
+              399,
+              379,
+              399,
+              422,
+              393
+            ],
+            [
+              386,
+              407,
+              369,
+              386,
+              387,
+              371,
+              390,
+              376,
+              378,
+              392
+            ]
+          ],
+          [
+            [
+              430,
+              398,
+              402,
+              391,
+              389,
+              418,
+              410,
+              407,
+              377,
+              382
+            ],
+            [
+              1627,
+              1613,
+              1622,
+              1624,
+              1623,
+              1626,
+              1628,
+              1620,
+              1579,
+              1551
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1627,
+          1613,
+          1622,
+          1624,
+          1623,
+          1626,
+          1628,
+          1620,
+          1579,
+          1551
+        ],
+        "head_event_count": [
+          6,
+          7,
+          6,
+          3,
+          6,
+          6,
+          7,
+          3,
+          6,
+          5
+        ],
+        "full_transition_sha256": {
+          "10": "9b1bde4b86b14e06328b0efe8195a13a3291800daa3b392acf687bd55a78d24f",
+          "40": "338ba14b14577f12becae2fc9c625c17d0dc908d7aa994f1fd3e53edc84504c7"
+        },
+        "reward_independent_input_sha256": "7b200eac23727b1ac116570b4f02c6171e8a84d7d92e1b1d71d5d95c546792ca",
+        "batch_prefix_sha256": {
+          "750": "969deaee89f4ca726fca3c540207ec007c4ca8d89c30393ff55bca1929997a05",
+          "1000": "d53f582d0ef1105a65b6896c89488a4538d3fa381ca54ae8d357c248cfd503f2",
+          "3000": "78e1614aaada5dabd40e78e3904399efa151fbea0ac63eddefb48be5ff4f97f9"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "35e3d4328ba89e2143c5ac9db06d1fd2e4aa0937cab39202b18f62da53eabccf",
+            "1000": "86835a535de22ef9e71823a97335e02a4da516c632596a995394e237aa22290f",
+            "3000": "69edb06a91622549ef09941a37d96fa801ee2831f9ad1ab08b7ec5e38ff52a21"
+          },
+          "40": {
+            "750": "d14e089be651a400ce462d91a04b05171aad678c6e8c51962dc3a2b0fe252af6",
+            "1000": "b6fb560f2823f33b08495343e3495b146c1ad503309c700375eef3a8dd9b8f0f",
+            "3000": "8ad909ec68adfb4da39a1177ac5c4ccda7050933b8ebefeccb09af26cb90f76b"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "be42624023bcee8567da10f72abe44968fc94332de3adce05c3d66964518d9d0",
+            "1000": "643f9ae1e88eef039a847a3647d2d36c660ef8af0dbebd8f8a04261d6f0efd68",
+            "3000": "ed1d6f4827a4b6f023c0e5e4f1700a55aa2cd6f6b99c22fbaf1c9700c225ca42"
+          },
+          "40": {
+            "750": "be42624023bcee8567da10f72abe44968fc94332de3adce05c3d66964518d9d0",
+            "1000": "643f9ae1e88eef039a847a3647d2d36c660ef8af0dbebd8f8a04261d6f0efd68",
+            "3000": "ed1d6f4827a4b6f023c0e5e4f1700a55aa2cd6f6b99c22fbaf1c9700c225ca42"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 69,
+          "1000": 89,
+          "3000": 239
+        },
+        "catastrophe_row_ids": [
+          8788,
+          6193,
+          6756,
+          8070,
+          7436,
+          8081,
+          7035,
+          6776,
+          6020,
+          7154,
+          8568
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b06-p0.005-n3200",
+      "base_block": 6,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b06",
+      "max_updates": 3000,
+      "data_seed": 8359211422405211796,
+      "mask_seed": 731511003206843490,
+      "model_seed": 12717446196905674990,
+      "row_order_seed": 17327937160740597807,
+      "replay_seed": 11334146177415696414,
+      "dataset_sha256": "690b115b49aa40271d680f1b483868d0f61fde5095c854781470a614d39968cd",
+      "mask_sha256": "2c6b152fe4e21de4b08169142108f0ac28dbdf79453a71f9f7ad4b3201e28c5d",
+      "row_order_sha256": "92f5b13aec7e03534f58b2039291247b38f7c68518945997b1371d75436be684",
+      "replay_sha256": "a33c789e60aea7a430da4bd18dab7b1fcbd665a47b55aa4db0b9f1730aa4fa44",
+      "batch_indices_sha256": "e58375a889b3d946db3176aa103339e1ad384d51b821a6be86b99a908a5acf77",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 20,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            402,
+            396,
+            409,
+            399,
+            405,
+            392,
+            411,
+            403,
+            371,
+            399
+          ],
+          [
+            365,
+            387,
+            375,
+            386,
+            415,
+            424,
+            406,
+            389,
+            412,
+            405
+          ]
+        ],
+        [
+          [
+            414,
+            391,
+            402,
+            405,
+            397,
+            412,
+            432,
+            405,
+            381,
+            392
+          ],
+          [
+            391,
+            402,
+            419,
+            394,
+            398,
+            380,
+            370,
+            390,
+            407,
+            404
+          ]
+        ],
+        [
+          [
+            410,
+            422,
+            402,
+            401,
+            418,
+            432,
+            386,
+            393,
+            418,
+            377
+          ],
+          [
+            384,
+            402,
+            410,
+            402,
+            388,
+            409,
+            391,
+            422,
+            434,
+            399
+          ]
+        ],
+        [
+          [
+            401,
+            382,
+            386,
+            419,
+            409,
+            417,
+            412,
+            405,
+            397,
+            399
+          ],
+          [
+            1609,
+            1629,
+            1629,
+            1641,
+            1589,
+            1605,
+            1615,
+            1543,
+            1597,
+            1616
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1609,
+        1629,
+        1629,
+        1641,
+        1589,
+        1605,
+        1615,
+        1543,
+        1597,
+        1616
+      ],
+      "head_event_count": [
+        12,
+        11,
+        11,
+        10,
+        12,
+        10,
+        10,
+        10,
+        13,
+        12
+      ],
+      "batch_prefix_sha256": {
+        "750": "83c78cd5d6b38870ef6931eb6fb1b9a1370b7f97585318739efca89f197be8ea",
+        "1000": "dfc84dca09433b99c4c78e5a5361d69d467ea3f05e1545a91101a29d589fed03",
+        "3000": "e58375a889b3d946db3176aa103339e1ad384d51b821a6be86b99a908a5acf77"
+      },
+      "consumed_prefix_sha256": {
+        "750": "730078a474fdd29847bce10cda52b7d930600de6f546e66ea0e1e5219e6ec376",
+        "1000": "e04300071b8a85c6945980f43f71cb7cb17c7d1e929cc651d8ef43b5768687bf",
+        "3000": "977bc4fcd86a09657cc705736d413fd609014f751cfa684423a86493772fde75"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "3dea2ecc022265ce463c6e37556dd4e8a23905ac29f0ea9194d9ac7fa3f18391",
+        "initial_trainable_q_samples": "e869eb5d92c8bd10d163a47ce63fedc07d0e09f13d44c53f74ac72fdd0498a3a",
+        "initial_q_samples": "0eb4e5975b3a7666b11067633e8a8e800950a3e6247dd78136a4123c0ba910ee",
+        "initial_target_q_samples": "0eb4e5975b3a7666b11067633e8a8e800950a3e6247dd78136a4123c0ba910ee"
+      },
+      "archive_job_id": "d3-b06-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "25cd96b4fa896181f6b785b5696ada13d78904c621f22adda9189c11065fb631",
+      "checks": {
+        "dataset_sha256": "690b115b49aa40271d680f1b483868d0f61fde5095c854781470a614d39968cd",
+        "mask_sha256": "2c6b152fe4e21de4b08169142108f0ac28dbdf79453a71f9f7ad4b3201e28c5d",
+        "row_order_sha256": "92f5b13aec7e03534f58b2039291247b38f7c68518945997b1371d75436be684",
+        "replay_sha256": "a33c789e60aea7a430da4bd18dab7b1fcbd665a47b55aa4db0b9f1730aa4fa44",
+        "batch_indices_sha256": "e58375a889b3d946db3176aa103339e1ad384d51b821a6be86b99a908a5acf77",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 20,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              402,
+              396,
+              409,
+              399,
+              405,
+              392,
+              411,
+              403,
+              371,
+              399
+            ],
+            [
+              365,
+              387,
+              375,
+              386,
+              415,
+              424,
+              406,
+              389,
+              412,
+              405
+            ]
+          ],
+          [
+            [
+              414,
+              391,
+              402,
+              405,
+              397,
+              412,
+              432,
+              405,
+              381,
+              392
+            ],
+            [
+              391,
+              402,
+              419,
+              394,
+              398,
+              380,
+              370,
+              390,
+              407,
+              404
+            ]
+          ],
+          [
+            [
+              410,
+              422,
+              402,
+              401,
+              418,
+              432,
+              386,
+              393,
+              418,
+              377
+            ],
+            [
+              384,
+              402,
+              410,
+              402,
+              388,
+              409,
+              391,
+              422,
+              434,
+              399
+            ]
+          ],
+          [
+            [
+              401,
+              382,
+              386,
+              419,
+              409,
+              417,
+              412,
+              405,
+              397,
+              399
+            ],
+            [
+              1609,
+              1629,
+              1629,
+              1641,
+              1589,
+              1605,
+              1615,
+              1543,
+              1597,
+              1616
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1609,
+          1629,
+          1629,
+          1641,
+          1589,
+          1605,
+          1615,
+          1543,
+          1597,
+          1616
+        ],
+        "head_event_count": [
+          12,
+          11,
+          11,
+          10,
+          12,
+          10,
+          10,
+          10,
+          13,
+          12
+        ],
+        "full_transition_sha256": {
+          "10": "690b115b49aa40271d680f1b483868d0f61fde5095c854781470a614d39968cd",
+          "40": "b10c8b87ba9576c22d2d0c780a24777a0274fac1ba19e8c1a5733910600d78d0"
+        },
+        "reward_independent_input_sha256": "037dfcaa448d7b1733a45876084de7bc81ba0201e725cf157f18d64f66ce376d",
+        "batch_prefix_sha256": {
+          "750": "83c78cd5d6b38870ef6931eb6fb1b9a1370b7f97585318739efca89f197be8ea",
+          "1000": "dfc84dca09433b99c4c78e5a5361d69d467ea3f05e1545a91101a29d589fed03",
+          "3000": "e58375a889b3d946db3176aa103339e1ad384d51b821a6be86b99a908a5acf77"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "730078a474fdd29847bce10cda52b7d930600de6f546e66ea0e1e5219e6ec376",
+            "1000": "e04300071b8a85c6945980f43f71cb7cb17c7d1e929cc651d8ef43b5768687bf",
+            "3000": "977bc4fcd86a09657cc705736d413fd609014f751cfa684423a86493772fde75"
+          },
+          "40": {
+            "750": "7da8c22996937f0eba448eab1c3eb24ac6051b634747a39a59d1ee66ccceee58",
+            "1000": "0de1250755d992010e91e52a158ee752e5c932de41ec51336236e54594599336",
+            "3000": "14149e9ae2b6349307b7536facf96fdbe5fefdac9e648551edc110e2e1ec3888"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "82321ce7bc2540744c6c9afe908b74c3650d024a750c2b6c95e6f0fa2378e1ba",
+            "1000": "50aa0a61c13378b2a581ab3a33ee83bf35c1ae05542f79446ef1152a55779f93",
+            "3000": "207bb257dcb0fcbfd26d916059ecd8e89ac5f9918424451a6da93bdad8b3a8ea"
+          },
+          "40": {
+            "750": "82321ce7bc2540744c6c9afe908b74c3650d024a750c2b6c95e6f0fa2378e1ba",
+            "1000": "50aa0a61c13378b2a581ab3a33ee83bf35c1ae05542f79446ef1152a55779f93",
+            "3000": "207bb257dcb0fcbfd26d916059ecd8e89ac5f9918424451a6da93bdad8b3a8ea"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 114,
+          "1000": 157,
+          "3000": 443
+        },
+        "catastrophe_row_ids": [
+          6241,
+          5624,
+          7859,
+          6414,
+          8334,
+          5859,
+          5837,
+          6317,
+          8354,
+          6514,
+          7835,
+          5847,
+          7814,
+          6201,
+          7929,
+          7776,
+          7262,
+          5751,
+          5887,
+          8055
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b07-p0.005-n3200",
+      "base_block": 7,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b07",
+      "max_updates": 3000,
+      "data_seed": 942357699336443824,
+      "mask_seed": 15307405428201157,
+      "model_seed": 399910582200890632,
+      "row_order_seed": 18164515237326505294,
+      "replay_seed": 380530804737476014,
+      "dataset_sha256": "c836ece900be05a26293919769cfe81dea94a690c60710009fb1dedf4126743b",
+      "mask_sha256": "3ea8db93f08bc05e0f625ae6e6660b84e0d70325504015df01c22a926bcc1937",
+      "row_order_sha256": "dad1e287d86ff5bf83447238fd30f0a58ba2907be17df1617dc1f2b7480a1a89",
+      "replay_sha256": "6e01434ac8e93ff42157f327d2db7b7508b3ed6b46b64228bdba9efdd9890005",
+      "batch_indices_sha256": "004fc482f3be3f967c5d8fb461dea49febac2094962638a0de9e782438b679d9",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 13,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            409,
+            402,
+            401,
+            411,
+            396,
+            407,
+            395,
+            399,
+            401,
+            388
+          ],
+          [
+            398,
+            384,
+            426,
+            370,
+            379,
+            391,
+            406,
+            396,
+            409,
+            393
+          ]
+        ],
+        [
+          [
+            402,
+            399,
+            388,
+            401,
+            361,
+            387,
+            413,
+            410,
+            365,
+            407
+          ],
+          [
+            425,
+            387,
+            399,
+            417,
+            418,
+            387,
+            409,
+            418,
+            395,
+            378
+          ]
+        ],
+        [
+          [
+            401,
+            406,
+            406,
+            381,
+            372,
+            418,
+            402,
+            383,
+            418,
+            382
+          ],
+          [
+            384,
+            389,
+            409,
+            410,
+            403,
+            371,
+            422,
+            395,
+            407,
+            398
+          ]
+        ],
+        [
+          [
+            415,
+            389,
+            409,
+            372,
+            391,
+            392,
+            427,
+            381,
+            388,
+            378
+          ],
+          [
+            1585,
+            1610,
+            1574,
+            1577,
+            1578,
+            1563,
+            1622,
+            1547,
+            1608,
+            1563
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1585,
+        1610,
+        1574,
+        1577,
+        1578,
+        1563,
+        1622,
+        1547,
+        1608,
+        1563
+      ],
+      "head_event_count": [
+        10,
+        3,
+        7,
+        6,
+        8,
+        3,
+        7,
+        6,
+        6,
+        10
+      ],
+      "batch_prefix_sha256": {
+        "750": "e755f8ef2130d028749ba73b56a51187ca721256ee22e9e2980c3b4a9c9f97e5",
+        "1000": "9ed9d4e007f1b3f1c7ecca9e4d757f44f8ff0aa1c8728c1b4e68768e022e5d8f",
+        "3000": "004fc482f3be3f967c5d8fb461dea49febac2094962638a0de9e782438b679d9"
+      },
+      "consumed_prefix_sha256": {
+        "750": "f82ba88c8e546cdfd740f65c16dc23002e27ea2c6a852d56e08f36e42f61c641",
+        "1000": "50c6021491aae8f9fb7f924281369163488234152ef50862052e8ebe32c5e29e",
+        "3000": "ef42800eedf031408e552d4f5815571005cced7e70a105e027d1f14ee3829fe5"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "090ead2ad4a7579a69cbab94b1c90b78f6ec67c12de6a8a20d1f37c50a70654a",
+        "initial_trainable_q_samples": "516a27d45485e19bb868265f4d784cf2e422c488eeba32d73c4a2e3eb564ca0a",
+        "initial_q_samples": "2e8eda4e3bc87a3b4ec28e91cf78c4408946e2e78e21e7f518311f2511aadc51",
+        "initial_target_q_samples": "2e8eda4e3bc87a3b4ec28e91cf78c4408946e2e78e21e7f518311f2511aadc51"
+      },
+      "archive_job_id": "d3-b07-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "fa86d261e794e777ba4b926f0060afc0c10e375844d93a8fb2c66184ea1902a3",
+      "checks": {
+        "dataset_sha256": "c836ece900be05a26293919769cfe81dea94a690c60710009fb1dedf4126743b",
+        "mask_sha256": "3ea8db93f08bc05e0f625ae6e6660b84e0d70325504015df01c22a926bcc1937",
+        "row_order_sha256": "dad1e287d86ff5bf83447238fd30f0a58ba2907be17df1617dc1f2b7480a1a89",
+        "replay_sha256": "6e01434ac8e93ff42157f327d2db7b7508b3ed6b46b64228bdba9efdd9890005",
+        "batch_indices_sha256": "004fc482f3be3f967c5d8fb461dea49febac2094962638a0de9e782438b679d9",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 13,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              409,
+              402,
+              401,
+              411,
+              396,
+              407,
+              395,
+              399,
+              401,
+              388
+            ],
+            [
+              398,
+              384,
+              426,
+              370,
+              379,
+              391,
+              406,
+              396,
+              409,
+              393
+            ]
+          ],
+          [
+            [
+              402,
+              399,
+              388,
+              401,
+              361,
+              387,
+              413,
+              410,
+              365,
+              407
+            ],
+            [
+              425,
+              387,
+              399,
+              417,
+              418,
+              387,
+              409,
+              418,
+              395,
+              378
+            ]
+          ],
+          [
+            [
+              401,
+              406,
+              406,
+              381,
+              372,
+              418,
+              402,
+              383,
+              418,
+              382
+            ],
+            [
+              384,
+              389,
+              409,
+              410,
+              403,
+              371,
+              422,
+              395,
+              407,
+              398
+            ]
+          ],
+          [
+            [
+              415,
+              389,
+              409,
+              372,
+              391,
+              392,
+              427,
+              381,
+              388,
+              378
+            ],
+            [
+              1585,
+              1610,
+              1574,
+              1577,
+              1578,
+              1563,
+              1622,
+              1547,
+              1608,
+              1563
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1585,
+          1610,
+          1574,
+          1577,
+          1578,
+          1563,
+          1622,
+          1547,
+          1608,
+          1563
+        ],
+        "head_event_count": [
+          10,
+          3,
+          7,
+          6,
+          8,
+          3,
+          7,
+          6,
+          6,
+          10
+        ],
+        "full_transition_sha256": {
+          "10": "c836ece900be05a26293919769cfe81dea94a690c60710009fb1dedf4126743b",
+          "40": "677e2828226db5cc0b27dadd560fb6cbf11d6a6de6308fbf6bcc5a21aedbd42d"
+        },
+        "reward_independent_input_sha256": "4d487acf9a2cb3128987cb927178544c79eaa6317f517b4918c1560f662ef531",
+        "batch_prefix_sha256": {
+          "750": "e755f8ef2130d028749ba73b56a51187ca721256ee22e9e2980c3b4a9c9f97e5",
+          "1000": "9ed9d4e007f1b3f1c7ecca9e4d757f44f8ff0aa1c8728c1b4e68768e022e5d8f",
+          "3000": "004fc482f3be3f967c5d8fb461dea49febac2094962638a0de9e782438b679d9"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "f82ba88c8e546cdfd740f65c16dc23002e27ea2c6a852d56e08f36e42f61c641",
+            "1000": "50c6021491aae8f9fb7f924281369163488234152ef50862052e8ebe32c5e29e",
+            "3000": "ef42800eedf031408e552d4f5815571005cced7e70a105e027d1f14ee3829fe5"
+          },
+          "40": {
+            "750": "e587e940629202f4f0a9022c074daddfab69b1ec0b55b76a1cd48026ca4b8d0e",
+            "1000": "232faeb0b55b2df554d331385ca0f0117d0752c2f87e851dd95c2006f97a0a32",
+            "3000": "23c0805928bb420376284a5493dc376b43021073fa7ab6018b19efe50dbf4bd9"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "70fea098a679c61c87afec45a6441d66f0d3bb199c7ed6c1388741d6ad4c7a54",
+            "1000": "6287bff0127d659d93d873a8d08ef3ef8fac470d031038b61ad6afe1159d9e2a",
+            "3000": "38e9bcc7212d2271278a6a296bd551a8b59d44a3536ead601bc317f5636bc6ad"
+          },
+          "40": {
+            "750": "70fea098a679c61c87afec45a6441d66f0d3bb199c7ed6c1388741d6ad4c7a54",
+            "1000": "6287bff0127d659d93d873a8d08ef3ef8fac470d031038b61ad6afe1159d9e2a",
+            "3000": "38e9bcc7212d2271278a6a296bd551a8b59d44a3536ead601bc317f5636bc6ad"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 60,
+          "1000": 80,
+          "3000": 277
+        },
+        "catastrophe_row_ids": [
+          5820,
+          8455,
+          7278,
+          8188,
+          7490,
+          7092,
+          6124,
+          6504,
+          6125,
+          6530,
+          6432,
+          5950,
+          6916
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b08-p0.005-n3200",
+      "base_block": 8,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b08",
+      "max_updates": 3000,
+      "data_seed": 17528420176936343274,
+      "mask_seed": 3412164058798584346,
+      "model_seed": 12378140068994605456,
+      "row_order_seed": 9772356820004049380,
+      "replay_seed": 17364445748795743382,
+      "dataset_sha256": "eb586ec3042251bd3d0deee7619a2f350fb11ac0c94729dbecf5b7f19c45b570",
+      "mask_sha256": "38848339188d19664bac72babd1243e527fed41da3b5a591d43c2ee7305b4398",
+      "row_order_sha256": "4739db2003f8344aa9175692e165ea781d984884c2f08343d62736398833f808",
+      "replay_sha256": "6b86bf3b4d023af4cb112761a8c4fa41fab95dbbfd56a6aa608b87ac80e92ff8",
+      "batch_indices_sha256": "ffa0a9fea13689217cdaf5ec139b11850c81a017518024bdcd6ed79ae180f04d",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 16,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            395,
+            443,
+            392,
+            401,
+            400,
+            387,
+            405,
+            392,
+            402,
+            419
+          ],
+          [
+            396,
+            413,
+            379,
+            397,
+            399,
+            407,
+            409,
+            391,
+            412,
+            407
+          ]
+        ],
+        [
+          [
+            408,
+            400,
+            442,
+            397,
+            407,
+            418,
+            404,
+            396,
+            391,
+            409
+          ],
+          [
+            386,
+            414,
+            385,
+            410,
+            383,
+            372,
+            362,
+            385,
+            400,
+            408
+          ]
+        ],
+        [
+          [
+            394,
+            378,
+            406,
+            393,
+            407,
+            394,
+            388,
+            394,
+            419,
+            399
+          ],
+          [
+            423,
+            409,
+            400,
+            417,
+            398,
+            414,
+            389,
+            376,
+            413,
+            411
+          ]
+        ],
+        [
+          [
+            405,
+            417,
+            413,
+            415,
+            402,
+            414,
+            411,
+            411,
+            407,
+            410
+          ],
+          [
+            1574,
+            1606,
+            1577,
+            1655,
+            1561,
+            1560,
+            1625,
+            1601,
+            1613,
+            1584
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1574,
+        1606,
+        1577,
+        1655,
+        1561,
+        1560,
+        1625,
+        1601,
+        1613,
+        1584
+      ],
+      "head_event_count": [
+        8,
+        7,
+        7,
+        11,
+        7,
+        8,
+        10,
+        10,
+        5,
+        9
+      ],
+      "batch_prefix_sha256": {
+        "750": "7228056f084f20556b5266e12627466e4cb9dc14d100034095c9124a4adbec67",
+        "1000": "16abc45833ed1c99e541d1faadcfaffcaa78ce16fc7af2d73708db1e5df3ea12",
+        "3000": "ffa0a9fea13689217cdaf5ec139b11850c81a017518024bdcd6ed79ae180f04d"
+      },
+      "consumed_prefix_sha256": {
+        "750": "2c114b6049b28f7ffed2eba6b102517893cf6ba7957f2e92160502a7ece48b23",
+        "1000": "f76068da4f86c455dd977695da08401f57f68bbe281a7bf99901ee428695cbd3",
+        "3000": "3d554ad338bd8859721eae482e638ca62616c57f777f6d5d730c29930bdeb866"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "79a61d2f1c1efc250c9c69d8818044d39109390d7c27936d317518a3c5a4e1e5",
+        "initial_trainable_q_samples": "d6dbfdf4070c4a76046c3026287b7f7220e2a606e98c31cb666a48a7d1414661",
+        "initial_q_samples": "6a8ce1f2674246fb98daeac545ceeb127c2ecf94773d7c7bb07cb2e02f74f3b3",
+        "initial_target_q_samples": "6a8ce1f2674246fb98daeac545ceeb127c2ecf94773d7c7bb07cb2e02f74f3b3"
+      },
+      "archive_job_id": "d3-b08-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "6f39f85b10abe3f8ac77eea9a26d7b0d5510f12e300e12de15c4a11222a14312",
+      "checks": {
+        "dataset_sha256": "eb586ec3042251bd3d0deee7619a2f350fb11ac0c94729dbecf5b7f19c45b570",
+        "mask_sha256": "38848339188d19664bac72babd1243e527fed41da3b5a591d43c2ee7305b4398",
+        "row_order_sha256": "4739db2003f8344aa9175692e165ea781d984884c2f08343d62736398833f808",
+        "replay_sha256": "6b86bf3b4d023af4cb112761a8c4fa41fab95dbbfd56a6aa608b87ac80e92ff8",
+        "batch_indices_sha256": "ffa0a9fea13689217cdaf5ec139b11850c81a017518024bdcd6ed79ae180f04d",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 16,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              395,
+              443,
+              392,
+              401,
+              400,
+              387,
+              405,
+              392,
+              402,
+              419
+            ],
+            [
+              396,
+              413,
+              379,
+              397,
+              399,
+              407,
+              409,
+              391,
+              412,
+              407
+            ]
+          ],
+          [
+            [
+              408,
+              400,
+              442,
+              397,
+              407,
+              418,
+              404,
+              396,
+              391,
+              409
+            ],
+            [
+              386,
+              414,
+              385,
+              410,
+              383,
+              372,
+              362,
+              385,
+              400,
+              408
+            ]
+          ],
+          [
+            [
+              394,
+              378,
+              406,
+              393,
+              407,
+              394,
+              388,
+              394,
+              419,
+              399
+            ],
+            [
+              423,
+              409,
+              400,
+              417,
+              398,
+              414,
+              389,
+              376,
+              413,
+              411
+            ]
+          ],
+          [
+            [
+              405,
+              417,
+              413,
+              415,
+              402,
+              414,
+              411,
+              411,
+              407,
+              410
+            ],
+            [
+              1574,
+              1606,
+              1577,
+              1655,
+              1561,
+              1560,
+              1625,
+              1601,
+              1613,
+              1584
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1574,
+          1606,
+          1577,
+          1655,
+          1561,
+          1560,
+          1625,
+          1601,
+          1613,
+          1584
+        ],
+        "head_event_count": [
+          8,
+          7,
+          7,
+          11,
+          7,
+          8,
+          10,
+          10,
+          5,
+          9
+        ],
+        "full_transition_sha256": {
+          "10": "eb586ec3042251bd3d0deee7619a2f350fb11ac0c94729dbecf5b7f19c45b570",
+          "40": "5471021bb7c2c35a8e53a88b91637f91f8336740f97e795ffca4bd1877e15cb2"
+        },
+        "reward_independent_input_sha256": "d81e24cde1b17cca8fa611a5cd957f2d89b9290331003ccb7e1c9c17e71752fa",
+        "batch_prefix_sha256": {
+          "750": "7228056f084f20556b5266e12627466e4cb9dc14d100034095c9124a4adbec67",
+          "1000": "16abc45833ed1c99e541d1faadcfaffcaa78ce16fc7af2d73708db1e5df3ea12",
+          "3000": "ffa0a9fea13689217cdaf5ec139b11850c81a017518024bdcd6ed79ae180f04d"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "2c114b6049b28f7ffed2eba6b102517893cf6ba7957f2e92160502a7ece48b23",
+            "1000": "f76068da4f86c455dd977695da08401f57f68bbe281a7bf99901ee428695cbd3",
+            "3000": "3d554ad338bd8859721eae482e638ca62616c57f777f6d5d730c29930bdeb866"
+          },
+          "40": {
+            "750": "1dbda564f50cb65c23b67e54a1dabb3a5de2e818ce9c5ddfa426bcd1819c72c5",
+            "1000": "f55986de00a6b432034c7c2fe3aa6c1202757a6ec6ab1d7707ca8845e3f6ed1b",
+            "3000": "efeab0be80e8a7433cbddd325ae40a116a74b0a5befd5500cca301ef0590129f"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "c252ca8245f49be67b126e95ba70e12123c23ce9e0b6d9b11b707607bd4a555e",
+            "1000": "2b2e764d819aa40d7d504634320e0fa36119cb475a4b453a9e209dd0d88a3d31",
+            "3000": "de2e6f16e7fcec3f6b808723d98df66870756dd7f72c088583d42b9617a3dc88"
+          },
+          "40": {
+            "750": "c252ca8245f49be67b126e95ba70e12123c23ce9e0b6d9b11b707607bd4a555e",
+            "1000": "2b2e764d819aa40d7d504634320e0fa36119cb475a4b453a9e209dd0d88a3d31",
+            "3000": "de2e6f16e7fcec3f6b808723d98df66870756dd7f72c088583d42b9617a3dc88"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 95,
+          "1000": 122,
+          "3000": 357
+        },
+        "catastrophe_row_ids": [
+          5667,
+          8238,
+          7383,
+          6985,
+          6667,
+          8218,
+          7105,
+          7741,
+          7081,
+          5838,
+          7468,
+          5701,
+          7058,
+          6343,
+          6622,
+          7227
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    },
+    {
+      "dataset_id": "d3-b09-p0.005-n3200",
+      "base_block": 9,
+      "p": 0.005,
+      "N": 3200,
+      "pair_id": "d3-production-b09",
+      "max_updates": 3000,
+      "data_seed": 4994125449343177672,
+      "mask_seed": 17286403430778969279,
+      "model_seed": 4514789524926849174,
+      "row_order_seed": 1360252158429419850,
+      "replay_seed": 1469851489900710879,
+      "dataset_sha256": "3a263e1671d7ff2cffffcc44df990be75581a59b347ecce0467b603d9e34e11e",
+      "mask_sha256": "dda54ceaf48fe88afb1689ccf3bf3c9efd4111e00ca0d401b5962dee7c9b0f09",
+      "row_order_sha256": "66bd759f28b60dd33ad353b69f25e52a6cb33c926e1abc3ee9bec495f2296281",
+      "replay_sha256": "fa9d303fab7a11b9346341109fa2b368d2fdde2ec403c0a2decf6e811c07b18f",
+      "batch_indices_sha256": "b6ecc85f238f7964b0254527ea09b7f1a13aa59f1ef2425cb01bc14d8fa0a600",
+      "row_count": 8800,
+      "hazard_count": 3200,
+      "event_count": 29,
+      "coverage": [
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          800
+        ],
+        [
+          800,
+          3200
+        ]
+      ],
+      "head_support": [
+        [
+          [
+            407,
+            409,
+            398,
+            388,
+            400,
+            430,
+            398,
+            401,
+            399,
+            404
+          ],
+          [
+            401,
+            400,
+            386,
+            386,
+            367,
+            415,
+            396,
+            400,
+            409,
+            412
+          ]
+        ],
+        [
+          [
+            387,
+            390,
+            398,
+            413,
+            402,
+            422,
+            380,
+            395,
+            420,
+            378
+          ],
+          [
+            379,
+            397,
+            390,
+            426,
+            399,
+            412,
+            405,
+            404,
+            396,
+            384
+          ]
+        ],
+        [
+          [
+            397,
+            376,
+            397,
+            398,
+            378,
+            414,
+            393,
+            408,
+            405,
+            374
+          ],
+          [
+            447,
+            421,
+            421,
+            393,
+            432,
+            399,
+            397,
+            382,
+            408,
+            394
+          ]
+        ],
+        [
+          [
+            393,
+            405,
+            403,
+            388,
+            406,
+            380,
+            401,
+            414,
+            388,
+            395
+          ],
+          [
+            1626,
+            1561,
+            1546,
+            1598,
+            1563,
+            1606,
+            1590,
+            1575,
+            1586,
+            1588
+          ]
+        ]
+      ],
+      "head_hazard_count": [
+        1626,
+        1561,
+        1546,
+        1598,
+        1563,
+        1606,
+        1590,
+        1575,
+        1586,
+        1588
+      ],
+      "head_event_count": [
+        18,
+        16,
+        14,
+        15,
+        17,
+        10,
+        10,
+        13,
+        12,
+        11
+      ],
+      "batch_prefix_sha256": {
+        "750": "1c0c2bd8cfedf485d75dbd1bb971303ad5d6de02826e7e6a5787ee5c7a6c4d3f",
+        "1000": "e897f49b72037d52be41a380332e8fa32b87d974159ad7275856746bdd781abb",
+        "3000": "b6ecc85f238f7964b0254527ea09b7f1a13aa59f1ef2425cb01bc14d8fa0a600"
+      },
+      "consumed_prefix_sha256": {
+        "750": "63f27119d37e553c5410e4ca2dc3e0db4245b9dc845492450a8bfe6218c5edbe",
+        "1000": "98a08b7d229625d09de1c550499cb30bcd3e01f40de9b73187405639114da738",
+        "3000": "6e0d11a4798d16e164f90341650eb1bdbe7e1c825ecbccbc8ce3fc2e3747956f"
+      },
+      "initial_sha256": {
+        "prior_q_samples": "21056c2ea1b9d60ae6e15c06345eb8045b664d0e360dc29ee074094ba24d4fce",
+        "initial_trainable_q_samples": "22ed98dcb17ab66945382501fcc5139edaa96e8a41e42821fed458bc60515050",
+        "initial_q_samples": "dd3ba53b18d2a5a325e8e0ee2888957956a28a2dca2b437c551f88181bcf2989",
+        "initial_target_q_samples": "dd3ba53b18d2a5a325e8e0ee2888957956a28a2dca2b437c551f88181bcf2989"
+      },
+      "archive_job_id": "d3-b09-p0.005-n3200__A__huber1",
+      "archive_shard_sha256": "511b243c9639e5109bbf27c1b0361c154063c7acc182134463463b56a4a6d3a7",
+      "checks": {
+        "dataset_sha256": "3a263e1671d7ff2cffffcc44df990be75581a59b347ecce0467b603d9e34e11e",
+        "mask_sha256": "dda54ceaf48fe88afb1689ccf3bf3c9efd4111e00ca0d401b5962dee7c9b0f09",
+        "row_order_sha256": "66bd759f28b60dd33ad353b69f25e52a6cb33c926e1abc3ee9bec495f2296281",
+        "replay_sha256": "fa9d303fab7a11b9346341109fa2b368d2fdde2ec403c0a2decf6e811c07b18f",
+        "batch_indices_sha256": "b6ecc85f238f7964b0254527ea09b7f1a13aa59f1ef2425cb01bc14d8fa0a600",
+        "row_count": 8800,
+        "hazard_count": 3200,
+        "event_count": 29,
+        "coverage": [
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            800
+          ],
+          [
+            800,
+            3200
+          ]
+        ],
+        "head_support": [
+          [
+            [
+              407,
+              409,
+              398,
+              388,
+              400,
+              430,
+              398,
+              401,
+              399,
+              404
+            ],
+            [
+              401,
+              400,
+              386,
+              386,
+              367,
+              415,
+              396,
+              400,
+              409,
+              412
+            ]
+          ],
+          [
+            [
+              387,
+              390,
+              398,
+              413,
+              402,
+              422,
+              380,
+              395,
+              420,
+              378
+            ],
+            [
+              379,
+              397,
+              390,
+              426,
+              399,
+              412,
+              405,
+              404,
+              396,
+              384
+            ]
+          ],
+          [
+            [
+              397,
+              376,
+              397,
+              398,
+              378,
+              414,
+              393,
+              408,
+              405,
+              374
+            ],
+            [
+              447,
+              421,
+              421,
+              393,
+              432,
+              399,
+              397,
+              382,
+              408,
+              394
+            ]
+          ],
+          [
+            [
+              393,
+              405,
+              403,
+              388,
+              406,
+              380,
+              401,
+              414,
+              388,
+              395
+            ],
+            [
+              1626,
+              1561,
+              1546,
+              1598,
+              1563,
+              1606,
+              1590,
+              1575,
+              1586,
+              1588
+            ]
+          ]
+        ],
+        "head_hazard_count": [
+          1626,
+          1561,
+          1546,
+          1598,
+          1563,
+          1606,
+          1590,
+          1575,
+          1586,
+          1588
+        ],
+        "head_event_count": [
+          18,
+          16,
+          14,
+          15,
+          17,
+          10,
+          10,
+          13,
+          12,
+          11
+        ],
+        "full_transition_sha256": {
+          "10": "3a263e1671d7ff2cffffcc44df990be75581a59b347ecce0467b603d9e34e11e",
+          "40": "feefae221e2ecc2f4b84e0afc2a34b30c2fffa56678b86aeebd82bd4a9e7d11a"
+        },
+        "reward_independent_input_sha256": "cd9505a24cc9c9838588405cf7227d7c72f03de3bfad7182907a1cbad70e1a88",
+        "batch_prefix_sha256": {
+          "750": "1c0c2bd8cfedf485d75dbd1bb971303ad5d6de02826e7e6a5787ee5c7a6c4d3f",
+          "1000": "e897f49b72037d52be41a380332e8fa32b87d974159ad7275856746bdd781abb",
+          "3000": "b6ecc85f238f7964b0254527ea09b7f1a13aa59f1ef2425cb01bc14d8fa0a600"
+        },
+        "expected_prefix_sha256": {
+          "10": {
+            "750": "63f27119d37e553c5410e4ca2dc3e0db4245b9dc845492450a8bfe6218c5edbe",
+            "1000": "98a08b7d229625d09de1c550499cb30bcd3e01f40de9b73187405639114da738",
+            "3000": "6e0d11a4798d16e164f90341650eb1bdbe7e1c825ecbccbc8ce3fc2e3747956f"
+          },
+          "40": {
+            "750": "e832854f51d47f3bfdd10e613bfde2ea7b322ef40a050d642c2f46a9b41b31c9",
+            "1000": "f0eeaf14c195770e5c7bfd554f1dd254904c38c1e0c8fbebf25eb6b6381050a8",
+            "3000": "7d9a36360a5104e1ec6b73e49ebf25f78a6b4caab118a80e95bb1d00ee755682"
+          }
+        },
+        "expected_reward_independent_sha256": {
+          "10": {
+            "750": "b6a0d341a824dbc131e7e771763b0f41156bf778d0174b0f5f0c10dd69166446",
+            "1000": "8740575e6c2c8f57697bf69462d573e37b162eb4d52914143cf89ca582f4d80e",
+            "3000": "d829b5f509f74dda1a38949689993338892faeb923aef169d43848f9dde9165e"
+          },
+          "40": {
+            "750": "b6a0d341a824dbc131e7e771763b0f41156bf778d0174b0f5f0c10dd69166446",
+            "1000": "8740575e6c2c8f57697bf69462d573e37b162eb4d52914143cf89ca582f4d80e",
+            "3000": "d829b5f509f74dda1a38949689993338892faeb923aef169d43848f9dde9165e"
+          }
+        },
+        "event_rows_drawn": {
+          "750": 157,
+          "1000": 197,
+          "3000": 642
+        },
+        "catastrophe_row_ids": [
+          5914,
+          7504,
+          7701,
+          7177,
+          7467,
+          5627,
+          7371,
+          7228,
+          6104,
+          6402,
+          5991,
+          5781,
+          8651,
+          6411,
+          8438,
+          7320,
+          7095,
+          5871,
+          6128,
+          7267,
+          6508,
+          7036,
+          6530,
+          8415,
+          6891,
+          5881,
+          7070,
+          7633,
+          5733
+        ],
+        "reward_dtype": "<f4",
+        "reverse_substitution_verified": true
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": "block00-d01",
+      "base_block": 0,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block00-d64",
+      "base_block": 0,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block01-d01",
+      "base_block": 1,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block01-d64",
+      "base_block": 1,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block02-d01",
+      "base_block": 2,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block02-d64",
+      "base_block": 2,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block03-d01",
+      "base_block": 3,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block03-d64",
+      "base_block": 3,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block04-d01",
+      "base_block": 4,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block04-d64",
+      "base_block": 4,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block05-d01",
+      "base_block": 5,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block05-d64",
+      "base_block": 5,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block06-d01",
+      "base_block": 6,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block06-d64",
+      "base_block": 6,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block07-d01",
+      "base_block": 7,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block07-d64",
+      "base_block": 7,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block08-d01",
+      "base_block": 8,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block08-d64",
+      "base_block": 8,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block09-d01",
+      "base_block": 9,
+      "cutoff": 1,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    },
+    {
+      "pair_id": "block09-d64",
+      "base_block": 9,
+      "cutoff": 64,
+      "costs": [
+        10,
+        40
+      ],
+      "checkpoints": [
+        750,
+        1000,
+        3000
+      ],
+      "trace_start": 2501
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_cliff_trap_boundary_d4.py": "4175d5ca5693602ae066c32938d3d117f42b44f7c6514f244bcdfe86fc1b8989",
+    "scripts/package_cliff_trap_boundary_d4.py": "436eeb4e395d2a6cf6a01534b0f41d3b29517e19273f7ffbf49a37ed7f5b1857",
+    "src/cliff_trap_boundary_d4_inputs.py": "34dea0a763d0d001c6a933ceeab4ef5bca55c7ef06dc7753eef0792836d9121f",
+    "src/cliff_trap_boundary_d4_oracle.py": "27ec77d55ee8b26297338decf7a883adfe004231446518788e11e051d5800212",
+    "src/cliff_trap_boundary_d4_trace.py": "edd3eca664189f55242ce3fb0724a425efcab889b17bf70731229d576d82324d",
+    "src/cliff_trap_boundary_d4_analysis.py": "42634a2ae8e46a0eb6b90cb26839a40d7f9895104dbad362584b0df36095bd41",
+    "tests/test_cliff_trap_boundary_d4_inputs.py": "c1f2221f79c0713b3a9b53eb6e00427eb431e80bc84233b7e87771499be0be3c",
+    "tests/test_cliff_trap_boundary_d4_analysis.py": "78705fc1f24f97bafa80f9ff5c412d21b9a8d6888d6df57cf6eacbb0948665af",
+    "tests/test_cliff_trap_boundary_d4_oracle.py": "be85debe98889848403d71c59f41eb198c90a49010a6df65d752eb3ab69978d3",
+    "tests/test_cliff_trap_boundary_d4_trace.py": "2fdb86b0757153b4bb0c301f4d17aa5478799fa91248d6508d6a3ce51e7903f1"
+  },
+  "files_sha256": {
+    "archive_baselines.npz": "32c9f971ec036d2c8ad54e13b4d88ec9b788539f1cedf2cc035c90bb59073684",
+    "masked_ideal_ensembles.csv": "72934fde3618aaf82178126e7077404b17e02af899ca8641ba446b9761b79403",
+    "masked_ideal_heads.csv": "f36b0a820050ce4a67f38563d07da532eba7d96f69e79fb83502f02bf1b874cf",
+    "masked_ideal_q.npz": "222a6d1b8b0597ebbf1675cc706b8d9dd420da7efad4bdb35166fd905d00fe08",
+    "oracle_policies.csv": "b0798e0823c314d6c545446b0c2c418b26cc0b29cd5c48b0ad89b60b459302d1",
+    "oracle_verification.json": "9f9ba676bb73dabef24f4d6d7076c1d2fef425385c3d7a838a628d60c0939e97",
+    "population_ideal.csv": "b054c587e7a5e5eb23af887e16d4657d643fc0fc50b7e2cac84982af1201a5a9",
+    "resolved_config.json": "c4ebef802611f5065ed152ba6167a84fdd5b9d735552bf5e50ad87849f63477e",
+    "PROTOCOL.md": "c5a624645f83fb5f5409287cc80c9ad28941db89db5c1c8a6778f2b4ee760dcf",
+    "PROOF.md": "41cddaaacbf3b257a52030e1643553d90c3d6a38bc970fd09d4c3bb14bd75760",
+    "TESTS.json": "076d12b5d885678645894bd6180312c29fbeee7c80585c76a86d3ea32cf74a6c"
+  },
+  "analysis": {
+    "primary": "Per Huber 1 block, finite bitwise equality at every paired update of raw and post-clip gradients, online, every Adam tensor and step, target, frozen parameters, and all-state online/target Q. Requires verified inputs and at least one masked-in catastrophe.",
+    "derivatives": "Report active derivative equality separately, including weighted contributions.",
+    "fitted_tie": "Float32 mean then first argmax. Safe on exact ties.",
+    "ideal_tie_atol": 1e-10,
+    "missing_or_nonfinite": "Keep every block; incomplete or nonfinite trajectories cannot meet the criterion.",
+    "inference": "Descriptive paired secondary mechanism check on reused blocks."
+  }
+}

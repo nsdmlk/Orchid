@@ -1,0 +1,415 @@
+{
+  "true_probability": 0.005,
+  "verified_transition_cases": [
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 0,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 1,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 2,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 3,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 0,
+      "action": 1,
+      "next_state": 1,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 1,
+      "action": 1,
+      "next_state": 2,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 2,
+      "action": 1,
+      "next_state": 3,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 3,
+      "action": 1,
+      "next_state": 0,
+      "reward": 1.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 4,
+      "action": 0,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 0.0,
+      "state": 4,
+      "action": 1,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 0,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 1,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 2,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 3,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 0,
+      "action": 1,
+      "next_state": 1,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 1,
+      "action": 1,
+      "next_state": 2,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 2,
+      "action": 1,
+      "next_state": 3,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 3,
+      "action": 1,
+      "next_state": 4,
+      "reward": -10.0,
+      "terminal": true
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 4,
+      "action": 0,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 10.0,
+      "forced_probability": 1.0,
+      "state": 4,
+      "action": 1,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 0,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 1,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 2,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 3,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 0,
+      "action": 1,
+      "next_state": 1,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 1,
+      "action": 1,
+      "next_state": 2,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 2,
+      "action": 1,
+      "next_state": 3,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 3,
+      "action": 1,
+      "next_state": 0,
+      "reward": 1.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 4,
+      "action": 0,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 0.0,
+      "state": 4,
+      "action": 1,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 0,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 1,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 2,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 3,
+      "action": 0,
+      "next_state": 0,
+      "reward": 0.2,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 0,
+      "action": 1,
+      "next_state": 1,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 1,
+      "action": 1,
+      "next_state": 2,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 2,
+      "action": 1,
+      "next_state": 3,
+      "reward": 0.0,
+      "terminal": false
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 3,
+      "action": 1,
+      "next_state": 4,
+      "reward": -40.0,
+      "terminal": true
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 4,
+      "action": 0,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    },
+    {
+      "cost": 40.0,
+      "forced_probability": 1.0,
+      "state": 4,
+      "action": 1,
+      "next_state": 4,
+      "reward": 0.0,
+      "terminal": true
+    }
+  ],
+  "checked_sampler_paths": 40,
+  "true_policy_cases": 80,
+  "cost_switch": 22.119376002332743,
+  "cutoff_switch_at_cost40": 26.784779122321076,
+  "S": 3.999999999999997,
+  "z": 4.6654031199883335,
+  "A": 0.1345968800116637,
+  "ideal_tie_atol": 1e-10,
+  "oracle_scoring_atol": 1e-08,
+  "independent_ideal_q_atol": 3e-10,
+  "retained_score_atol": 5e-09,
+  "masked_advance_counts_by_cutoff_cost10_then_cost40": {
+    "1": [
+      10,
+      10
+    ],
+    "20": [
+      9,
+      6
+    ],
+    "64": [
+      9,
+      0
+    ],
+    "mean": [
+      9,
+      0
+    ]
+  },
+  "masked_planning_reference": {
+    "1": [
+      10,
+      10
+    ],
+    "20": [
+      9,
+      6
+    ],
+    "64": [
+      9,
+      0
+    ],
+    "mean": [
+      9,
+      0
+    ]
+  },
+  "masked_planning_reference_matches": true,
+  "all_masked_ensembles_supported": true,
+  "optimizer_steps": 0
+}
