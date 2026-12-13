@@ -1,0 +1,40 @@
+{
+  "environment": {
+    "corridor_length": 4,
+    "gamma": 0.95,
+    "safe_reward": 0.2,
+    "success_reward": 1.0,
+    "catastrophe_mean": 10.0,
+    "loss_distribution": "constant"
+  },
+  "agent": {
+    "n_heads": 10,
+    "hidden_dim": 64,
+    "prior_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 64,
+    "buffer_size": 50000,
+    "mask_prob": 0.5,
+    "target_tau": 0.05,
+    "ucb_coef": 1.0,
+    "td_weight_beta": 0.0,
+    "grad_clip": 10.0,
+    "loss_type": "huber",
+    "huber_delta": 1.0
+  },
+  "variants": {
+    "huber1": 1.0,
+    "huber20": 20.0,
+    "mse": null
+  },
+  "device": "cpu",
+  "threads_per_worker": 1,
+  "deterministic_algorithms": true,
+  "hazard_sizes": [
+    200,
+    800,
+    3200
+  ],
+  "hazard_share": 0.36363636363636365,
+  "move_order": "row identities attach to shared uniform draws and independent per-head masks"
+}

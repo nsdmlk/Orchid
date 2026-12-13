@@ -225,3 +225,13 @@ __marimo__/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local copies of reproducible research artifacts
+/results/confirmation/cliff_trap_v1_smoke/
+/results/confirmation/cliff_trap_v1_runner_smoke/
+/results/confirmation/cliff_trap_v1/*/shards/*/*.csv
+/results/confirmation/cliff_trap_v1/*/shards/*/*.npz
+/results/confirmation/cliff_trap_v1/*/shards/*/*.pt
+/results/confirmation/cliff_trap_v1/*/shards/*/*.model.json
+/results/cliff_trap_boundary/04B_v1/inputs_04E/
+/results/cliff_trap_boundary/04C_review_v1/

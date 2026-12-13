@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13T02:31:12.148021+08:00",
+  "protocol_sha256": "d04c57a07c978fe2186d4c030364a3bc2a6440355e9cdbcefa35fe8b06190bfe",
+  "changes_to_frozen_design_or_analyses": [],
+  "note": "Locked implementation of the frozen analyses before opening any production predictions. Source fingerprints are separate because code was completed while fits ran.",
+  "analysis_source_sha256": {
+    "src/cliff_trap_boundary_c_report.py": "85227f76cc9997ff98dfa3896fd2429046040ef1f6b0b09d96d4016171971de5",
+    "src/cliff_trap_boundary_c_metrics.py": "ea28f7012538d1401fed7ab6e141f66f2272d847c7723634b25625047f5ffac5",
+    "src/cliff_trap_boundary_c_stats.py": "e2647cb081176f5751a6c212f73459a02322423c959786011eaf8abc62f8b2ef",
+    "src/cliff_trap_boundary_online.py": "cc7320519f3e77083f57ce280986f385568248dcb1096b17da46a84d63f354d5",
+    "src/cliff_trap_boundary_b_analysis.py": "ccd05f05c517f1f2f5cb8beb6d3e3570204f9d7f7b7232b967cab5d5487303aa"
+  },
+  "reporting_addenda": [
+    "The final README highlights the already specified N=3200 continuation and records the review build command. No estimand, dataset, source hash, or numerical result changed."
+  ]
+}

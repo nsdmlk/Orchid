@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "d04c57a07c978fe2186d4c030364a3bc2a6440355e9cdbcefa35fe8b06190bfe",
+  "fits": 540,
+  "optimizer_steps": 3240000,
+  "workers": 16,
+  "elapsed_seconds": 1988.3746001989994,
+  "paired_initializations_verified": 20,
+  "optimizer_runs_per_fit": 1
+}
