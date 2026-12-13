@@ -1,0 +1,5 @@
+arm,architecture,blocks,mean_paired_gap_difference,d6_5_advance_d6_7_safe,d6_5_safe_d6_7_advance
+primary,dqn,20,-0.0019605159759521484,0,0
+primary,table,20,-0.0015314161777496339,0,0
+controlled,dqn,20,-0.0020799636840820312,3,0
+controlled,table,20,-0.0015937447547912597,0,0

@@ -1,0 +1,18 @@
+{
+  "job_id": "event_count__constructed-b02-k90__ordinary__h1__fixed__dqn",
+  "protocol_sha256": "96fb8ca3936adcebd01828d81e8ea894d821aa4b9d32e020a31072c8e360a961",
+  "result_sha256": "8258b3d34b316516ce2157deebd44dd46ab25483649d4ef04936818408f610d7",
+  "dataset_sha256": "3d5c5c0bb6e004f51fc0ee07a3a1e59a90ba1d4537589f2ed7f90e18cb6bf22c",
+  "schedule_sha256": "0901fdc2a5d8f4636841b77660d47cc276358d501fbf4c2e36f7b301e2346297",
+  "observed_prefix_sha256": {
+    "1000": "200d771246c5b77941f01d38752e1ac55b8a411045fd3dfe80afe25f80f638e7",
+    "3000": "befd7b2969aa2ea36ec74294bf3057efe91a7898381924d6fea0542fbed7e226"
+  },
+  "initial_sha256": {
+    "initial_q_samples": "f523df6f084906716f143d96d333ac3a62dce63eaab03636785639bb4173c8c7",
+    "initial_target_q_samples": "f523df6f084906716f143d96d333ac3a62dce63eaab03636785639bb4173c8c7",
+    "initial_trainable_q_samples": "9735a7434be3f2977af8ae73a03fb41f56decabab160978408721bffb39ec0e1",
+    "prior_q_samples": "86e7fb489590a0d380cc24578928e345bd2a1d1c6c422e7c987bf13317d809a6"
+  },
+  "runtime_seconds": 38.62352682699998
+}

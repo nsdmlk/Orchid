@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-13T01:08:24.981153+08:00",
+  "source": "src/cliff_trap_boundary_b_analysis.py",
+  "sha256_at_freeze": "63bfb07d7598c9b468345ba29d887230fbd5db7b1738ae40a96e7185da4945d8",
+  "sha256_executed": "ccd05f05c517f1f2f5cb8beb6d3e3570204f9d7f7b7232b967cab5d5487303aa",
+  "change": "Use a float32 reduction-error allowance for validation of the historical tail/endpoint join.",
+  "observed_example": {
+    "job_id": "order__constructed_n800_k8__ordinary__mse__original__dqn",
+    "max_abs_archived_full_q_difference": 0.0,
+    "absolute_tail_to_endpoint_gap_difference": 4.76837158203125e-07,
+    "previous_assertion_atol": 1e-07
+  },
+  "validation_atol": "2 * n_heads * eps(float32) * max(1, maximum absolute fitted start Q)",
+  "scope": "Validation only. The raw tail, saved endpoint Q, prediction rules and inferential procedure use their original definitions."
+}

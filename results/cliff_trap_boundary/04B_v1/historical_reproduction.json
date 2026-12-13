@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "job_id": "order__constructed_n800_k8__ordinary__mse__original__dqn",
+      "archived_run_id": "constructed_n800_k8_mse",
+      "archived_scores": 2,
+      "max_abs_q_difference": 0.0,
+      "exact_per_head_q": true
+    },
+    {
+      "job_id": "order__natural_p0.005_n800_r4__ordinary__mse__original__dqn",
+      "archived_run_id": "natural_p0.005_n800_r4_mse",
+      "archived_scores": 1,
+      "max_abs_q_difference": 0.0,
+      "exact_per_head_q": true
+    }
+  ]
+}
