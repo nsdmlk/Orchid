@@ -1,0 +1,16 @@
+{
+  "scientific_or_implementation_amendments_after_freeze": [],
+  "publication_sequence": [
+    {
+      "stage": "before production",
+      "superseded_local_freeze": "1a831d6c06689c6f721df4f9a0ceedc4c66e0154",
+      "superseded_protocol_sha256": "8020a40d6e46b886bba4794b4f2cb0df73b5faaea39dd285cd19d2b4a3bf125b",
+      "concurrent_ci_parent": "c526eb389a996c77c38521b73b643baee332e17f",
+      "production_freeze": "86a800de84a9f881e748fb22b66ae0ff6af9cfe1",
+      "production_protocol_sha256": "ec80eed91321955b5cf8fba5313106bee7080bdd44b45acbdc9c9109a8d796e1",
+      "reason": "The experiment branch advanced by one CI-only commit while the local freeze was being built.",
+      "changes": "Recreated the freeze on top of the CI commit. Protocol timestamp and parent changed. The archival inputs, designs, code, planned fits, and forecasts were byte-identical.",
+      "production_updates_before_publishable_freeze": 0
+    }
+  ]
+}

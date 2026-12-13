@@ -1,0 +1,107 @@
+{
+  "invocation_time": "2026-12-14T02:30:23.658293+08:00",
+  "workers": 8,
+  "seconds": 145.29868043900024,
+  "pairs": [
+    {
+      "pair_id": "block00-d01",
+      "status": "completed",
+      "wall_seconds": 47.71710906699991
+    },
+    {
+      "pair_id": "block00-d64",
+      "status": "completed",
+      "wall_seconds": 54.33393809399968
+    },
+    {
+      "pair_id": "block01-d01",
+      "status": "completed",
+      "wall_seconds": 47.651785175999976
+    },
+    {
+      "pair_id": "block01-d64",
+      "status": "completed",
+      "wall_seconds": 53.623335213000246
+    },
+    {
+      "pair_id": "block02-d01",
+      "status": "completed",
+      "wall_seconds": 47.202525284999865
+    },
+    {
+      "pair_id": "block02-d64",
+      "status": "completed",
+      "wall_seconds": 54.18680409400076
+    },
+    {
+      "pair_id": "block03-d01",
+      "status": "completed",
+      "wall_seconds": 47.148327792998316
+    },
+    {
+      "pair_id": "block03-d64",
+      "status": "completed",
+      "wall_seconds": 53.56301738399998
+    },
+    {
+      "pair_id": "block04-d01",
+      "status": "completed",
+      "wall_seconds": 48.794198666999364
+    },
+    {
+      "pair_id": "block04-d64",
+      "status": "completed",
+      "wall_seconds": 54.67761306000102
+    },
+    {
+      "pair_id": "block05-d01",
+      "status": "completed",
+      "wall_seconds": 48.651001782000094
+    },
+    {
+      "pair_id": "block05-d64",
+      "status": "completed",
+      "wall_seconds": 54.37493240799995
+    },
+    {
+      "pair_id": "block06-d01",
+      "status": "completed",
+      "wall_seconds": 48.175372759998936
+    },
+    {
+      "pair_id": "block06-d64",
+      "status": "completed",
+      "wall_seconds": 54.08052339400092
+    },
+    {
+      "pair_id": "block07-d01",
+      "status": "completed",
+      "wall_seconds": 48.4657476450011
+    },
+    {
+      "pair_id": "block07-d64",
+      "status": "completed",
+      "wall_seconds": 53.61596063700017
+    },
+    {
+      "pair_id": "block08-d01",
+      "status": "completed",
+      "wall_seconds": 38.889048381000975
+    },
+    {
+      "pair_id": "block08-d64",
+      "status": "completed",
+      "wall_seconds": 42.3258889739991
+    },
+    {
+      "pair_id": "block09-d01",
+      "status": "completed",
+      "wall_seconds": 36.80725119300041
+    },
+    {
+      "pair_id": "block09-d64",
+      "status": "completed",
+      "wall_seconds": 40.15918295600022
+    }
+  ]
+}

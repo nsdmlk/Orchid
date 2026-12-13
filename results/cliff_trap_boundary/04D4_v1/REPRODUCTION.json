@@ -1,0 +1,177 @@
+{
+  "method": "Copied the frozen and compact evidence to a fresh source directory. Built a second analysis directory without invoking training. Compared all analysis files before packaging.",
+  "optimizer_steps": 0,
+  "verified_outputs": 11,
+  "byte_identical": true,
+  "members": {
+    "NOTE.md": "5b0e9d7321b30b9ef1795b18a8c8e016ad0e246a094577794c2dec470b6c53e0",
+    "archival_parity.csv": "a1a24ca723b80da7360a58b24c1750cc919cd09efe81df4ccb6c3fb31f48c3e1",
+    "case_policies.csv": "f0e9bee9af92442a8c6b936d09746bddf54ad71feaec1667a20f131474e3e796",
+    "control.csv": "1f7159c913fe0fd7172425514372a9de239378eb7add888be1e866591dc6712a",
+    "first_mismatches.csv": "4354ea2a0d3a685d071b538e0938cf3ab457f88d102800276089a51f7cd2b414",
+    "fixed_policy_cross_scores.csv": "6e4059fc7bca700d17337f9ca5ecdbc224f54d4aed11a1d93fbcc8a012db261c",
+    "head_exposure.csv": "e370e05adfda830d2f4c4d579c2d7b43d5d3d36796455f49349968735249462f",
+    "pair_status.csv": "19f979663ad274f98fcdca07bba8cad9b70e3e9f4ef2308d863c6e6f767c37da",
+    "paired_online.csv": "c250d845575fe7209501d11ab083456de7b7ed5d48a913b24ff0e457f180870f",
+    "step_comparisons.csv": "f9ec49db02196e756e4bde0b243a0c265465e94a5ea24b31e62ff7edcd6fdfa5",
+    "summary.json": "7efa71132a867290b030d36a0e1e6c3e8b195e9153ad66aafea66ccb7cb2cd1d"
+  },
+  "freeze_commit": "86a800de84a9f881e748fb22b66ae0ff6af9cfe1",
+  "freeze_protocol_sha256": "ec80eed91321955b5cf8fba5313106bee7080bdd44b45acbdc9c9109a8d796e1",
+  "archive_commit": "b70b9da1338792179b0c50fa1878df5393774c85",
+  "training": {
+    "fits": 40,
+    "optimizer_steps": 120000,
+    "updates_per_fit": 3000,
+    "completed_pairs": 20,
+    "workers": 8,
+    "threads_per_worker": 1,
+    "wall_seconds": 145.29868043900024
+  },
+  "checked_resume": {
+    "complete_receipts": 20,
+    "additional_optimizer_steps": 0
+  },
+  "independent_readout_check": {
+    "method": "Read the binary comparison arrays and the archived 04D3 predictions separately. Recomputed float32 endpoint policies, archive readouts, exposure bounds, and true values from independent transition matrices.",
+    "independently_checked_endpoint_rows": 80,
+    "independently_checked_oracle_policy_rows": 32,
+    "huber1_all_comparison_components_bitwise_pairs": 10,
+    "archival_online_target_checkpoints_and_windows_bitwise_pairs": 10,
+    "control_first_active_raw_post_clip_and_adam_difference_pairs": 10,
+    "bitwise_identical_complete_pairs_by_component_and_cutoff": {
+      "1": {
+        "active_derivative": 10,
+        "active_weighted_derivative": 10,
+        "raw_gradient": 10,
+        "post_clip_gradient": 10,
+        "online_parameters": 10,
+        "adam": 10,
+        "target_parameters": 10,
+        "frozen_parameters": 10,
+        "online_prediction": 10,
+        "target_prediction": 10
+      },
+      "64": {
+        "active_derivative": 0,
+        "active_weighted_derivative": 0,
+        "raw_gradient": 0,
+        "post_clip_gradient": 0,
+        "online_parameters": 0,
+        "adam": 0,
+        "target_parameters": 0,
+        "frozen_parameters": 10,
+        "online_prediction": 0,
+        "target_prediction": 0
+      }
+    },
+    "catastrophe_derivative_identity_pairs_by_cutoff": {
+      "1": {
+        "raw": 10,
+        "weighted": 10
+      },
+      "64": {
+        "raw": 0,
+        "weighted": 0
+      }
+    },
+    "paired_online_action_counts": {
+      "1": {
+        "advance_starts": [
+          10,
+          10
+        ],
+        "correct_starts": [
+          10,
+          0
+        ],
+        "start_switches": 0,
+        "policy_switches": 0,
+        "mean_delta_gap": 0.0
+      },
+      "64": {
+        "advance_starts": [
+          8,
+          1
+        ],
+        "correct_starts": [
+          8,
+          9
+        ],
+        "start_switches": 7,
+        "policy_switches": 9,
+        "mean_delta_gap": -0.13199994564056397
+      }
+    },
+    "max_active_residual_by_cutoff_and_cost": {
+      "1/10": 15.419464111328125,
+      "1/40": 45.419464111328125,
+      "64/10": 15.32883071899414,
+      "64/40": 45.182804107666016
+    },
+    "quadratic_proportion_by_cutoff_and_cost": {
+      "1/10": 0.9974975442314502,
+      "1/40": 0.9974975442314502,
+      "64/10": 1.0,
+      "64/40": 1.0
+    },
+    "loss_ranges": {
+      "cutoff=1,cost=10": [
+        0.0,
+        0.0
+      ],
+      "cutoff=1,cost=40": [
+        0.4043546114559877,
+        0.4043546114559877
+      ],
+      "cutoff=64,cost=10": [
+        0.0,
+        0.274069046759863
+      ],
+      "cutoff=64,cost=40": [
+        4.440892098500626e-16,
+        0.4043546114559877
+      ]
+    }
+  },
+  "commands": {
+    "training_setup": "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1",
+    "train": "python -m scripts.run_cliff_trap_boundary_d4 train --root \"$orchid_d4_result\" --freeze-commit 86a800de84a9f881e748fb22b66ae0ff6af9cfe1 --workers 8",
+    "first_analysis": "python -m scripts.run_cliff_trap_boundary_d4 analyze --root \"$orchid_d4_result\" --output \"$orchid_d4_result/analysis\"",
+    "copy_compact_source": [
+      "mkdir -p \"$orchid_d4_compact_copy\"",
+      "cp \"$orchid_d4_result\"/{PROTOCOL.md,PROOF.md,TESTS.json,protocol.json,protocol.sha256,resolved_config.json,archive_baselines.npz,oracle_policies.csv,population_ideal.csv,masked_ideal_heads.csv,masked_ideal_ensembles.csv,masked_ideal_q.npz,oracle_verification.json,PRE_TRAINING_REVISION.json,training_status.json} \"$orchid_d4_compact_copy/\"",
+      "cp -R \"$orchid_d4_result/pairs\" \"$orchid_d4_compact_copy/pairs\""
+    ],
+    "regenerate": "python -m scripts.run_cliff_trap_boundary_d4 analyze --root \"$orchid_d4_compact_copy\" --output \"$orchid_d4_rebuilt\" --compare \"$orchid_d4_result/analysis\"",
+    "review": "python -m scripts.package_cliff_trap_boundary_d4 --root \"$orchid_d4_result\" --github-status \"$orchid_d4_github_status\" --output \"$orchid_d4_review\""
+  },
+  "post_freeze_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests": 145,
+    "passed": true,
+    "wall_seconds": 21.247
+  },
+  "ruff": {
+    "version": "0.15.7",
+    "isolated": true,
+    "no_cache": true,
+    "passed": true
+  },
+  "git_whitespace_check": {
+    "frozen_csv_record_endings": "CRLF",
+    "verified_tables": [
+      "archival_parity.csv",
+      "case_policies.csv",
+      "control.csv",
+      "first_mismatches.csv",
+      "fixed_policy_cross_scores.csv",
+      "head_exposure.csv",
+      "pair_status.csv",
+      "paired_online.csv",
+      "step_comparisons.csv"
+    ],
+    "command": "git -c core.whitespace=trailing-space,space-before-tab,cr-at-eol diff --cached --check",
+    "reason": "The default check flags the CR in the frozen CSV writer record endings. The format-aware check preserves regenerated bytes and detects other trailing whitespace. Every CSV row was also checked directly for spaces or tabs before CRLF."
+  }
+}
