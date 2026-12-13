@@ -169,3 +169,12 @@ differences from MSE in `paired_differences.csv`. In `predictions.npz`, axis 0 o
 each audit array follows `run_id` and `evaluation_probability`. The remaining axes
 of `q_samples` are head, state, and action. Read the archive with
 `np.load(path, allow_pickle=False)`.
+
+## Counting reference
+
+The [counting reference](../results/counting_reference/cliff_trap_v1/README.md)
+uses unique catastrophe and hazard-visit counts from the saved online and
+fixed-replay histories. It solves the known corridor at the observed event rate
+and scores the resulting policy in the designated game. The report includes the
+command, comparisons to the archived learners, and the derivation of the
+start-action switch.

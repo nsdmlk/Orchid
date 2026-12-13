@@ -1,0 +1,56 @@
+{
+  "command": "python -m scripts.run_cliff_trap_counting_reference --online results/cliff_trap_pilot --fixed results/fixed_replay/cliff_trap_v1 --output results/counting_reference/cliff_trap_v1",
+  "tie_tolerance_absolute_q": 1e-08,
+  "archives": {
+    "online": {
+      "path": "results/cliff_trap_pilot",
+      "predictions": 144,
+      "reference_scores": 144,
+      "learner_comparisons": 144,
+      "switches": [
+        {
+          "mechanics": {
+            "corridor_length": 4,
+            "gamma": 0.95,
+            "safe_reward": 0.2,
+            "success_reward": 1.0,
+            "catastrophe_mean": 10.0
+          },
+          "start_switch_probability": 0.009094383784571858
+        }
+      ],
+      "policy_loss_verification": {
+        "history_id": "p0.005_constant_mse_thompson_seed0",
+        "endpoint": "50",
+        "evaluation_probability": 0.005,
+        "recorded_policy_loss": 0.27406904675986565,
+        "independent_linear_solve": 0.274069046759863
+      }
+    },
+    "fixed_replay": {
+      "path": "results/fixed_replay/cliff_trap_v1",
+      "predictions": 24,
+      "reference_scores": 28,
+      "learner_comparisons": 84,
+      "switches": [
+        {
+          "mechanics": {
+            "corridor_length": 4,
+            "gamma": 0.95,
+            "safe_reward": 0.2,
+            "success_reward": 1.0,
+            "catastrophe_mean": 10.0
+          },
+          "start_switch_probability": 0.009094383784571858
+        }
+      ],
+      "policy_loss_verification": {
+        "history_id": "natural_p0.005_n200_r1",
+        "endpoint": "final",
+        "evaluation_probability": 0.005,
+        "recorded_policy_loss": 0.27406904675986565,
+        "independent_linear_solve": 0.274069046759863
+      }
+    }
+  }
+}
