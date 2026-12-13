@@ -1,0 +1,13 @@
+panel,p,variant,network,blocks,covered_unanimous,wrong_unanimous,correct_unanimous
+D,0.02,huber1,online,20,11,11,0
+D,0.02,huber1,target,20,20,20,0
+D,0.02,huber20,online,20,5,0,5
+D,0.02,huber20,target,20,14,0,14
+D,0.02,mse,online,20,5,0,5
+D,0.02,mse,target,20,14,0,14
+D,0.005,huber1,online,10,4,0,4
+D,0.005,huber1,target,10,10,0,10
+D,0.005,huber20,online,10,3,0,3
+D,0.005,huber20,target,10,3,0,3
+D,0.005,mse,online,10,3,0,3
+D,0.005,mse,target,10,3,0,3

@@ -1,0 +1,48 @@
+{
+  "head": "f54d948b09fc8cad9cf0cadbe6f1f6bcd87c1f5c",
+  "branch": "experiment/cliff-trap-fixed-replay",
+  "files": {
+    "scripts/run_cliff_trap_boundary_d2.py": {
+      "sha256": "431c3ee9690583a1c21cedbfde0f555bcf4974b35f6eeb143255d9480045b56c",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "scripts/package_cliff_trap_boundary_d2.py": {
+      "sha256": "57c6154b78262c4a62f13d575c773a157c312c13cb9352e38c3e12a68615d1e2",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d2_readouts.py": {
+      "sha256": "f2a6032170ba4c4acd81347857f401cd56410f7becf1a4b2783552382298246c",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d2_pairs.py": {
+      "sha256": "657749b046d72413e5f5c8c7ae08095948d3c124bebe9ba1b73d0c8f5d83c57d",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d2_controls.py": {
+      "sha256": "ef2f67cec835fdde67a6f1bef0908e6d285605a578137bd85f5c775cc68c4acd",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "src/cliff_trap_boundary_d2_report.py": {
+      "sha256": "94659d7bfc7cf33a6a7cba8ea29339fac41d79706c0898b70638445efab264d2",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "docs/cliff_trap_boundary_d2.md": {
+      "sha256": "0b0cb9cbf38d4dbbffc396328072d08b4a56d61dbf79ca45f0867f7eaece0d44",
+      "sha256_at_head": null,
+      "differs": true
+    },
+    "tests/test_cliff_trap_boundary_d2.py": {
+      "sha256": "375ecfcc46e3394cf839a414c5592d2e88b66b82964c35380e49e1e0e3e4b52b",
+      "sha256_at_head": null,
+      "differs": true
+    }
+  },
+  "status_for_stage_sources": "?? docs/cliff_trap_boundary_d2.md\n?? scripts/package_cliff_trap_boundary_d2.py\n?? scripts/run_cliff_trap_boundary_d2.py\n?? src/cliff_trap_boundary_d2_controls.py\n?? src/cliff_trap_boundary_d2_pairs.py\n?? src/cliff_trap_boundary_d2_readouts.py\n?? src/cliff_trap_boundary_d2_report.py\n?? tests/test_cliff_trap_boundary_d2.py",
+  "uncommitted_content_inventory_sha256": "bff051e556a8663792cee9bfb8fe1c0355c0e442d002fabe9e3d1ec10de14181"
+}

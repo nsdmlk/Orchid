@@ -1,0 +1,52 @@
+{
+  "command": "python -m scripts.run_cliff_trap_boundary_d2 --output results/cliff_trap_boundary/04D2_regenerated --compare-tables results/cliff_trap_boundary/04D2_v1",
+  "alternate_roots": "Passed all three archive root flags using separately located paths to the frozen archives.",
+  "identical": true,
+  "compared": 28,
+  "missing": [],
+  "extra": [],
+  "changed": [],
+  "csv_sha256": {
+    "04c_shard_hashes.csv": "159781c049dbca61d560873f5ff4faab21d5efc6d96d395bdb757a75c8211818",
+    "b_readout_blocks.csv": "de27f858dc307725ae1389d74badf40c3483d58fbf17ff66438c15e481b14e9a",
+    "b_readout_cells.csv": "8ca5c49b714338524edc396e818dea52364b55808cbbe876e573dd25389e5ed9",
+    "b_readout_input_hashes.csv": "df51f0ad2e6e674a68e6196847f5064243d9088f26ffebb61661faa685d16bfa",
+    "b_readout_primary.csv": "ac354193ab7ea2911834edd652111862a733c57a99da8b767b3146aac4e71cf0",
+    "b_readout_profiles.csv": "d91b20d4d6f5e4f9ab964c0b3385d0cd17209e08f152b628675fee113f74f6b2",
+    "capacity.csv": "7ffbd53132fd48c41be3e81fc2c1254e9320ee4198c989c68cd8b1d756365de5",
+    "cell_summaries.csv": "aa29e0dc7ec80f8cde7c46fa3e8db1f9d6646fedcfeaedf054e7208d80c0451c",
+    "figure_paired_values.csv": "ef3a45fd9eaeb0dbf7a2eb0b3808f0fbd3ce532c1667a8786a5d3a40e4b9b550",
+    "figure_unanimity.csv": "07f2abe766fae8db65211d3baeeab155ede4badd73c1facd73f5e7c1a6b1d86c",
+    "geometry_blocks.csv": "39237ca02ef9f03c47352e3c726864a8714d0ebd141e55020bda93aa254c52b3",
+    "geometry_cells.csv": "245b37429dd7cb8d41b3bc50c19a2207d538b95675a6bf20629f2340c2de2b47",
+    "huber1_dqn_scope.csv": "7234555b0393c0fbd916a780c450a3f30940d72bfd79381733fef92279e90a95",
+    "hybrid_blocks.csv": "1dbcd26f19c3d467a3d4a016f254286b933acd4d4e9f467a09f5a2d663145593",
+    "hybrid_cells.csv": "b0fc2196568490ebed1afae6c0be38e09f3834ace0f7b98b7a4998c984287205",
+    "input_identity.csv": "28630bd19f33eaade24c9e7f4b92598ef0c38658423f9671a52d2200049c9acb",
+    "matched_long_cells.csv": "3cd2c8ba52fd1ebe55e072da168cf897e213037a0d45967075e12547becb897f",
+    "matched_long_change_blocks.csv": "a5c634d2676831c701d14e1ec4ba59531857c1a9bb9f35af3f3e57d5c526cffe",
+    "matched_long_changes.csv": "6e97f1163740f855fa186721880642c609d198b77e735e6226ebcbaee4e165a9",
+    "matched_long_pairs.csv": "8a4916a1ef9d881515c368082767e41661e5414cef6afe6f3f302a32059d4309",
+    "network_head_gaps.csv": "558626fd108326fcd921e937dc544c08344fbeb64786976d1cca5412ef752bae",
+    "network_readouts.csv": "7488269c9a61aa1decb86bc1b6bbb1e83d10c2289803448f575ea964331a34b2",
+    "panel_sources.csv": "333687ca3d6fbf22cca9025b545e77b6148fd21fb096d6fabddbe028591eef08",
+    "primary_exposure_heads.csv": "e16af5de58e1ca709acab1583371b51ec2e43c4f76f91795fc387ea5e04ccaa9",
+    "primary_exposure_summary.csv": "bf898e75d7221fbe56f144850a84c6d749307324055eb3b951aaba60ed843a83",
+    "primary_intervals.csv": "64fdbbc8199754fe60f6f01514d5e50fa42e0bbb72cd2117b45346bdb5febfa4",
+    "primary_pairs.csv": "c756f5c4be499fd2291582a570821e575c374e912ba16e3d4f9dcf2f2b540c66",
+    "training_diagnostics.csv": "1a9739d82d7eaa5f2132813875c4abb0a3ebe0a7d3c615a98e718a0f82382e20"
+  },
+  "figures": {
+    "figure_04D2_readouts.pdf": {
+      "sha256": "0d2e2fad50d3dcc180273718e9791d3aca8450f6bb593a92f5ae8dc809eadf86",
+      "regenerated_identically": true
+    },
+    "figure_04D2_readouts.png": {
+      "sha256": "0245014ad8bba6cf5744dcb55831adc35b0ac12042e551bff93edf80175d8afe",
+      "regenerated_identically": true
+    }
+  },
+  "visual_check": "Rendered the single-page PDF with pdftoppm, inspected PDF and PNG panels, labels and denominators.",
+  "plotting_values": "Panels A\u2013C read the complete primary pairs. Panel D derives its bar numerator and denominator from the verified cell summaries.",
+  "direct_primary_numpy_cross_check": "All 80 plotted vote and gap-error values matched an independent calculation from the 20 original shards."
+}

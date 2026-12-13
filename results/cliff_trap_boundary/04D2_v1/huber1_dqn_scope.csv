@@ -1,0 +1,4 @@
+p,readouts,unique_fit_jobs,unique_datasets,independent_base_blocks,target_all_heads_advance,online_all_heads_advance
+both,360,90,90,20,360,204
+0.005,120,30,30,10,120,89
+0.02,240,60,60,20,240,115
