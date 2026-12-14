@@ -1,0 +1,89 @@
+{
+  "analysis_arithmetic": "float64, with separate float32 reward and mean-Q checks",
+  "archive_tie_tolerance": 1e-10,
+  "environment": {
+    "machine": "x86_64",
+    "matplotlib_backend": "Agg",
+    "packages": {
+      "PyYAML": "6.0.4",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu"
+    },
+    "python": "3.14.4",
+    "pythondontwritebytecode": "1",
+    "system": "Linux",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "frozen_updates_verified": 3000,
+  "hazard_rows": 800,
+  "heads": 10,
+  "mask_probability": 0.5,
+  "other_rows_per_pair": 200,
+  "simulation": {
+    "bit_generator": "PCG64 via numpy.random.default_rng",
+    "numpy": "2.5.5",
+    "reference": {
+      "blocks_in_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "call": "(20/3) * (1 + rng.pareto(3, size=(20000, 8)))",
+      "draws_per_block": 20000,
+      "dtype": "float64",
+      "event_order": "first eight entries in the original forced-event permutation",
+      "intervening_draws": false,
+      "seed": 786041
+    },
+    "reserved_04E2": {
+      "draw_specification_if_chosen": "(20/3) * (1 + default_rng(child).pareto(3, size=8))",
+      "entropy": 2026121404020201,
+      "severity_draws_inspected": false,
+      "severity_spawn_key": [
+        "block"
+      ],
+      "streams_instantiated": false
+    },
+    "supplements": {
+      "analysis_seed_sequence_entropy": 786042,
+      "archived": "first 4096 reference draws per block, plus independent columns 9\u201316 for k=16",
+      "cutoffs": [
+        "1",
+        "14",
+        "20",
+        "mse"
+      ],
+      "draws_per_block": 4096,
+      "fixed_list": "one 16-event list per block, first eight reused at k=8, 4096 new masks per list",
+      "natural": "Binomial(800,.010) counts, independent severities and masks conditionally on those counts",
+      "ordinary_mask": "iid Bernoulli(.5) event retention plus Binomial remaining successes and other pair counts",
+      "purpose_indices": {
+        "archived_nested_extension": 0,
+        "fixed_list_masks": 2,
+        "fixed_list_severities": 1,
+        "natural_counts": 5,
+        "natural_masks": 7,
+        "natural_severities": 6,
+        "random_list_masks": 4,
+        "random_list_severities": 3
+      },
+      "random_list": "4096 16-event lists and independent new masks per block, nested k values",
+      "secondary_counting_unit": "coupled severity-list and/or mask replicate within a block",
+      "seed_sequence_path": "root.spawn(8)[purpose_index].spawn(10)[block]"
+    }
+  },
+  "training_fits": 0
+}

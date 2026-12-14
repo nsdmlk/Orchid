@@ -1,0 +1,228 @@
+{
+  "control_summary": [
+    {
+      "architecture": "dqn",
+      "controls": 10,
+      "huber_delta": 1.0,
+      "k": 8,
+      "loss_type": "huber",
+      "online_advances": 10,
+      "online_mean_absolute_gap_error": 0.018448718439629808,
+      "online_mean_whole_policy_loss": 0.05934502412836329,
+      "target_advances": 10,
+      "target_mean_absolute_gap_error": 0.0021894017295039704,
+      "target_mean_whole_policy_loss": 0.05934502412836329
+    },
+    {
+      "architecture": "dqn",
+      "controls": 10,
+      "huber_delta": 20.0,
+      "k": 8,
+      "loss_type": "huber",
+      "online_advances": 2,
+      "online_mean_absolute_gap_error": 0.059631227835581946,
+      "online_mean_whole_policy_loss": 0.011869004825672658,
+      "target_advances": 2,
+      "target_mean_absolute_gap_error": 0.015199905189328788,
+      "target_mean_whole_policy_loss": 0.011869004825672658
+    },
+    {
+      "architecture": "dqn",
+      "controls": 10,
+      "huber_delta": null,
+      "k": 8,
+      "loss_type": "mse",
+      "online_advances": 2,
+      "online_mean_absolute_gap_error": 0.0593975537862045,
+      "online_mean_whole_policy_loss": 0.011869004825672658,
+      "target_advances": 2,
+      "target_mean_absolute_gap_error": 0.014992171081357596,
+      "target_mean_whole_policy_loss": 0.011869004825672658
+    },
+    {
+      "architecture": "dqn",
+      "controls": 10,
+      "huber_delta": 1.0,
+      "k": 16,
+      "loss_type": "huber",
+      "online_advances": 9,
+      "online_mean_absolute_gap_error": 0.02346817091690383,
+      "online_mean_whole_policy_loss": 0.6172182985384748,
+      "target_advances": 10,
+      "target_mean_absolute_gap_error": 0.0016715129939612438,
+      "target_mean_whole_policy_loss": 0.6857981094871942
+    },
+    {
+      "architecture": "dqn",
+      "controls": 10,
+      "huber_delta": 20.0,
+      "k": 16,
+      "loss_type": "huber",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.06284213003227852,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.016988836837133592,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "dqn",
+      "controls": 10,
+      "huber_delta": null,
+      "k": 16,
+      "loss_type": "mse",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.06411988672325752,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.017529331755956834,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "table",
+      "controls": 10,
+      "huber_delta": 1.0,
+      "k": 8,
+      "loss_type": "huber",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.10370372753708441,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.1034454486903437,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "table",
+      "controls": 10,
+      "huber_delta": 20.0,
+      "k": 8,
+      "loss_type": "huber",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.10187461209537449,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.10124360156299535,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "table",
+      "controls": 10,
+      "huber_delta": null,
+      "k": 8,
+      "loss_type": "mse",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.1018740279698557,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.10124318433048192,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "table",
+      "controls": 10,
+      "huber_delta": 1.0,
+      "k": 16,
+      "loss_type": "huber",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.1031067763270345,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.10280469998731281,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "table",
+      "controls": 10,
+      "huber_delta": 20.0,
+      "k": 16,
+      "loss_type": "huber",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.02543367338327811,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.025112082482856967,
+      "target_mean_whole_policy_loss": 0.0
+    },
+    {
+      "architecture": "table",
+      "controls": 10,
+      "huber_delta": null,
+      "k": 16,
+      "loss_type": "mse",
+      "online_advances": 0,
+      "online_mean_absolute_gap_error": 0.02543376875070975,
+      "online_mean_whole_policy_loss": 0.0,
+      "target_advances": 0,
+      "target_mean_absolute_gap_error": 0.025112249375862337,
+      "target_mean_whole_policy_loss": 0.0
+    }
+  ],
+  "provenance": {
+    "analysis_amendment": {
+      "change": "Use a float32 reduction-error allowance for validation of the historical tail/endpoint join.",
+      "observed_example": {
+        "absolute_tail_to_endpoint_gap_difference": 4.76837158203125e-07,
+        "job_id": "order__constructed_n800_k8__ordinary__mse__original__dqn",
+        "max_abs_archived_full_q_difference": 0.0,
+        "previous_assertion_atol": 1e-07
+      },
+      "scope": "Validation only. The raw tail, saved endpoint Q, prediction rules and inferential procedure use their original definitions.",
+      "sha256_at_freeze": "63bfb07d7598c9b468345ba29d887230fbd5db7b1738ae40a96e7185da4945d8",
+      "sha256_executed": "ccd05f05c517f1f2f5cb8beb6d3e3570204f9d7f7b7232b967cab5d5487303aa",
+      "source": "src/cliff_trap_boundary_b_analysis.py",
+      "time": "2026-12-13T01:08:24.981153+08:00",
+      "validation_atol": "2 * n_heads * eps(float32) * max(1, maximum absolute fitted start Q)"
+    },
+    "archive_versions": {
+      "numpy": "2.5.5",
+      "python": "3.14.4",
+      "torch": "2.15.0+cpu"
+    },
+    "blocks_verified_nested": 10,
+    "controls_per_architecture": {
+      "dqn": 60,
+      "table": 60
+    },
+    "controls_verified": 120,
+    "dataset_count": 20,
+    "pinned_archive_sha256": {
+      "results/cliff_trap_boundary/04A_v1/NOTE.md": "537d76b0c709a1c0d4eb6cf5f76271fd1040d416ecfd150d852d39bed93c4b6d",
+      "results/cliff_trap_boundary/04A_v1/audit.json": "424b9f752021dfb559248ab94217b11cb94e6f95ba8fe149d6ada0158a28d23a",
+      "results/cliff_trap_boundary/04A_v1/fixed_head_comparisons.csv": "e3bd7df5f063c89465001b989a15c8fca3187e592274e04605d9cc031da8df6c",
+      "results/cliff_trap_boundary/04A_v1/fixed_start_comparisons.csv": "7b17550c9ad3295082d2a356fb0633e7cf616e68609c950b5de423f10ee940bc",
+      "results/cliff_trap_boundary/04A_v1/switches.csv": "09cb23e4104627e177d38dcb4c8fdf00bb4af27dd82b8e302b6d28b71ec69be5",
+      "results/fixed_replay/cliff_trap_v1/evaluations.csv": "48b45e23e3e56ba8ed2c28ec7642212699cebb2bbdea114126a3045f103e065b",
+      "results/fixed_replay/cliff_trap_v1/manifest.json": "b7e0a7dcd1fddbac0bdafe1e2850be7f5237d8a776c706a4ac0c1ec204e1758e",
+      "results/fixed_replay/cliff_trap_v1/predictions.npz": "454ad04f058a1dabfb3cdce1dd48111ca8f19a09f059f3576f464bcede2ec9be",
+      "results/fixed_replay/cliff_trap_v1/runs.csv": "a292a2c984d85390980a8495dce041ed096a863293d919ffffc20a748fed81df"
+    },
+    "policy_linear_solve_max_difference": {
+      "16": 1.3322676295501878e-15,
+      "8": 1.3322676295501878e-15
+    },
+    "producer_git_revision": "9e3e1a78384f08b372331e6ba40b8e29d7b14e7a",
+    "protocol_recorded_base_revision": "ae90493c3890feadf95a45d16f5d7f1efb9e646a",
+    "protocol_sha256": "96fb8ca3936adcebd01828d81e8ea894d821aa4b9d32e020a31072c8e360a961",
+    "protocol_standard_input_count": 30,
+    "run_index_sha256": "71f9704befe92ffc7bd23a150f0878be282289fc18a7cfc81d77c579298c3a0a",
+    "source_sha256_at_freeze": {
+      "docs/cliff_trap.md": "e58dfe3db76b3c72626ef83c7fcb6db39547a08e74822ee083cea9cfe603fbcd",
+      "pyproject.toml": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+      "scripts/run_cliff_trap_boundary.py": "da5d869226af457f483b2bda9e384343f659d822708e7f8a2b24f57fe311ac0c",
+      "scripts/run_cliff_trap_boundary_b.py": "f10138acce125a19896941fd60d7e02b6508266e7fcd10918147841c4f78e898",
+      "scripts/run_cliff_trap_fixed_replay.py": "0ee754234e8007c849890fe3410dd24a791a188f9d22f71dffec14d2280fb764",
+      "src/agents/bootstrapped_dqn.py": "654b21f41d72d0a57fb8af9048ba108c35d70189bbf76da9c2545821c4b4ad5c",
+      "src/cliff_trap_boundary.py": "b46e3b906c7d719e04092541eec993f0cff00a6c5708cb28c7449be9bb8fcd28",
+      "src/cliff_trap_boundary_b_analysis.py": "63bfb07d7598c9b468345ba29d887230fbd5db7b1738ae40a96e7185da4945d8",
+      "src/cliff_trap_boundary_b_design.py": "51f668921398f992ca4be6ce278904639ba6adf1132902b9719ef9d500036f25",
+      "src/cliff_trap_boundary_b_inputs.py": "45523d7ba0cfdee31483316d839a0fd6eee5359ec7a017f6195714b395c8b0fd",
+      "src/cliff_trap_boundary_b_train.py": "2063c04e1daf2c23b9b7efb6fdcaff86fae397cc41e35eb6396bfa86b8aa7420",
+      "src/cliff_trap_boundary_numeric.py": "a752eb59a1ae9bed5144f81bf1c71186d623a4494f54b4038efb68e5cce2aa7a",
+      "src/envs/reward_noise.py": "79acf92ac84de4b821d992c2757e1f4376e49f30caf5ab0c1c1b55d1f06e2cf8",
+      "src/envs/tabular_mdps.py": "64ccca45c5c004cd62d7f9c4433638922fc57db0de833d3b80d75536379eb731",
+      "src/fixed_replay.py": "d265d79b42fe6f6788fe5312e6cd9448b1099c79dedfa0427394c22ed1f16f6c",
+      "src/fixed_replay_eval.py": "7a71a2e5d2c24b9d2f03f723b724f6f096f6f67c597138a691e61432e749f895",
+      "src/oracle.py": "2a6c7b6f0005316aa00bed1942f853d00c8db4ec8119def41fd3ad1563521a9c"
+    }
+  }
+}
