@@ -1,0 +1,5 @@
+panel,csv,original,unit,metric
+A,figure_paired_values.csv,primary_pairs.csv,20 paired high-risk Huber 1 DQN base blocks,support_votes
+B,figure_paired_values.csv,primary_pairs.csv,20 paired high-risk Huber 1 DQN base blocks,mean_head_abs_gap_error
+C,figure_paired_values.csv,primary_pairs.csv,20 paired high-risk Huber 1 DQN base blocks,policy_loss
+D,figure_unanimity.csv,cell_summaries.csv,20 high-risk or 10 low-risk blocks per loss and readout,correct/wrong unanimity

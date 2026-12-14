@@ -1,0 +1,98 @@
+{
+  "full_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 85,
+    "stdout_stderr_sha256": "4f7177bd6932be39aa1b03aab500d6afb720663f050650f931adaba7e49f944b",
+    "elapsed_seconds": 17.469
+  },
+  "package_focused_recheck": {
+    "command": "python -m unittest discover -s tests -p 'test_cliff_trap_boundary_c_package.py' -v",
+    "passed": 2
+  },
+  "dry_run": {
+    "datasets_per_architecture": 90,
+    "fits_per_architecture": 270,
+    "continuations_per_architecture": 90,
+    "optimizer_steps_per_architecture": 1620000
+  },
+  "separate_seed_smoke": {
+    "protocol_sha256": "a4b99cea4137c8808bb6186127d6ad1eab87066a8c943d69fe2bd5d2181a40b8",
+    "fits": 36,
+    "optimizer_steps": 3120,
+    "workers": 8,
+    "elapsed_seconds": 8.218307989000095,
+    "paired_initializations_verified": 1,
+    "optimizer_runs_per_fit": 1
+  },
+  "resume_smoke": {
+    "succeeded": true,
+    "previous_verified": 35,
+    "reran": 1,
+    "bitwise_sha256_restored": "927292e448093f184513002a39a7166d7b3b781b95f2eae2b834f5ca012e2e41"
+  },
+  "frozen_data_checks": {
+    "nested_dataset_comparisons": 60,
+    "cross_hazard_pairs": 30,
+    "equal_realized_cross_hazard_pairs": 0,
+    "zero_event_datasets": 1,
+    "unsupported_heads": 0,
+    "sizes": [
+      550,
+      2200,
+      8800
+    ],
+    "hazard_share": 0.36363636363636365,
+    "distinct_fresh_seed_values": 184,
+    "compared_previous_seed_values": 1193,
+    "previous_seed_sources": [
+      "results/fixed_replay/cliff_trap_v1/manifest.json",
+      "results/confirmation/cliff_trap_v1/protocol.json",
+      "results/cliff_trap_boundary/04A_v1/audit.json",
+      "results/cliff_trap_boundary/04B_v1/protocol.json",
+      "results/cliff_trap_boundary/04B_v1/analysis_provenance.json",
+      "results/cliff_trap_boundary/04B2_v1/audit.json"
+    ]
+  },
+  "resource_estimate": {
+    "workers": 16,
+    "threads_per_worker": 1,
+    "device": "CPU",
+    "previous_04B_approximate_seconds_for_3168000_steps": 1493,
+    "timing_method": "Earlier 04B equivalent-size CPU run plus a separate 36-fit, 3120-step smoke for startup and resume."
+  },
+  "full_suite_log": "The run log was kept separately from the portable review; the full command is reproducible.",
+  "independent_raw_primary_reconstruction": {
+    "left_events": 11,
+    "right_events": 0,
+    "both_event": 0,
+    "left_only_event": 11,
+    "right_only_event": 0,
+    "neither_event": 9,
+    "difference": 0.55,
+    "paired_bootstrap95_low": 0.35,
+    "paired_bootstrap95_high": 0.75,
+    "left_marginal_exact95_low": 0.3152781330405485,
+    "left_marginal_exact95_high": 0.7694221032240758,
+    "right_marginal_exact95_low": 0.0,
+    "right_marginal_exact95_high": 0.16843347098308525,
+    "primary_summary_and_policy_rows_matched": true
+  },
+  "independent_generation_spot_check": {
+    "datasets": 24,
+    "base_blocks": [
+      0,
+      4,
+      9,
+      10,
+      19
+    ],
+    "matches": [
+      "canonical hazard uniforms and outcomes",
+      "reward,next-state,terminal fields",
+      "row masks",
+      "shuffled IDs",
+      "replay indices"
+    ],
+    "distinct_current_seed_values_checked": 184
+  }
+}

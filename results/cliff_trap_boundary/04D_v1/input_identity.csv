@@ -1,0 +1,27 @@
+archive,file,sha256,bytes,scope
+pilot,manifest.json,cec39d35fb5bafcb6d8daf1c5d689c475befc5aee11723ce39fc977a78882d8a,52212,Online pilot; 48 run histories at the final checkpoint
+fixed,manifest.json,b7e0a7dcd1fddbac0bdafe1e2850be7f5237d8a776c706a4ac0c1ec204e1758e,41188,"Task 01 fixed replay; one history per dataset, two games for a constructed history"
+fixed,runs.csv,a292a2c984d85390980a8495dce041ed096a863293d919ffffc20a748fed81df,36705,"Task 01 fixed replay; one history per dataset, two games for a constructed history"
+fixed,evaluations.csv,48b45e23e3e56ba8ed2c28ec7642212699cebb2bbdea114126a3045f103e065b,8385,"Task 01 fixed replay; one history per dataset, two games for a constructed history"
+fixed,predictions.npz,454ad04f058a1dabfb3cdce1dd48111ca8f19a09f059f3576f464bcede2ec9be,29236,"Task 01 fixed replay; one history per dataset, two games for a constructed history"
+counting,manifest.json,31be7fd02ee00e52b17aac6642056a72a9ef04d67cff61eb77d228ab47a4b72e,1749,Task 02; archive-specific counting and scoring keys
+confirmation,PROTOCOL.md,32ef88e574970089bf8cfa373900fd47b96c6850042f879b7d8299bc5311d675,4959,"Task 03; panel, hazard, paired seed and cutoff retain their original roles"
+confirmation,protocol.json,75a419a384dba37ed33397d583cc611c376dfdbe30cb23781f30fd48b0bac40d,337725,"Task 03; panel, hazard, paired seed and cutoff retain their original roles"
+confirmation,analysis/run_index.csv,143d5407219c5432ea952c4dd547431a95a0ae9960a78dc6160d3ab2e2b33a83,93037,"Task 03; panel, hazard, paired seed and cutoff retain their original roles"
+confirmation,manifest.json,d09c2971ba9217f389407750f8fd7efe6e1dc2d2301b224f8f5ad7ca8f485ae0,993,"Task 03; panel, hazard, paired seed and cutoff retain their original roles"
+04a,audit.json,424b9f752021dfb559248ab94217b11cb94e6f95ba8fe149d6ada0158a28d23a,68760,Ideal boundary and historical reconstruction
+04a,switches.csv,09cb23e4104627e177d38dcb4c8fdf00bb4af27dd82b8e302b6d28b71ec69be5,740,Ideal boundary and historical reconstruction
+04a,NOTE.md,537d76b0c709a1c0d4eb6cf5f76271fd1040d416ecfd150d852d39bed93c4b6d,9877,Ideal boundary and historical reconstruction
+04b,protocol.json,96fb8ca3936adcebd01828d81e8ea894d821aa4b9d32e020a31072c8e360a961,4067125,Frozen cutoff study and recorded validation amendment
+04b,protocol.sha256,7155661b9bd87847da8b6a71e721671837576cf1e5d7c629c3a3db77f05ea908,80,Frozen cutoff study and recorded validation amendment
+04b,analysis_provenance.json,37f6d1e998791e1648d2dd4649b6bdaa09da29d894588458c3a130f80cba30ba,877,Frozen cutoff study and recorded validation amendment
+04b,run_index.csv,71f9704befe92ffc7bd23a150f0878be282289fc18a7cfc81d77c579298c3a0a,719780,Frozen cutoff study and recorded validation amendment
+04b2,audit.json,ec272c0fc9e1d92d9e21a79097b9761c510bdd2e4f631909f16ba6c1f8d445b9,86171,Exploratory paired forecast and gap audit
+04b2,inputs_sha256.csv,21eb5931f3f2f7e9bb6fd31bc57a9298f599c5cb76db6a81ad43cfd172e0fbb4,353184,Exploratory paired forecast and gap audit
+04c,protocol.json,d04c57a07c978fe2186d4c030364a3bc2a6440355e9cdbcefa35fe8b06190bfe,478285,Frozen size study with independent base blocks and linked continuations
+04c,protocol.sha256,1dc82bfa10d3debbf475a4111779e58fe9372e0d3ab5056585cba0777bb69ed2,80,Frozen size study with independent base blocks and linked continuations
+04c,AMENDMENTS.json,728f3de2cbf828a98bcfa7415777c2806f58847aca4e60a5ae6e8fa308570b77,1158,Frozen size study with independent base blocks and linked continuations
+04c,resolved_config.json,e00731bbf78f1f4affdf33ccc89858bfb73dcc661e77fda269c626e7be597000,849,Frozen size study with independent base blocks and linked continuations
+04c,run_index.csv,75e99e0a87db548b8f7e92d6c38197ea6f98f51272e8066092a80e0b36d83b75,299942,Frozen size study with independent base blocks and linked continuations
+04c,analysis/endpoints.csv,a7f1f3a541159cb3ef75be415efed8c28b18cd1caf7593c77563863bcbe239d1,829119,Frozen size study with independent base blocks and linked continuations
+04c,analysis/per_head_start.csv,0fcc1165f4d52ef065660760f6c982ff837209af6d7f6bc8ada95f996829482d,3386210,Frozen size study with independent base blocks and linked continuations

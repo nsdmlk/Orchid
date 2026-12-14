@@ -1,0 +1,7 @@
+variant,threshold,wrong,covered,all
+huber1,10 votes,11,11,20
+huber1,≥9 votes,13,13,20
+huber20,10 votes,0,5,20
+huber20,≥9 votes,0,11,20
+mse,10 votes,0,5,20
+mse,≥9 votes,0,13,20

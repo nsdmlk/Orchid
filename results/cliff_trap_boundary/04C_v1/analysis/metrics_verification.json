@@ -1,0 +1,10 @@
+{
+  "datasets": 90,
+  "fitted_endpoints": 1980,
+  "ideal_and_baseline_rows": 720,
+  "fitted_head_rows": 19800,
+  "head_evidence_rows": 480,
+  "dataset_endpoint_count_groups_independently_regenerated": 360,
+  "unique_policy_game_pairs_checked_by_linear_solve": 11,
+  "max_abs_start_value_difference_vs_linear_solve": 1.7763568394002505e-15
+}

@@ -1,0 +1,8 @@
+figure,panel,table,selection
+figure_endpoints,A,endpoint_cells.csv,"A, .020, 3000, Huber 1 and 20; counts and rates of wrong/correct unanimity"
+figure_endpoints,B,endpoint_cells.csv,"A, .005, 3000, Huber 1 and 20; counts and rates of wrong/correct unanimity"
+figure_endpoints,C,direct_pairs.csv,"Supported, endpoint, online, 3000; paired head-gap and all-active absolute Q errors"
+figure_training_window,A,figure_window.csv,"A, Huber 1; wrong_unanimous"
+figure_training_window,B,figure_window.csv,"A, Huber 20; correct_unanimous"
+figure_training_window,C,figure_window.csv,"A, Huber 1; wrong"
+figure_training_window,D,figure_window.csv,"A, Huber 1; head_gap_mae"

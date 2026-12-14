@@ -128,3 +128,66 @@ ensemble QR-DQN and post-hoc calibration remain separate Stage 2 tasks. This
 environment supplies a controlled event mechanism, not an automatic proof that
 epistemic and aleatoric uncertainty have been separated. A pilot is a diagnostic
 run, not sufficient evidence for a general claim about either loss or exploration.
+
+## Fixed replay
+
+The fixed-replay experiment asks whether changing the TD loss can change the
+greedy policy when every learner sees the same evidence. Run this command from
+the repository root.
+
+```bash
+python -m scripts.run_cliff_trap_fixed_replay --workers 8 --output results/fixed_replay/reproduction
+```
+
+Use a fresh output directory. The natural arm has five independent datasets for
+each combination of hazard probability (.005 or .02) and final-action visits
+(200 or 800). Each of the other seven active state-action pairs has 200 visits.
+Only the final risky outcome is random. Every natural dataset is retained. The
+constructed arm sets the number of catastrophes to 0, 4, 8, or 16 out of 800
+hazard visits. Those four datasets use the same row order, masks, replay indices,
+and model seed. Added catastrophes occupy nested subsets of the same hazard rows.
+
+For each dataset the three learners have identical initial weights and frozen
+priors. Each goes through 3,000 updates of 64 draws, using the same uniform
+with-replacement minibatches and the same fixed Bernoulli mask per row and head.
+The 10 heads have separate parameters, priors, and masks. Huber uses cutoffs of
+1 and 20 with the same quadratic term, `0.5 * residual**2`. The MSE variant
+uses Orchid's existing `residual**2` loss. The Huber linear-region fraction counts
+masked-in head/draw pairs for the final risky action before each update.
+
+The start decision maximizes mean Q, and its confidence is the fraction of heads
+that vote for that action. One-action regret assumes optimal continuation. Policy
+loss follows the whole mean-Q greedy policy and measures the difference in exact
+discounted start value. Both use the true game at evaluation. Accuracy estimates
+use the natural arm. The constructed arm is evaluated in both games to show how
+the same learned decision scores under either ground truth.
+
+The saved run in [cliff_trap_v1](../results/fixed_replay/cliff_trap_v1/) includes
+resolved settings, ordered-array hashes and coverage in `manifest.json`, one row
+per learner in `runs.csv`, true-game metrics in `evaluations.csv`, and within-dataset
+differences from MSE in `paired_differences.csv`. In `predictions.npz`, axis 0 of
+each audit array follows `run_id` and `evaluation_probability`. The remaining axes
+of `q_samples` are head, state, and action. Read the archive with
+`np.load(path, allow_pickle=False)`.
+
+## Online cutoff confirmation
+
+The [frozen protocol](../results/confirmation/cliff_trap_v1/PROTOCOL.md) pairs
+Huber cutoff 1, Huber cutoff 20, and MSE on fresh online seeds. The original
+160-run grid stays intact. The fresh panels use constant catastrophe size and
+passive exploration. Each panel has separate manifests and completed run
+shards because legacy run IDs omit the Huber cutoff. Online comparisons include
+changes in the evidence each learner collects after its policy changes.
+The [results report](../results/confirmation/cliff_trap_v1/analysis/README.md)
+includes the paired estimates and separate seed cohorts. The
+[model index](../results/confirmation/cliff_trap_v1/analysis/task_05_models.csv)
+links the six reserved inference artifacts and timing measurements.
+
+## Counting reference
+
+The [counting reference](../results/counting_reference/cliff_trap_v1/README.md)
+uses unique catastrophe and hazard-visit counts from the saved online and
+fixed-replay histories. It solves the known corridor at the observed event rate
+and scores the resulting policy in the designated game. The report includes the
+command, comparisons to the archived learners, and the derivation of the
+start-action switch.

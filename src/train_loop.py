@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from time import perf_counter
 from typing import Callable, Dict, Iterable, List, Optional
 import numpy as np
 
@@ -38,6 +39,7 @@ def run_experiment(
     device: str = "cpu",
     environment_seed: Optional[int] = None,
     checkpoint_callback: Optional[Callable[[Dict[str, object]], None]] = None,
+    final_model_callback: Optional[Callable[[BootstrappedDQNAgent, float], None]] = None,
 ) -> List[Dict[str, object]]:
     """
     Обучает BootstrappedDQN на TabularMDP и возвращает список строк-метрик на чекпоинтах.
@@ -61,6 +63,8 @@ def run_experiment(
     catastrophe_counts = np.zeros((S, A), dtype=np.int64)
     hazard_exposures = np.zeros((S, A), dtype=np.int64)
     first_catastrophe_step = -1
+    online_training_wall_seconds = 0.0
+    training_started = perf_counter() if final_model_callback is not None else None
 
     for ep in range(1, n_episodes + 1):
         agent.start_episode()
@@ -90,6 +94,8 @@ def run_experiment(
                 break
 
         if ep in checkpoints:
+            if training_started is not None:
+                online_training_wall_seconds += perf_counter() - training_started
             q_samples = agent.predict_q_samples(all_states)
             pi_probs = _greedy_policy_probs(q_samples)
             d_pi = compute_occupancy_measure(
@@ -143,5 +149,11 @@ def run_experiment(
                     "hazard_exposures": hazard_exposures.copy(),
                     "first_catastrophe_step": first_catastrophe_step,
                 })
+            if training_started is not None:
+                training_started = perf_counter()
 
+    if final_model_callback is not None:
+        if n_episodes not in checkpoints and training_started is not None:
+            online_training_wall_seconds += perf_counter() - training_started
+        final_model_callback(agent, online_training_wall_seconds)
     return records

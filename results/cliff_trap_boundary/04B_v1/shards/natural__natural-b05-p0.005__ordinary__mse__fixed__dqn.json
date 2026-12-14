@@ -1,0 +1,18 @@
+{
+  "job_id": "natural__natural-b05-p0.005__ordinary__mse__fixed__dqn",
+  "protocol_sha256": "96fb8ca3936adcebd01828d81e8ea894d821aa4b9d32e020a31072c8e360a961",
+  "result_sha256": "39080c2bcf53bba0adbd1a395494d0bcc3bc5b100500c4d313d1b0d54586b1a6",
+  "dataset_sha256": "6b41f18f7fc4b7df635ce7b426af71757f778de9b3a8d95dce493a82add03efe",
+  "schedule_sha256": "b0c78303d1fd6e5ac6e781abeedde41554891ec88dc6317c452977502281c74f",
+  "observed_prefix_sha256": {
+    "1000": "6ca1f7ea0a27d63b8d02ea1a196b0d7b67c74c1e939d41f32c17ceb74851f1b7",
+    "3000": "badeeddfcc0e9386ae37dde3be4058322dd1f2b8c978b47c31d5f6cc7f42e595"
+  },
+  "initial_sha256": {
+    "initial_q_samples": "eec5cc9433bd7b619a846bbb7c26c68f117992905086af5fa4200a8d0a77687e",
+    "initial_target_q_samples": "eec5cc9433bd7b619a846bbb7c26c68f117992905086af5fa4200a8d0a77687e",
+    "initial_trainable_q_samples": "c56be787e84d7949791105e960cb76d62e6ac46587b12175c1ed4db049ff829d",
+    "prior_q_samples": "34f4d46911fbc06c3662fda3869a79eaedbeb01b77fe4d04d59fc659da6cb770"
+  },
+  "runtime_seconds": 34.19335815099976
+}

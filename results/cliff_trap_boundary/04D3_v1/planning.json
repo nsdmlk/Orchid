@@ -1,0 +1,48 @@
+{
+  "smoke": false,
+  "datasets": 50,
+  "jobs": 120,
+  "standard_fits": 100,
+  "direct_fits": 20,
+  "optimizer_steps": 360000,
+  "planning_alpha": 0.05,
+  "planning_power": [
+    {
+      "target_only": 0.35,
+      "online_only": 0.05,
+      "power_20": 0.45489177059189567,
+      "power_40": 0.8629984934433742
+    },
+    {
+      "target_only": 0.45,
+      "online_only": 0,
+      "power_20": 0.9446658122816106,
+      "power_40": 0.9999881376890557
+    },
+    {
+      "target_only": 0.3,
+      "online_only": 0.05,
+      "power_20": 0.32117185778917956,
+      "power_40": 0.7405659524621786
+    },
+    {
+      "target_only": 0.25,
+      "online_only": 0.05,
+      "power_20": 0.19562082828290944,
+      "power_40": 0.5673794537450308
+    }
+  ],
+  "resources": {
+    "cpu_only": true,
+    "threads_per_worker": 1,
+    "rows_per_dataset": 8800,
+    "raw_trace_bytes": 19200000,
+    "fit_seconds_estimate_04C_basis": {
+      "matching_archive_fits": 60,
+      "median_wall_seconds_per_fit": 39.70642342950032,
+      "summed_fit_seconds_at_prior_rate": 4764.770811540038,
+      "idealized_wall_seconds_at_8_workers": 595.5963514425048,
+      "limitations": "Archived wall time includes prior worker contention and excludes new trace overhead. Short development fits also incur process startup costs."
+    }
+  }
+}

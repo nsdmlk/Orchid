@@ -1,0 +1,74 @@
+{
+  "job": {
+    "run_id": "p0.02_constant_huber_passive_seed1000",
+    "environment": {
+      "corridor_length": 4,
+      "gamma": 0.95,
+      "safe_reward": 0.2,
+      "success_reward": 1.0,
+      "catastrophe_mean": 10.0,
+      "pareto_alpha": 3.0,
+      "catastrophe_prob": 0.02,
+      "loss_distribution": "constant"
+    },
+    "agent": {
+      "n_heads": 10,
+      "hidden_dim": 64,
+      "prior_scale": 1.0,
+      "lr": 0.001,
+      "batch_size": 64,
+      "buffer_size": 50000,
+      "mask_prob": 0.5,
+      "target_tau": 0.05,
+      "ucb_coef": 1.0,
+      "td_weight_beta": 0.0,
+      "grad_clip": 10.0,
+      "loss_type": "huber",
+      "huber_delta": 20.0
+    },
+    "training": {
+      "n_episodes": 1000,
+      "max_steps": 30,
+      "eval_checkpoints": [
+        50,
+        100,
+        200,
+        400,
+        600,
+        1000
+      ],
+      "update_every": 4,
+      "eps_start": 0.5,
+      "eps_end": 0.05
+    },
+    "mode": "passive",
+    "seed": 1000,
+    "environment_seed": 1846014723,
+    "save_inference": true
+  },
+  "provenance": {
+    "schema_version": 1,
+    "budget": "full",
+    "protocol_sha256": "75a419a384dba37ed33397d583cc611c376dfdbe30cb23781f30fd48b0bac40d",
+    "source_paths": [
+      "src/envs/tabular_mdps.py",
+      "src/envs/reward_noise.py",
+      "src/agents/bootstrapped_dqn.py",
+      "src/oracle.py",
+      "src/train_loop.py",
+      "scripts/run_cliff_trap.py"
+    ],
+    "source_sha256": "3154733336bc8b7982309fd821ace7dbfd2320252b83f8e56feceace1a10d670",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "panel": "confirmation20",
+    "config_sha256": "f7092df2de3daab451925786c972fccb6322fbcbed0bddc51bba9e10f476e461"
+  },
+  "artifacts_sha256": {
+    "metrics.csv": "c59fc273058ab3aa5b17e3ad6c03a387e0d945e96199ba52e64b1eac15df50d1",
+    "p0.02_constant_huber_passive_seed1000.npz": "271c295ae7e2e1cfacbe328edb78da0dabd57524f56440aee96dad16ba769df1",
+    "p0.02_constant_huber_passive_seed1000.pt": "84c0b408a6d86ec1becd41e89b9b518c86361df1f87a0836ea7afd297b44186f",
+    "p0.02_constant_huber_passive_seed1000.model.json": "5464f42ea2e5f1a6ee98bf60d9fd63925ffb5d7bb953d01faba9534ea0b9d975"
+  }
+}

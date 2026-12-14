@@ -1,0 +1,4 @@
+updates,contrast,metric,left_mean,right_mean,blocks,defined_pairs,difference,paired_bootstrap95_low,paired_bootstrap95_high,paired_bootstrap_collapsed,left_only_event,right_only_event,both_event,neither_event,left_events,right_events,left_marginal_exact95_low,left_marginal_exact95_high,right_marginal_exact95_low,right_marginal_exact95_high,left_rate,right_rate,left_only_exact975_low,left_only_exact975_high,right_only_exact975_low,right_only_exact975_high,conservative95_low,conservative95_high,both_gain,huber1_only_gain,huber20_only_gain,neither_gain,huber1_loses,huber20_loses
+750,huber1_gain_minus_huber20_gain,unanimity_gain,0.475,0.475,40,40,0.0,-0.25,0.25,False,,,,,,,,,,,,,,,,,,,8,11,12,9,0,1
+1000,huber1_gain_minus_huber20_gain,unanimity_gain,0.525,0.325,40,40,0.2,-0.05,0.45,False,,,,,,,,,,,,,,,,,,,5,16,9,10,0,1
+3000,huber1_gain_minus_huber20_gain,unanimity_gain,0.425,0.425,40,40,0.0,-0.225,0.225,False,,,,,,,,,,,,,,,,,,,8,9,10,13,0,1

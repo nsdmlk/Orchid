@@ -194,7 +194,6 @@ cython_debug/
 # .idea/
 
 # Abstra
-#   Abstra is an AI-powered process automation framework.
 #   Ignore directories containing user credentials, local state, and settings.
 #   Learn more at https://abstra.io/docs
 .abstra/
@@ -225,3 +224,33 @@ __marimo__/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local copies of reproducible research artifacts
+/results/confirmation/cliff_trap_v1_smoke/
+/results/confirmation/cliff_trap_v1_runner_smoke/
+/results/confirmation/cliff_trap_v1/*/shards/*/*.csv
+/results/confirmation/cliff_trap_v1/*/shards/*/*.npz
+/results/confirmation/cliff_trap_v1/*/shards/*/*.pt
+/results/confirmation/cliff_trap_v1/*/shards/*/*.model.json
+/results/cliff_trap_boundary/04B_v1/inputs_04E/
+/results/cliff_trap_boundary/04C_review_v1/
+
+# The six reserved model checks read their original shard payloads.
+!/results/confirmation/cliff_trap_v1/confirmation80/shards/p0.005_constant_huber_passive_seed1000/*
+!/results/confirmation/cliff_trap_v1/confirmation80/shards/p0.005_constant_mse_passive_seed1000/*
+!/results/confirmation/cliff_trap_v1/confirmation80/shards/p0.02_constant_huber_passive_seed1000/*
+!/results/confirmation/cliff_trap_v1/confirmation80/shards/p0.02_constant_mse_passive_seed1000/*
+!/results/confirmation/cliff_trap_v1/confirmation20/shards/p0.005_constant_huber_passive_seed1000/*
+!/results/confirmation/cliff_trap_v1/confirmation20/shards/p0.02_constant_huber_passive_seed1000/*
+
+# Local 04D review archives
+/results/cliff_trap_boundary/04D_review_v*/
+
+# Local 04D2 review archives
+/results/cliff_trap_boundary/04D2_review_v*/
+
+# Local 04D3 resumable shards, diagnostics and review archives
+/results/cliff_trap_boundary/04D3_v*/shards/
+/results/cliff_trap_boundary/04D3_v*/diagnostics/
+/results/cliff_trap_boundary/04D3_v*/.train.lock
+/results/cliff_trap_boundary/04D3_review_v*/

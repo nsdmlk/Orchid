@@ -1,0 +1,9 @@
+forecast,architecture,misses,total
+pooled,dqn,55,120
+pooled,table,80,120
+masked,dqn,44,120
+masked,table,49,120
+common,dqn,41,120
+common,table,40,120
+always_safe,dqn,43,120
+always_safe,table,0,120

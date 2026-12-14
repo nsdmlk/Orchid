@@ -1,0 +1,76 @@
+{
+  "verified_outputs": 25,
+  "byte_identical": true,
+  "members": {
+    "direct_contrasts.csv": "4242084b60233f3985a74e21ef5713901618c8270ff1c75b9718dc19fff9148d",
+    "direct_pairs.csv": "eee01508d8d365f4e477e09686a9e69adf2bf8ea9b0c8e8307613d7f425a23c2",
+    "endpoint_cells.csv": "86a9fe945f220f7c1135f138dd88288892428e7c7e6a90a65c93674253e32a3e",
+    "endpoint_contrasts.csv": "db91fec1d6dfe1de45cb95cbf143203b81f6f3f6133f9e26ace1a2ba920b21fc",
+    "endpoints.csv": "4b3a817d7352099aad36156b2048aaccb46836a2ce4c7fd8547a6cffbdd1c47a",
+    "figure_endpoints.pdf": "989b8f8028eeb673dd4c3486e6da5e1d5538c2ac778392cf6f4f9729b7e2fb7b",
+    "figure_endpoints.png": "195750b7e29a069b07380bc5747938ab377854466314a6d3f2bc01ec79199948",
+    "figure_training_window.pdf": "1c91b0eabae556177eeceb3099fae9193c325eb28b697d095f671ce70cfac0f5",
+    "figure_training_window.png": "1573d11b0fad1a1f9964af42e8b0e0602776d3371c5092faccec1cd4191562c0",
+    "figure_window.csv": "32761db4f6453c5c6bf8c22c9a20eee60c83fea6680e1b00699b60d58d4c7a95",
+    "hazard_contrasts.csv": "4c6ba23eae72e0c8bf23298949a089b5496fa3643f36c51d3c1095eddbfa7140",
+    "hazard_pairs.csv": "1fbaf12160e2168e5184469bb4f062d14c54032ea33f5151a33040d1575441de",
+    "head_endpoints.csv": "bf67eccff3a6f4fef33307536e9a30c927edacf3067d316756cbc69e92578a02",
+    "panel_sources.csv": "6c468ff663a915261b130d233df45940706df43a34a777673126728771020f40",
+    "policy_scores.csv": "0c0c3407351fcfa6b1ccb81936f184be3cb60c83ca963374e6a3963b1ea6904d",
+    "predictions.npz": "0fddf11027f02a1963d6f146ad6509098199c900e296db46a7c553bff507876e",
+    "primary_pairs.csv": "420455b510c888121263e60766313ae3eb3c12b1f699e19e9506058579499090",
+    "reuse_manifest.json": "2cda67fea63baa6a9dde469a896644534c710cd4c91f65b9a6e5f4c3b9ec65cd",
+    "run_index.csv": "f8fe1171c3156de848797513bed1a2beb6c6cc5320e97402045657ee466b312d",
+    "statistics.json": "f42c492661887e2810e5e392c88504cff08a0ac655627264f1d09b34d1d7e48b",
+    "unanimity_change.csv": "d89c8224955f2776dabdaacd5306ea2bce1c79bca11d01b9a073f50d02b3ee1b",
+    "unanimity_change_blocks.csv": "ea2927d198ae0755d3963b53ee8a49c3f4cced930cc7cdcc37b6844971543482",
+    "verification.json": "5bc162dd78f80f3bd20c4ba16ae15e49783199c659400ccc09273793e94bc230",
+    "window_blocks.csv": "e431900072150f1fa8303fe8352d520c7ffbcb85e8ef1525c18db5bae70712bf",
+    "window_contrasts.csv": "3a9705427fd220f28a6fe4303e25950ca6990eb326f59e7d6fda24c6bc125468"
+  },
+  "verified_at": "2026-12-13T23:12:33.717768+08:00",
+  "method": "Copied the seven frozen inputs and only analysis/predictions.npz and analysis/verification.json into a new directory. Rebuilt from the compact archive with no raw shards and no training.",
+  "command": "python -m scripts.run_cliff_trap_boundary_d3 analyze --root \"$orchid_saved_copy\" --output \"$orchid_rebuilt\" --compare results/cliff_trap_boundary/04D3_v1/analysis",
+  "training_command": "python -m scripts.run_cliff_trap_boundary_d3 train --freeze-commit 112d7da212981de8e63cdee0bb9c5e213ef0ceb5 --workers 12",
+  "analysis_command": "python -m scripts.run_cliff_trap_boundary_d3 analyze",
+  "verified_frozen_revision": "112d7da212981de8e63cdee0bb9c5e213ef0ceb5",
+  "additional_independent_check": {
+    "exact_recomputation_of_primary": true,
+    "endpoint_policies_checked": 720,
+    "window_readout_profiles_checked": 480,
+    "max_abs_policy_loss_error_vs_independent_linear_solve": 0.0,
+    "primary_used_unique_catastrophes_per_head_min_max": [
+      16,
+      49
+    ],
+    "primary_retained_unique_catastrophes_per_head_min_max": [
+      16,
+      49
+    ],
+    "primary_used_unique_hazard_rows_per_head_min_max": [
+      1512,
+      1670
+    ],
+    "primary_heads_without_used_catastrophes": 0
+  },
+  "post_training_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests": 128,
+    "passed": true,
+    "wall_seconds": 19.115
+  },
+  "figures": {
+    "pdf_renderer": "pdftoppm 26.05.0",
+    "inspected": [
+      "figure_endpoints.pdf",
+      "figure_training_window.pdf"
+    ],
+    "checked": "Panel sources, counts, alignment, denominators, scales and readable labels."
+  },
+  "git_version": "2.53.0",
+  "ruff_final": {
+    "version": "0.15.7",
+    "passed": true
+  },
+  "relevant_uncommitted_source_changes": []
+}

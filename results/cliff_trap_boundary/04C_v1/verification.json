@@ -1,0 +1,37 @@
+{
+  "completion": {
+    "protocol_sha256": "d04c57a07c978fe2186d4c030364a3bc2a6440355e9cdbcefa35fe8b06190bfe",
+    "fits": 540,
+    "optimizer_steps": 3240000,
+    "workers": 16,
+    "elapsed_seconds": 1988.3746001989994,
+    "paired_initializations_verified": 20,
+    "optimizer_runs_per_fit": 1
+  },
+  "validated_shards": 540,
+  "initialization_groups": 20,
+  "validated_protocol_sha256": "d04c57a07c978fe2186d4c030364a3bc2a6440355e9cdbcefa35fe8b06190bfe",
+  "metrics": {
+    "datasets": 90,
+    "fitted_endpoints": 1980,
+    "ideal_and_baseline_rows": 720,
+    "fitted_head_rows": 19800,
+    "head_evidence_rows": 480,
+    "dataset_endpoint_count_groups_independently_regenerated": 360,
+    "unique_policy_game_pairs_checked_by_linear_solve": 11,
+    "max_abs_start_value_difference_vs_linear_solve": 1.7763568394002505e-15
+  },
+  "prior_exploratory_04B2": {
+    "exploratory": true,
+    "blocks": 20,
+    "sha256": "32e71e5f70a483817628805731f27d809f0ac5008d7d7f5b741aea42ef659728",
+    "mean_fitted_change": -0.0020799636840820312,
+    "mean_ideal_change": -0.002282136677068003,
+    "mean_response_error": 0.0002021729929859717,
+    "mean_fitted_change_ci95_low": -0.003853212594985962,
+    "mean_fitted_change_ci95_high": -0.0003664439916610754,
+    "mean_response_error_ci95_low": -0.001571075917917959,
+    "mean_response_error_ci95_high": 0.0019156926854069277
+  },
+  "amendments": []
+}

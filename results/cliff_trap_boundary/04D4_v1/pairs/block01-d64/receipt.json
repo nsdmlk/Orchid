@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "pair_id": "block01-d64",
+  "protocol_sha256": "ec80eed91321955b5cf8fba5313106bee7080bdd44b45acbdc9c9109a8d796e1",
+  "freeze_commit": "86a800de84a9f881e748fb22b66ae0ff6af9cfe1",
+  "trace_sha256": "4a6a86f47bf3a59545f99768d46579750b68239636fbd4e16be48dbe72d1dfe7",
+  "metadata_sha256": "581c16a0ec5c7142f42c096666dd9ceeff082884a8805074503b844032bffb96"
+}

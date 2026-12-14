@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "exploratory": true,
+  "training_updates": 0,
+  "external_cross_check": "The optional prompt-bundle reference folder was unavailable. Results were checked from the archived arrays, hashes and independent scoring.",
+  "source_commit_for_original_04d": "f54d948b09fc8cad9cf0cadbe6f1f6bcd87c1f5c",
+  "command": "python -m scripts.run_cliff_trap_boundary_d2 --output results/cliff_trap_boundary/04D2_v1",
+  "input_root_arguments": {
+    "04b": "results/cliff_trap_boundary/04B_v1",
+    "04c": "results/cliff_trap_boundary/04C_v1",
+    "04d": "results/cliff_trap_boundary/04D_v1"
+  },
+  "root_selection": {
+    "04b": {
+      "override": false
+    },
+    "04c": {
+      "override": false
+    },
+    "04d": {
+      "override": false
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_model": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "torch_threads": 1,
+    "torch_interop_threads": 16,
+    "math_thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "packages": {
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu",
+      "matplotlib": "3.11.2",
+      "pandas": "3.1.2",
+      "PyYAML": "6.0.4"
+    },
+    "tool_versions": {
+      "git": "git version 2.53.0",
+      "gh": "gh version 2.107.0 (2026-12-10)",
+      "ruff": "ruff 0.15.7",
+      "pdftoppm": "pdftoppm version 26.05.0"
+    }
+  },
+  "archived_agent": {
+    "n_heads": 10,
+    "hidden_dim": 64,
+    "prior_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 64,
+    "buffer_size": 50000,
+    "mask_prob": 0.5,
+    "target_tau": 0.05,
+    "ucb_coef": 1.0,
+    "td_weight_beta": 0.0,
+    "grad_clip": 10.0,
+    "loss_type": "huber",
+    "huber_delta": 1.0
+  },
+  "linked_networks": {
+    "deployed_policy": "Online network; greedy evaluation on the mean head Q. Target scoring is hypothetical.",
+    "double_dqn": "Online head argmax selects next action. The corresponding target head supplies its value.",
+    "target_parameter_update": "After each Adam step, target trainable parameters are 0.95 old target plus 0.05 updated online.",
+    "target_q": "ReLU network parameter averaging need not equal averaging earlier Q outputs.",
+    "prior": "Frozen, copied at initialization, excluded from Adam and target parameter updates.",
+    "checkpoint_timing": "Both readouts saved after the optimizer and target parameter updates for the named step.",
+    "tensors": "Float32 (checkpoints, 10 heads, 5 states including terminal, 2 actions). Score the four active states.",
+    "trained_loss": "Huber residual clipping and the later global trainable gradient norm clip are separate.",
+    "decision_precision": "Average heads in archived float32 then argmax; first action (safe) wins exact ties. Use float64 old tolerance only for masked ideals. Vote support may be 5 of 10."
+  },
+  "primary": {
+    "architecture": "dqn",
+    "loss": "huber1",
+    "p": 0.02,
+    "N": 3200,
+    "updates": 3000,
+    "independent_unit": "base_block",
+    "blocks": 20,
+    "contrast": "target minus online",
+    "seed": 541948,
+    "bootstrap_draws": 20000,
+    "interval": "two-sided percentile, complete sorted blocks"
+  }
+}

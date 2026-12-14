@@ -1,0 +1,69 @@
+{
+  "dry_run": {
+    "command": "python -m scripts.run_cliff_trap_boundary_d4 dry-run",
+    "pinned_archive_hashes_verified": true,
+    "selected_base_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fitted_updates": 0,
+    "planned_production_fits": 40,
+    "planned_production_updates": 120000
+  },
+  "focused": {
+    "command": "python -m unittest discover -s tests -p 'test_cliff_trap_boundary_d4_*.py' -v",
+    "passed": true,
+    "tests": 17,
+    "coverage": [
+      "terminal and non-event transition paths",
+      "mask support and zero event/zero active cases",
+      "unsaturated Huber 1 and both sides of both kinks",
+      "global clipping and cutoff 64 sensitivity",
+      "traced/untraced state parity and five-state snapshot timing",
+      "initialization and state isolation",
+      "signed zeros and rejected nonfinite evidence",
+      "tamper detection and checked resume",
+      "all 16 policies, reset, absorption, and oracle/fitted tie rules",
+      "masked ideal residual solver"
+    ]
+  },
+  "suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": true,
+    "tests": 145
+  },
+  "ruff": {
+    "version": "0.15.7",
+    "command": "ruff check --isolated --no-cache scripts/*_d4.py src/cliff_trap_boundary_d4_*.py tests/test_cliff_trap_boundary_d4_*.py",
+    "passed": true
+  },
+  "smoke": {
+    "command": "python -m scripts.run_cliff_trap_boundary_d4 smoke --root \"$orchid_d4_smoke\"",
+    "fixture_only": true,
+    "base_block": 99,
+    "p": 0.05,
+    "hazard_rows": 200,
+    "updates_per_fit": 40,
+    "statuses": [
+      {
+        "pair_id": "block99-d01",
+        "status": "completed"
+      },
+      {
+        "pair_id": "block99-d64",
+        "status": "completed"
+      }
+    ],
+    "narrow_exact": true,
+    "wide_raw_gradient_and_adam_sensitive": true,
+    "analysis_optimizer_steps": 0
+  }
+}

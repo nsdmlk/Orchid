@@ -1,0 +1,38 @@
+{
+  "replay_protocol_sha256": "96fb8ca3936adcebd01828d81e8ea894d821aa4b9d32e020a31072c8e360a961",
+  "unittest_command": "python -m unittest discover -s tests -v",
+  "unittest_passed": 54,
+  "dry_run_fits_per_architecture": {
+    "primary": 120,
+    "controlled": 60,
+    "event_count": 170,
+    "natural": 150,
+    "order": 10
+  },
+  "smoke": {
+    "fits": 6,
+    "validated_on_resume": 5,
+    "rerun_on_resume": 1,
+    "rerun_archive_identical": true
+  },
+  "validated_shards": 1020,
+  "validated_checkpoints": {
+    "1000": 1020,
+    "3000": 1020,
+    "12000": 12
+  },
+  "published_table_row_counts_independently_checked": 11,
+  "historical_original_dqn_per_head_q_bit_identical": 2,
+  "natural_expected_return_checks": {
+    "representative_linear_and_cycle": {
+      "job_id": "natural__natural-b04-p0.14__ordinary__h1__fixed__dqn",
+      "updates": 3000,
+      "true_probability": 0.14,
+      "linear_solve_policy_loss": 5.545724329009674,
+      "independent_corridor_policy_loss": 5.545724329009673
+    },
+    "independent_renewal_score_rows": 1800,
+    "independent_max_abs_error": 3.1086244689504383e-15
+  },
+  "primary_bootstrap_independently_reconstructed": true
+}
