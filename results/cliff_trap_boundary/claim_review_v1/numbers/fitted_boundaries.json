@@ -1,0 +1,96 @@
+{
+  "dqn": {
+    "blocks": 20,
+    "blocks_without_strict_advance_to_safe": 13,
+    "comparator_minus_masked": {
+      "common": [
+        -0.025000000000000005,
+        [
+          -0.08333333333333334,
+          0.041666666666666664
+        ]
+      ],
+      "pooled": [
+        0.09166666666666665,
+        [
+          -0.01666666666666667,
+          0.19166666666666668
+        ]
+      ]
+    },
+    "controlled": {
+      "advance_to_safe": 3,
+      "decreasing": 13,
+      "decreasing_same_action": 10,
+      "fitted_change": -0.0020799636840820312,
+      "ideal_change": -0.002282136677068003,
+      "mean_change_error": 0.0002021729929859717,
+      "mean_change_error_block_bootstrap_95": [
+        -0.0015546661631648461,
+        0.0019086372836048674
+      ],
+      "median_absolute_fit_error": [
+        0.04359250091370637,
+        0.04196953773498535
+      ],
+      "same_action": 17
+    },
+    "fits": 120,
+    "fitted_advance": 43,
+    "misses": {
+      "common": 41,
+      "masked": 44,
+      "pooled": 55
+    },
+    "other_mask_mismatch": 0.3631578947368421,
+    "own_mask_mismatch": 0.3666666666666667,
+    "strict_advance_to_safe": 7
+  },
+  "table": {
+    "blocks": 20,
+    "blocks_without_strict_advance_to_safe": 20,
+    "comparator_minus_masked": {
+      "common": [
+        -0.07500000000000002,
+        [
+          -0.13333333333333333,
+          -0.025
+        ]
+      ],
+      "pooled": [
+        0.2583333333333333,
+        [
+          0.2,
+          0.3083333333333333
+        ]
+      ]
+    },
+    "controlled": {
+      "advance_to_safe": 0,
+      "decreasing": 20,
+      "decreasing_same_action": 20,
+      "fitted_change": -0.0015937447547912597,
+      "ideal_change": -0.002282136677068003,
+      "mean_change_error": 0.0006883919222767432,
+      "mean_change_error_block_bootstrap_95": [
+        0.00041997909383130857,
+        0.0009519886954243261
+      ],
+      "median_absolute_fit_error": [
+        0.1125376703625589,
+        0.11231141709308368
+      ],
+      "same_action": 20
+    },
+    "fits": 120,
+    "fitted_advance": 0,
+    "misses": {
+      "common": 40,
+      "masked": 49,
+      "pooled": 80
+    },
+    "other_mask_mismatch": 0.4083333333333334,
+    "own_mask_mismatch": 0.4083333333333333,
+    "strict_advance_to_safe": 0
+  }
+}

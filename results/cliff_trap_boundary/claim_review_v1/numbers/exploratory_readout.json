@@ -1,0 +1,24 @@
+{
+  "exploratory": true,
+  "source_rows": 20,
+  "target_minus_online": {
+    "block_bootstrap_95": [
+      0.25,
+      0.65
+    ],
+    "both": 11,
+    "difference": 0.45,
+    "exact_mcnemar": 0.00390625,
+    "left_exact_95": [
+      0.8315665290169147,
+      1.0
+    ],
+    "left_only": 9,
+    "neither": 0,
+    "right_exact_95": [
+      0.3152781330405485,
+      0.7694221032240758
+    ],
+    "right_only": 0
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "checkpoint_decisions": 600,
+  "cohorts": {
+    "0.005": {
+      "directional_exact_95": [
+        0.12155225811982717,
+        0.7376219233930548
+      ],
+      "huber1": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 8,
+          "coverage": 0.8,
+          "covered": 8,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.0,
+          "correct_covered": 10,
+          "coverage": 1.0,
+          "covered": 10,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.0,
+        "mean_regret": 0.0,
+        "wrong_starts": 0
+      },
+      "huber20": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 5,
+          "coverage": 0.5,
+          "covered": 5,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.0,
+          "correct_covered": 6,
+          "coverage": 0.6,
+          "covered": 6,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.027406904675986297,
+        "mean_regret": 0.0013703452337993304,
+        "wrong_starts": 1
+      },
+      "loss_bootstrap_95": [
+        -0.1918483327319041,
+        -0.027406904675986297
+      ],
+      "mse": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 2,
+          "coverage": 0.2,
+          "covered": 2,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.0,
+          "correct_covered": 4,
+          "coverage": 0.4,
+          "covered": 4,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.10962761870394519,
+        "mean_regret": 0.005481380935197322,
+        "wrong_starts": 4
+      },
+      "mse_advance_to_huber1_safe": 0,
+      "mse_safe_to_huber1_advance": 4,
+      "pairs_with_different_final_hazard_or_event_totals": 10,
+      "policy_loss_difference": -0.10962761870394519
+    },
+    "0.008": {
+      "directional_exact_95": [
+        0.3475471499400027,
+        0.9332604888222655
+      ],
+      "huber1": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 10,
+          "coverage": 1.0,
+          "covered": 10,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.0,
+          "correct_covered": 10,
+          "coverage": 1.0,
+          "covered": 10,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.0,
+        "mean_regret": 0.0,
+        "wrong_starts": 0
+      },
+      "loss_bootstrap_95": [
+        -0.0723233918268722,
+        -0.028929356730748878
+      ],
+      "mse": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 1,
+          "coverage": 0.1,
+          "covered": 1,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.75,
+          "correct_covered": 1,
+          "coverage": 0.4,
+          "covered": 4,
+          "joint_error": 0.3,
+          "wrong_covered": 3
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.05062637427881054,
+        "mean_regret": 0.0025313187139405892,
+        "wrong_starts": 7
+      },
+      "mse_advance_to_huber1_safe": 0,
+      "mse_safe_to_huber1_advance": 7,
+      "pairs_with_different_final_hazard_or_event_totals": 10,
+      "policy_loss_difference": -0.05062637427881054
+    },
+    "0.010": {
+      "directional_exact_95": [
+        0.18708602844739852,
+        0.8129139715526013
+      ],
+      "huber1": {
+        "10": {
+          "conditional_error": 1.0,
+          "correct_covered": 0,
+          "coverage": 0.8,
+          "covered": 8,
+          "joint_error": 0.8,
+          "wrong_covered": 8
+        },
+        "9": {
+          "conditional_error": 1.0,
+          "correct_covered": 0,
+          "coverage": 0.9,
+          "covered": 9,
+          "joint_error": 0.9,
+          "wrong_covered": 9
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.059345024128362844,
+        "mean_regret": 0.011491500000000432,
+        "wrong_starts": 10
+      },
+      "loss_bootstrap_95": [
+        0.01186900482567239,
+        0.04747601930268956
+      ],
+      "mse": {
+        "10": {
+          "conditional_error": 1.0,
+          "correct_covered": 0,
+          "coverage": 0.1,
+          "covered": 1,
+          "joint_error": 0.1,
+          "wrong_covered": 1
+        },
+        "9": {
+          "conditional_error": 1.0,
+          "correct_covered": 0,
+          "coverage": 0.3,
+          "covered": 3,
+          "joint_error": 0.3,
+          "wrong_covered": 3
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.029672512064181866,
+        "mean_regret": 0.005745750000000216,
+        "wrong_starts": 5
+      },
+      "mse_advance_to_huber1_safe": 0,
+      "mse_safe_to_huber1_advance": 5,
+      "pairs_with_different_final_hazard_or_event_totals": 10,
+      "policy_loss_difference": 0.029672512064180978
+    },
+    "0.020": {
+      "directional_exact_95": [
+        0.6915028921812392,
+        1.0
+      ],
+      "huber1": {
+        "10": {
+          "conditional_error": 1.0,
+          "correct_covered": 0,
+          "coverage": 0.7,
+          "covered": 7,
+          "joint_error": 0.7,
+          "wrong_covered": 7
+        },
+        "9": {
+          "conditional_error": 1.0,
+          "correct_covered": 0,
+          "coverage": 1.0,
+          "covered": 10,
+          "joint_error": 1.0,
+          "wrong_covered": 10
+        },
+        "blocks": 10,
+        "mean_policy_loss": 0.6857981094871949,
+        "mean_regret": 0.13838300000000014,
+        "wrong_starts": 10
+      },
+      "huber20": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 6,
+          "coverage": 0.6,
+          "covered": 6,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.0,
+          "correct_covered": 8,
+          "coverage": 0.8,
+          "covered": 8,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "blocks": 10,
+        "mean_policy_loss": 4.440892098500626e-16,
+        "mean_regret": 0.0,
+        "wrong_starts": 0
+      },
+      "loss_bootstrap_95": [
+        0.6857981094871946,
+        0.6857981094871946
+      ],
+      "mse": {
+        "10": {
+          "conditional_error": 0.0,
+          "correct_covered": 6,
+          "coverage": 0.6,
+          "covered": 6,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "9": {
+          "conditional_error": 0.0,
+          "correct_covered": 8,
+          "coverage": 0.8,
+          "covered": 8,
+          "joint_error": 0.0,
+          "wrong_covered": 0
+        },
+        "blocks": 10,
+        "mean_policy_loss": 4.440892098500626e-16,
+        "mean_regret": 0.0,
+        "wrong_starts": 0
+      },
+      "mse_advance_to_huber1_safe": 0,
+      "mse_safe_to_huber1_advance": 10,
+      "pairs_with_different_final_hazard_or_event_totals": 10,
+      "policy_loss_difference": 0.6857981094871946
+    }
+  },
+  "fresh_fits": {
+    "confirmation20": 20,
+    "confirmation80": 80
+  },
+  "original_panel_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "source_sha256": {
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1000.npz": "8d8c24077aa324207e47aa3401382f6fef20ee1895dbfb8fdbeadffbe76c3e81",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1001.npz": "2a5f4050eef826bcbd76894ac433831d976254c19dfd2eb0f6b452b945831fb0",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1002.npz": "f6d816e10bba7b943802cd05481b2f7136db9523228b8fcec7fe88c89be6a1ff",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1003.npz": "bf073a4cee2b5833bda94d93b521da7af97e3bb3eed35b688a6f4c4a3b774f78",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1004.npz": "33bfba096058a32c18ec3ffa42b47365b09203c9f51fae915d06e617dcfae9a7",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1005.npz": "e6d8cdefd70839776e22cf7f898b3292cfae3bc1fd403f2e4ff43e14f9c6fd7d",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1006.npz": "cfdade19e44959c8b21bf18a2b3572b04c9b01dfc75bc846958b53f828b317cf",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1007.npz": "b7aee017f851325d3634744da5edcf35855255e84977015ea2f743d8af40c8c6",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1008.npz": "73e083b893886494137c3fd16845ee6265c24c5c085746fc2e7492bcd5104bad",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.005_constant_huber_passive_seed1009.npz": "8be563511ec7ffda8baa591d5ad7883d0005c7fc7ff49e295a88965c36fdb413",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1000.npz": "271c295ae7e2e1cfacbe328edb78da0dabd57524f56440aee96dad16ba769df1",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1001.npz": "c8839652f7ef7ec73f46329e05455b5e5bdfcb0c0be5b44092564fa164ae78f5",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1002.npz": "73e93119e79b12eb48f4d2b0dea344502d7ecbac99946e5538e1edea20d32e90",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1003.npz": "1d589410eade09b43b57a0580ae7120a2da0950108034977119f82ae1d9172db",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1004.npz": "93c814182eb72cacfc99ea81f1ce07c2195f996cd3b73b65e389bef6485cf498",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1005.npz": "3bcb96da7ef2c97532fe98f821c659ba61e7342879187d544f8c63bb21337398",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1006.npz": "335591d39817170a4393d690c55c44897374c428600cd86cbcb8de2c7fbddb48",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1007.npz": "a2a28b7a7a4a5ae8635846e614bcb856c968ed6089b8481fe0203c615c2ad88a",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1008.npz": "403efb991a849abe7c81706010a31f464de593c170aff3944a8f2bf5b5ce57e4",
+    "results/confirmation/cliff_trap_v1/confirmation20/p0.02_constant_huber_passive_seed1009.npz": "9d382d0a4d63432b7825d6f1e82d5992b176900af21b413d8574372df08f2437",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1000.npz": "a0cbb694e2e0ccd17dab0fe1678bf300647c4ea5ff87bffaf1df6b3db3bc8bd0",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1001.npz": "850a6277e98ae944c5459565279364f081cb09b1208eeb4dd377f6f263ee4bda",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1002.npz": "d55269e6b877e237a78dab53724515436ab08b2414ed474198ea979b23cb0411",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1003.npz": "bb65461ee6314f7f424bfe5124e5209765e26b9b1363dcfd2444edbcfdff708d",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1004.npz": "91cea403b0ab0591a4147d1bdbb312c25f08da77dba402f7c1440a2d85255d5b",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1005.npz": "d6404a2e592d70743a5c958acd916da84c99e21bd786eb7c52ee8a8583aa7238",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1006.npz": "b3519045981c85dc29323a4e9a5a580c1aec690e70fc2ff625c6e52a9a449f9b",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1007.npz": "ffc3641666869e8d479fe2eafe327e7f394fb98b6e5910b7d4c89c756e3ef6e5",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1008.npz": "b6c3a552ea96a443c4579f081256ea3cc037ac9d19a43c0830a3c74ac64310c6",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_huber_passive_seed1009.npz": "d80213ce40e6b9822d4249476ad77a6ad015caa61b45ba4da23b9d1a8c2c7f01",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1000.npz": "1515612da0497591155b1e75131f0ed4474d66b127be4ee0671a486e76b9355e",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1001.npz": "76181dd7bdf8463e34535e7df7cd51beb325b2666d6ea0755df20af76c2ac103",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1002.npz": "048051c6f55571bd2cdb5863c58eac71ffc539c177cd679a6fddbe09e7753c2a",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1003.npz": "d0510b9dcde87f08e0671fb68e8ebb478fbbf33daf6e1cfff069108de2bbf0f7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1004.npz": "60d57a93612fd9d3306786d5765e81eb09e785634509a426c2890652be4a2e43",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1005.npz": "ae35070f574240094a6932ef46854636ae57144beeec693c908baa842af06271",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1006.npz": "77d9d4b01a6afd003cf07a0ac4402164a1830f1acf2d02c9745d1b3ee924fe9b",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1007.npz": "e9d149961ab99e2d57eb889ddc4256d8ee4c9c4126cad743f97a7ee1933ffe56",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1008.npz": "941240043b767488273f0f9e08456cbc48a404ecb4dd0ea1b8ca60aca9d783de",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.005_constant_mse_passive_seed1009.npz": "42154dc430377dc94be48183f7e59e3456f30d36a91612e3ebde66be67270b30",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1000.npz": "46e6090ab02a52609d95ba0f349dafe88fc8740911b1cce1c7d2119131058626",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1001.npz": "78d6a34698bb4d589db3e311303766a8ecf532e4309add925587f0f932ffaf73",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1002.npz": "b5629da99a394fdde8d249206fa60db138eb124712be15cce6d364b6a9dc5a91",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1003.npz": "a7e0fee18e3e0a45c82ccecb7693e9fa943598bdd24c7fe0e25cc70d4886d752",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1004.npz": "53f94341a7c20b7e65af0989c686e475b20fab504c8499f25866562b461e4537",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1005.npz": "c08ed3cac77ee9f9f7e3f2d9b3b65cc5785e3bbb89d633f0ccebd1f1d3042c46",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1006.npz": "ac8f70bdd24fc329ac84f26b54f1fa38d2c6ce076068144c68ef53affd3110e8",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1007.npz": "85a41ad019e11f0922863712b59666510ab500b7eb87743778ecead01d5b2f1d",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1008.npz": "c15b7dffd6d6172281aacd0df40ad82c52bc5ec6e7a9a9bd1b064122c11b8da7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_huber_passive_seed1009.npz": "4ea44be285f7cdc36e028e064bdb1832513c39bfcd2e0b188b79041e1dc6977f",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1000.npz": "391b3196dfb99616daa117123219dda0efc9e5ab4c012d6c1b6c90a61e9fb96e",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1001.npz": "f3018252aced2d121e4e2c3be8b3fedb6ab2ea2d17da1b343c7ccaf2586d6692",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1002.npz": "b6fd04bdc3507df44d7d1ab64699da7be6ec104cfc5703d44fd37a50084de93f",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1003.npz": "15046347f2a0776f1635363bb5d23c2b9909b6b347648563dd31b620b95c8fbb",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1004.npz": "609c867ccd2e4bf599df1eccd7a0b11b2ce241d2c81b232a5fe1336ac85346e1",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1005.npz": "e1ff6a565c77bf4a750255c30ec80b8e747e3ff21ff533ac934f64f4b954f9c7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1006.npz": "622334740b24ad839cee5134d887c22ef9dfaad48b9aa3cc7e2f96c089eb3fb5",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1007.npz": "71d0c78547fadea7583f9224b2b459cd2e6a96d27b7dcd334e372b2129cdfe60",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1008.npz": "4557b9dbb6fdda82ca8469862d0885755e4f3229878e9527717abdbcf3df9549",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.008_constant_mse_passive_seed1009.npz": "27ceb1104115a6b5dee9463c1ba9435a7e4d94deb382dec03ec43c847a10f894",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1000.npz": "ff0f982116983ce267f98f3bbf36f6a06c585b0587dd814cca2246c3e861059f",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1001.npz": "ffafceb9b2d6625727f852cb3525cd14616857c22122249884962be48a048fb8",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1002.npz": "5632e31643842649a902b87d1037db797d9896a23607f53e953934ae1179d6c7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1003.npz": "c93f71f5661c15838d5b8ee438925c85c9307ad6d9007c0fedb612a7b33db34f",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1004.npz": "381f64421df977d428867ef04fa4b31dd6d90a4607dd267ff2cf9b76be0ffd07",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1005.npz": "e3d8bbbaf58dd8dae6f0fe5f3333abdb4bb166ffe6cf56fab2103f781026c223",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1006.npz": "5b3b966f19455d21778cd6bd4028f78c9fc450234c9c4387b796e2e5f22473a6",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1007.npz": "1881f80919611a18f8ab6a103e934952a298fe4bb20563e1f2f171c0d7081c28",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1008.npz": "78fd8f1eb978ae07728a84ee5f36ac8ec7f755e3b1c65a982e4f20de1dfb25a3",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_huber_passive_seed1009.npz": "8e399a8dc1da17fddb87d46f811f0060ba4fc433a6769cea235a1f9091e83164",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1000.npz": "eed27b102f9789c5fdcc9ae2e5a484db0d8e31f18c36cbcceadede68cd2538f7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1001.npz": "980406e551729c94ea6103927c6b65a275b2a96f5a6d9711b3ee65dc638666cb",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1002.npz": "778ba808b64ac1f246ffacd3c681947a4d31a815fd1f24a3446b24a54848f0d3",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1003.npz": "8b9ca2ede38ccf3c09e3e110c3fa7d3e29656771982ebefe01c55418b081f1e8",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1004.npz": "16e5d7c356a882ca8b843c22f65a778063f76d972945bd77b723eb464faae80c",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1005.npz": "c28edaafd982899e30c49e02c0dedf5a1f911806888815c4b8734bcfd790ff67",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1006.npz": "d10da38e5d212636480eb0673a616f2710fec5e67f93bafe094978f2ee5352b0",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1007.npz": "82e5fd73d195170901fb98e49ffac1fb7bba30496cbbca0c77c14fb16a3d6f37",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1008.npz": "52912abbf1caab4d534a17b7a2d6b78ed393e13cd8406f665c0cb97a72d831e0",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.01_constant_mse_passive_seed1009.npz": "acd4b8faaafe57c77b092ac1138793c852c8dbf239f460464567f6c6eb32ab78",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1000.npz": "4fe5fb3c36281d490a3fd56cdcf63698db90b75c77309a642c095a6ac8ab7607",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1001.npz": "ef1ffc6bce20360832c6b8fdf8929e864af8aae71d53a646da983539e6f70fd9",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1002.npz": "9b620292760c25324d0a5d8809141d4e1325e746bd29247bb546058b580b37e0",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1003.npz": "34a3487f6c9404f265810f805f4c909b096f90452775203c83bd74fc0e0efe00",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1004.npz": "ff862819f3b03acc0606b88e216eacae468ed27db9e19680a93c57e7106bc0cf",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1005.npz": "94ccc35ac24ca508bfc46ac5cb998db48e8af01c2fd7e4af7ec0b2529af1bad0",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1006.npz": "e0c7e20621d55d6c90370ff61d639bf584405f9d6997c9c0402863e71ce2bfb2",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1007.npz": "d0a6443c47ea2cb87b7061b05039bf7164e7ba12ea571851664efd1f9c6f52c9",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1008.npz": "ce906a429eee634d516c72595fad5ed43cc8c6cf12fc304d30a762d2ce28dded",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_huber_passive_seed1009.npz": "442423c7c3eb65145a0a61f2ba5420abb3820999dbd421d5b750b4f5fa35f015",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1000.npz": "2e067d39fd40d90db7706db03783ec1ab88b87d688b4211e227f3171c88370ae",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1001.npz": "34874b4db1e08e4d936b4e0bc03c8839a3f3daa1aab775cadaef6cfa5fc41061",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1002.npz": "c107928dea5c594a1db5b8312fa650379dd2ad66f972e7f1d99c209e23f19959",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1003.npz": "cdbbc45ae7a6250b009846e31a6a40e537f991d8c20f2d681488ddec9d08244c",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1004.npz": "9ad30fc19be4bcf60804594d8e1da5b053a18a95abd4e7cbbc1bd42ab828c86c",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1005.npz": "2c9c814be4d9bad46341622404f516dad9b3d2bf5871a6897692cdd2ba0fe562",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1006.npz": "cc25e313eac25325a6b99c9d622a3b25ff05272d9e62868fa5533ae835f8c5b7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1007.npz": "e90873ad19250a4de906d3b81442089148af17ffbf8116bdbc551c8badfe2c8c",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1008.npz": "b3aa4dd1e59188fadc82ea965d2d3cdca82ef7c5cdb97d4e88b0ed1d23ff86e7",
+    "results/confirmation/cliff_trap_v1/confirmation80/p0.02_constant_mse_passive_seed1009.npz": "5cf92c67214dc6611f6d1058b0609be879807bd571b9546e5c55d818a04f4bd1"
+  }
+}

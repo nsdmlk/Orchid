@@ -1,0 +1,16 @@
+{
+  "baseline": "30cd1274676445ffe5a2c76fd730b3704210ce5b",
+  "failures": {},
+  "passed": [
+    "analytic",
+    "claim_paths",
+    "distribution",
+    "exploratory_readout",
+    "fitted_boundaries",
+    "fresh_readout",
+    "online",
+    "original_replay",
+    "paired_rewards",
+    "sources"
+  ]
+}

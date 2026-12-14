@@ -1,0 +1,9 @@
+{
+  "huber1_probability": 0.11862969340289393,
+  "oracle_and_huber20_probability": 0.009094383784571874,
+  "pooled_cutoff_16_of_800": 6.59524712057152,
+  "success_residual": 0.1345968800116637,
+  "terminal_magnitude": 14.665403119988333,
+  "tie_final": 4.6654031199883335,
+  "tie_safe": 3.999999999999997
+}
